@@ -149,6 +149,11 @@ label(s, MX + 36, TOP + 32, 600, "Example, with this file’s numbers")
 s.text(MX + 36, TOP + 70, CW - 72, 220, "“Outliers were screened with boxplots (1.5 × IQR) and, for multivariate outliers, Mahalanobis distance (χ²(5), p < .001). Twenty-four insulin values exceeded the upper fence (360.6 µU/mL); all were plausible and were retained. Results were unchanged when these cases were excluded (r = .58 vs .56). Seven cases with unusual combinations were checked against the source.”", size=20, lh=1.6)
 checks(s, MX, TOP + 330, CW, ["Which rule you used, with its cut-off", "How many cases it flagged", "What you decided, and why", "Whether results changed without them"], gap=34, size=17)
 
+ask_claude(d, "2.4", [
+ ("Flag the outliers in Insulin with the IQR rule. Don’t delete anything.", "24 values above 360.6"),
+ ("Why do z-scores and the IQR rule flag a different number of values?", "Insulin is skewed (2.17)"),
+ ("Does the glucose–insulin correlation change without those 24 values?", "0.58 → 0.56")],
+ "“I want to find the outliers in Insulin with a boxplot in SPSS. Give me numbered steps from the menus, no Syntax. For each step, tell me where to click, what to choose, and what I should see in the output. Then tell me how to report it.”")
 # 14 project
 project(d, "Project 02", "Project: the outlier review", [("Insulin values reach ", {}), ("846", {"weight": 700}), (". Are they errors, real extremes, or cases that drive your results? Flag them, decide, and show your conclusion holds.", {})],
         ["diabetes_data.xlsx", "diabetes_data.sav"], ["Flag outliers with IQR and z-scores", "Find unusual combinations with Mahalanobis", "Decide case by case, with reasons", "Report results with and without them"], "div_outliers")

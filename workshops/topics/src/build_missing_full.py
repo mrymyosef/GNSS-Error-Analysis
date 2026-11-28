@@ -148,6 +148,11 @@ label(s, MX + 36, TOP + 32, 600, "Example, with this file’s numbers")
 s.text(MX + 36, TOP + 70, CW - 72, 220, "“Zero values for glucose, blood pressure, skinfold, insulin and BMI were treated as missing (652 values). Insulin was missing for 374 of 768 participants (48.7%) and skinfold for 227 (29.6%). Participants with missing insulin were older (35.8 vs 30.8 years, p < .001) but did not differ in diabetes status or glucose. Complete data on all five variables were available for 392 participants (51.0%).”", size=20, lh=1.6)
 checks(s, MX, TOP + 330, CW, ["How the gaps were coded and found", "How much was missing, per variable", "What missingness was related to", "How it was handled, and the final n"], gap=34, size=17)
 
+ask_claude(d, "1.4", [
+ ("How many values are missing in each column, and how many rows are complete? Treat impossible zeros as missing.", "652 missing · 392 complete"),
+ ("Are women with missing insulin different from the rest in age or diabetes?", "Older: 35.8 vs 30.8 years"),
+ ("What happens to my sample if I delete every incomplete row?", "768 → 392, and younger")],
+ "“I want to count the missing values in each variable in SPSS. Give me numbered steps from the menus, no Syntax. For each step, tell me where to click, what to choose, and what I should see in the output. Then tell me how to report it.”")
 # 16 project
 project(d, "Project 01", "Project: the missing-data audit", [("A clinic file of ", {}), ("768 women", {"weight": 700}), (" looks complete, but zeros hide the gaps. Find out how much is missing, whether it is random, and how to report it.", {})],
         ["diabetes_data.xlsx", "diabetes_data.sav"], ["Describe missing values per variable and pattern", "Test whether missingness relates to age", "Compare listwise deletion with mean imputation", "Write a Methods paragraph with numbers"], "zeros_ba")

@@ -108,3 +108,25 @@ def project(d, code, title, scenario, data_tags, objectives, picture):
     card(s, MX + 664, TOP, 600, 464)
     label(s, MX + 696, TOP + 32, 520, "Learning objectives")
     checks(s, MX + 696, TOP + 80, 540, objectives, gap=92, size=19)
+
+def ask_claude(d, num, prompts, steps_prompt):
+    """divider + 'Ask, then check' + 'Get the steps' slides for one topic"""
+    d.divider(num, "Ask Claude,\nthen check", "Plain questions, no code. Every answer is checked in SPSS before it enters your thesis.", panel=img_panel("div_claude"))
+    s = d.new(); header(s, num, "Ask Claude", "Ask clearly, then check the number")
+    F = [("Data", "What the file is"), ("Task", "What you want to know"), ("Condition", "e.g. don’t delete any row"), ("Format", "Table, steps or a paragraph")]
+    for i, (a, b) in enumerate(F):
+        x = MX + i * 322; card(s, x, TOP, 298, 96, fill="cream" if i == 0 else "card", border="cream" if i == 0 else "line")
+        badge(s, x + 22, TOP + 22, i + 1, d=28, size=13)
+        s.text(x + 62, TOP + 16, 220, 34, a, size=21, weight=700); s.text(x + 62, TOP + 50, 226, 30, b, size=15, color="body")
+        if i < 3: s.text(x + 298, TOP + 30, 24, 36, "→", size=20, color="navy", align="center", valign="middle")
+    table(s, MX, TOP + 122, [("You ask Claude", 840), ("Check the answer in SPSS", 424)],
+          [[p, (c, {"bold": True, "color": "navy"})] for p, c in prompts], rh=74, size=16)
+    s = d.new(); header(s, num, "Ask Claude", "Ask for a check, step by step")
+    card(s, MX, TOP, 780, 464); label(s, MX + 36, TOP + 32, 600, "Copy this request")
+    s.rect(MX + 36, TOP + 70, 6, 200, fill="yellow", r=3)
+    s.text(MX + 64, TOP + 66, 680, 210, steps_prompt, size=19, lh=1.55)
+    label(s, MX + 36, TOP + 296, 600, "What you get")
+    checks(s, MX + 36, TOP + 334, 700, ["Numbered steps from the menus, no Syntax", "What to click, and what the output should show", "How to read the result and report it"], gap=40, size=17)
+    s.rect(MX + 804, TOP, 460, 464, fill="navy", r=18); label(s, MX + 840, TOP + 36, 380, "Keep asking", color="yellow")
+    for i, q in enumerate(["Why did you decide that?", "Show me one case from the file.", "Is there another way? What’s the difference?", "I can’t find this option. I have SPSS 29.", "Here’s a screenshot. What do I click?"]):
+        s.text(MX + 840, TOP + 78 + i * 74, 390, 66, "“" + q + "”", size=18, color="card", lh=1.4)

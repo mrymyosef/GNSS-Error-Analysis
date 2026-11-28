@@ -74,6 +74,11 @@ card(s, MX, TOP, CW, 260); label(s, MX + 36, TOP + 32, 600, "Example, with this 
 s.text(MX + 36, TOP + 70, CW - 72, 180, "“Values of zero for glucose, diastolic blood pressure, skinfold thickness, insulin and BMI are not physiologically possible and were treated as missing (652 values in total; insulin 374, skinfold 227). Zero values for number of pregnancies were retained.”", size=21, lh=1.6)
 checks(s, MX, TOP + 290, CW, ["Which variables, and why 0 is impossible", "How many values were affected", "Which zeros you kept"], gap=46, size=18)
 
+ask_claude(d, "3.4", [
+ ("Which columns have zeros that are medically impossible? How many in each?", "652 · Insulin 374 · keep Pregnancies"),
+ ("Treat those zeros as missing, then compare the means before and after.", "Insulin 79.8 → 155.5"),
+ ("Does the skinfold–insulin correlation change after the fix?", "0.44 → 0.19")],
+ "“I want to set 0 as a missing value for Insulin in SPSS. Give me numbered steps from the menus, no Syntax. For each step, tell me where to click, what to choose, and what I should see in the output. Then tell me how to report it.”")
 project(d, "Project 03", "Project: the zero audit", [("A colleague reports a mean insulin of ", {}), ("79.8", {"weight": 700}), (" for the clinic. Check whether the zeros in the file are real values, fix them, and show what changes.", {})],
         ["diabetes_data.xlsx", "diabetes_data.sav"], ["Count zeros in every column", "Decide which zeros are impossible", "Set them as missing in SPSS", "Compare means and correlations before and after"], "div_zeros")
 s = d.new(); header(s, "Project 03", "Step by step", "Your tasks")
@@ -155,6 +160,11 @@ card(s, MX, TOP, CW, 240); label(s, MX + 36, TOP + 32, 600, "Example, with the p
 s.text(MX + 36, TOP + 70, CW - 72, 160, "“Duplicate records were identified by participant ID and by identical values on all variables. Eleven duplicate rows were found (six exact copies, three conflicting copies resolved against source records, two copies under a new ID) and removed, leaving 768 participants.”", size=21, lh=1.6)
 checks(s, MX, TOP + 270, CW, ["How you searched (ID and values)", "How many duplicates of each kind", "How conflicts were resolved, and the final n"], gap=46, size=18)
 
+ask_claude(d, "4.4", [
+ ("Are there duplicate rows in this file? Sort them by kind.", "11 extra: 6 exact, 3 conflicting, 2 new ID"),
+ ("Show me the copies that disagree, side by side.", "Cases 77, 300 and 455"),
+ ("How many rows remain after removing the extra copies?", "768")],
+ "“I want to find duplicate cases by CaseID in SPSS. Give me numbered steps from the menus, no Syntax. For each step, tell me where to click, what to choose, and what I should see in the output. Then tell me how to report it.”")
 project(d, "Project 04", "Project: the duplicate audit", [("A merged file arrives with ", {}), ("779 rows", {"weight": 700}), (" for a study of 768 women. Find every duplicate, decide what to keep, and document each decision.", {})],
         ["diabetes_practice.xlsx", "diabetes_practice.sav"], ["Search for duplicates by ID and by values", "Classify each duplicate by kind", "Compare conflicting copies", "Report the final n with a cleaning log"], "div_dups")
 s = d.new(); header(s, "Project 04", "Step by step", "Your tasks")
