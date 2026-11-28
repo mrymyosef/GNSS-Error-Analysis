@@ -18,7 +18,7 @@ def pattern_panel(s, x, y, w, h, rows=PAT, small=False):
         s.text(ox + 5 * cw + 10, yy, 110, rh, str(n), size=18, weight=700, color="navy", valign="middle")
 
 # 1 cover
-cover(d, "Deep dive · Data Cleaning", "Missing\nData", "How much is missing, why it is missing, and what each way of handling it does to your results.",
+cover(d, "Deep dive · Data Cleaning", "Missing\nValues", "How much is missing, why it is missing, and what each way of handling it does to your results.",
       sublabel="Data Cleaning · Missing values", panel=lambda s, x, y, w, h: pattern_panel(s, x, y, w, h))
 d.S[-1].notes = "Deep dive on missing data, same file as Part 02: Pima Indians Diabetes Database, 768 cases. Zeros in five clinical columns are already set as missing."
 

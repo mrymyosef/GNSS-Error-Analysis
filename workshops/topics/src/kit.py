@@ -28,9 +28,10 @@ class Deck:
         N = len(s.S)
         for i, sl in enumerate(s.S, 1):
             if sl.bg not in ("navy",) and i != 1: footer(sl, s.label, i, N, rtl=s.rtl)
-            tl = [("Best AI Tools for Data Analysis", {"weight": 700}), ("  ·  SPSS and Claude: which one is accurate?", {})]
-            if sl.bg == "navy": sl.text(MX, 62, 600, 24, tl, size=13, color="soft", valign="middle")
-            else: sl.text(MX + CW - 660, 22 if i == 1 else 62, 660, 24, tl, size=13, color="muted", align="right", valign="middle")
+            topic = s.label.split("·")[-1].strip()
+            tl = [(topic, {"weight": 700}), ("  ·  Best AI Tools for Data Analysis: SPSS and Claude, which one is accurate?", {})]
+            if sl.bg == "navy": sl.text(MX, 62, 620, 24, tl, size=13, color="soft", valign="middle")
+            else: sl.text(MX + CW - 760, 22 if i == 1 else 62, 760, 24, tl, size=13, color="muted", align="right", valign="middle")
         h = f'{OUT}/{name}.html'
         open(h, 'w').write(html_doc(s.S, title, lang=lang))
         subprocess.run(['node', '/tmp/claude-0/work/pro/pdf.js', h, f'{OUT}/{name}.pdf'], check=True, capture_output=True)
@@ -44,7 +45,9 @@ def cover(d, kicker, title, sub, active=1, sublabel=None, panel=None):
     s = d.new("cover")
     s.text(MX, 62, 760, 30, [(" Part 02 of 04 ", {"hl": "yellow", "weight": 600}), (f"   {kicker}", {"color": "body"})], size=16, valign="middle")
     s.text(MX, 180, 660, 220, title, size=72, weight=700, lh=1.08)
-    s.text(MX, 420, 640, 120, sub, size=21, color="body", lh=1.55)
+    s.rect(MX, 362, 64, 6, fill="yellow", r=3)
+    s.text(MX, 380, 680, 70, [("Best AI Tools for Data Analysis\n", {"weight": 700, "color": "navy"}), ("SPSS and Claude: which one is accurate?", {"weight": 500, "color": "rust"})], size=22, lh=1.4)
+    s.text(MX, 462, 640, 90, sub, size=18, color="body", lh=1.5)
     s.text(MX, 560, 640, 30, [("Maryam Alburai", {"weight": 600}), (" · Senior Data Analyst", {"color": "body"})], size=18, valign="middle")
     s.rect(812, 62, 540, 480, fill="card", r=22, border="line", bw=1.5)
     if panel: panel(s, 812, 62, 540, 480)
