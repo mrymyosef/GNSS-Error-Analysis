@@ -43,18 +43,24 @@ TOPICS = {
    ("10", "القرار", "معامل الارتباط نفسه بدون الـ24 قيمة", "Select Cases: Insulin <= 360.6", 0.559, 0.005, "0.000"),
    ("11", "القرار", "التواء Insulin بعد أخذ اللوغاريتم", "Compute ln_ins = LN(Insulin) · Descriptives › Skewness", -0.11, 0.02, "0.00"),
    ("12", "القرار", "الحالة 446: Skin 63 مع Insulin 14. وش قرارك ولماذا؟", "تُحذف؟ تُبقى؟ تُراجع؟", None, None, "@")]),
- "03": ("القيم المكررة والأصفار", "Duplicates & Zeros", "فحصان سريعان قبل أي تحليل: أصفار هي في الحقيقة خانات فارغة، وحالات مُدخلة مرتين.", [
-   ("1", "الأصفار · ورقة البيانات", "كم صفر في Insulin؟", "Analyze › Descriptive Statistics › Frequencies", 374, 0, "0"),
-   ("2", "الأصفار · ورقة البيانات", "كم صفر في الأعمدة الخمسة كلها؟", "Glucose · BloodPressure · SkinThickness · Insulin · BMI", 652, 0, "0"),
-   ("3", "الأصفار · ورقة البيانات", "متوسط Insulin مع الأصفار", "Descriptives", 79.8, 0.1, "0.0"),
-   ("4", "الأصفار · ورقة البيانات", "متوسط Insulin بعد تعريف الصفر كقيمة مفقودة", "Variable View › Missing › 0 · Descriptives", 155.5, 0.1, "0.0"),
-   ("5", "التكرار · ورقة البيانات التدريبية", "كم صف في الملف التدريبي؟", "ورقة «البيانات_التدريبية»", 779, 0, "0"),
-   ("6", "التكرار · ورقة البيانات التدريبية", "كم صف إضافي يتكرر فيه CaseID؟", "Data › Identify Duplicate Cases · Match: CaseID", 9, 0, "0"),
-   ("7", "التكرار · ورقة البيانات التدريبية", "كم صف إضافي قيمه متطابقة (بدون CaseID)؟", "Identify Duplicate Cases · Match: كل المتغيرات ما عدا CaseID", 8, 0, "0"),
-   ("8", "التكرار · ورقة البيانات التدريبية", "كم حالة نسختاها مختلفتان في قيمة واحدة؟", "قارن النسختين لكل CaseID مكرر", 3, 0, "0"),
-   ("9", "التكرار · ورقة البيانات التدريبية", "الحالة 77: أكبر قيمة BMI مسجّلة لها", "Data › Select Cases · CaseID = 77", 42.6, 0.05, "0.0"),
-   ("10", "التكرار · ورقة البيانات التدريبية", "كم صف يبقى بعد التنظيف؟", "احذف النسخ الزائدة بعد المراجعة", 768, 0, "0"),
-   ("11", "التوثيق", "اكتب في سجل التنظيف قرارك لكل نوع من التكرار", "ورقة «سجل التنظيف»", None, None, "@")])}
+ "03": ("الأصفار المستحيلة", "Impossible Zeros", "بعض الأصفار قيم حقيقية، وبعضها معناه «ما انقاس». فرّق بينها قبل أي حساب.", [
+   ("1", "أين الأصفار", "كم صفر في Insulin؟", "Analyze › Descriptive Statistics › Frequencies", 374, 0, "0"),
+   ("2", "أين الأصفار", "كم صفر في SkinThickness؟", "Frequencies", 227, 0, "0"),
+   ("3", "أين الأصفار", "كم صفر في الأعمدة الخمسة كلها؟", "Glucose · BloodPressure · SkinThickness · Insulin · BMI", 652, 0, "0"),
+   ("4", "أين الأصفار", "كم امرأة عدد مرات حملها 0؟ (صفر صحيح، لا تغيّره)", "Frequencies · Pregnancies", 111, 0, "0"),
+   ("5", "المعالجة", "متوسط Insulin مع الأصفار", "Descriptives", 79.8, 0.1, "0.0"),
+   ("6", "المعالجة", "متوسط Insulin بعد تعريف الصفر كقيمة مفقودة", "Variable View › Missing › 0 · Descriptives", 155.5, 0.1, "0.0"),
+   ("7", "المعالجة", "عدد القيم الفعلية (N) في Insulin بعد التعريف", "Descriptives › N", 394, 0, "0"),
+   ("8", "التوثيق", "اكتب جملة المنهجية عن الأصفار", "ورقة «سجل التنظيف»", None, None, "@")]),
+ "04": ("القيم المكررة", "Duplicate Cases", "نفس الحالة مُدخلة مرتين تكبّر العينة. اكتشف النسخ، وقارنها، ثم قرّر.", [
+   ("1", "اكتشاف التكرار", "كم صف في الملف التدريبي؟", "ورقة «البيانات»", 779, 0, "0"),
+   ("2", "اكتشاف التكرار", "كم صف إضافي يتكرر فيه CaseID؟", "Data › Identify Duplicate Cases · Match: CaseID", 9, 0, "0"),
+   ("3", "اكتشاف التكرار", "كم صف إضافي قيمه متطابقة (بدون CaseID)؟", "Identify Duplicate Cases · Match: كل المتغيرات ما عدا CaseID", 8, 0, "0"),
+   ("4", "اكتشاف التكرار", "كم نسخة مطابقة تماماً (نفس CaseID ونفس القيم)؟", "Match: كل المتغيرات مع CaseID", 6, 0, "0"),
+   ("5", "القرار", "كم حالة نسختاها مختلفتان في قيمة واحدة؟", "قارن النسختين لكل CaseID مكرر", 3, 0, "0"),
+   ("6", "القرار", "الحالة 77: أكبر قيمة BMI مسجّلة لها", "Data › Select Cases · CaseID = 77", 42.6, 0.05, "0.0"),
+   ("7", "القرار", "كم صف يبقى بعد التنظيف؟", "احذف النسخ الزائدة بعد المراجعة", 768, 0, "0"),
+   ("8", "التوثيق", "اكتب في سجل التنظيف قرارك لكل نوع من التكرار", "ورقة «سجل التنظيف»", None, None, "@")])}
 
 def data_sheet(wb, name, df, note):
     ws = wb.create_sheet(name)
@@ -95,8 +101,8 @@ def topic_book(code, key=False):
              ("كل شيء في هذا الملف", F(bold=True, size=14, color=INK)),
              ("ورقة «المهام»: اكتب إجابتك في الخانة الصفراء، وعمود «تحقق» يقول لك إذا الرقم صحيح.", F(size=12)),
              ("ورقة «البيانات»: الملف العام Pima Indians Diabetes Database، 768 حالة." , F(size=12))]
-    if code == "03":
-        lines.append(("ورقة «البيانات_التدريبية»: نسخة من نفس الملف أُضيف لها 11 صفاً مكرراً عمداً للتدريب (779 صفاً). لا تُستخدم للتحليل أو النشر.", F(size=12, color=RUST)))
+    if code == "04":
+        lines[-1] = ("ورقة «البيانات»: نسخة تدريبية من الملف العام أُضيف لها 11 صفاً مكرراً عمداً (779 صفاً). لا تُستخدم للتحليل أو النشر.", F(size=12, color=RUST))
     lines += [("ورقة «سجل التنظيف»: اكتب فيها كل قرار تتخذه.", F(size=12)), ("", None),
               ("الطريقة", F(bold=True, size=14, color=INK)),
               ("1. افتح ورقة البيانات في SPSS: File › Import Data › Excel، واختر الورقة.", F(size=12)),
@@ -133,9 +139,10 @@ def topic_book(code, key=False):
     w.conditional_formatting.add(f"G5:G{last}", FormulaRule(formula=['LEFT(G5,1)="✓"'], font=Font(name="Arial", bold=True, color=GREEN)))
     w.conditional_formatting.add(f"G5:G{last}", FormulaRule(formula=['LEFT(G5,1)="↺"'], font=Font(name="Arial", bold=True, color=RUST)))
     w.freeze_panes = "A5"
-    data_sheet(wb, "البيانات", data, "Pima Indians Diabetes Database · 768 cases · public data · zeros kept as in the original file")
-    if code == "03":
-        data_sheet(wb, "البيانات_التدريبية", practice, "TRAINING COPY · 11 duplicate rows added on purpose · not for analysis or publication")
+    if code == "04":
+        data_sheet(wb, "البيانات", practice, "TRAINING COPY · 11 duplicate rows added on purpose · not for analysis or publication")
+    else:
+        data_sheet(wb, "البيانات", data, "Pima Indians Diabetes Database · 768 cases · public data · zeros kept as in the original file")
     log_sheet(wb)
     for ws in wb.worksheets:
         ws.page_setup.orientation = "landscape"; ws.page_setup.fitToWidth = 1; ws.page_setup.fitToHeight = 0; ws.sheet_properties.pageSetUpPr.fitToPage = True
