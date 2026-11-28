@@ -72,7 +72,7 @@ def build(key):
      ("@mrym_data · الأحد 13 ديسمبر 2026",F(size=12,color=GREY)),("",None),
      ("الملفات",F(bold=True,size=14,color=INK)),
      ("diabetes.sav: افتحيه في SPSS. فيه 768 حالة وعمود CaseID برقم كل حالة.",F(size=12)),
-     ("diabetes.csv: نفس البيانات لمن ما عنده SPSS.",F(size=12)),("",None),
+     ("ورقة «البيانات» في هذا الملف: نفس البيانات، تقدر تفتحها في SPSS من File > Import Data > Excel.",F(size=12)),("",None),
      ("طريقة الحل",F(bold=True,size=14,color=INK)),
      ("1. احفظ نسخة من diabetes.sav باسم جديد قبل أي تعديل، وخلّ الملف الأصلي كما هو.",F(size=12)),
      ("2. حل المهام في ورقة «التمرين» بالترتيب، لأن كل محور يبني على اللي قبله.",F(size=12)),
@@ -166,6 +166,16 @@ def build(key):
     g.row_dimensions[6].height=34; g.freeze_panes="A6"
     for ws in wb.worksheets:
         ws.page_setup.orientation="landscape"; ws.page_setup.fitToWidth=1; ws.page_setup.fitToHeight=0; ws.sheet_properties.pageSetUpPr.fitToPage=True
+    # ---- data sheet
+    d=wb.create_sheet("البيانات"); d.sheet_view.showGridLines=True
+    for j,h in enumerate(df.columns):
+        c=d.cell(1,j+1,h); c.font=F(bold=True,color="FFFFFF"); c.fill=fill(NAVY); c.alignment=C
+        d.column_dimensions[chr(65+j)].width=14 if h!="DiabetesPedigreeFunction" else 24
+    for i,row in enumerate(df.itertuples(index=False)):
+        for j,v in enumerate(row):
+            c=d.cell(i+2,j+1,v.item() if hasattr(v,'item') else v); c.font=F(size=11)
+            c.number_format={"BMI":"0.0","DiabetesPedigreeFunction":"0.000"}.get(df.columns[j],"0")
+    d.freeze_panes="B2"; d.auto_filter.ref=f"A1:J{len(df)+1}"
     wb.active=1
     return wb
 build(False).save(f'{OUT}/تمرين_الورشة.xlsx')
