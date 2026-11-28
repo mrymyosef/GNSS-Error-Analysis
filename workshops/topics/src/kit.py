@@ -89,3 +89,22 @@ def table(s, x, y, cols, rows, rh=50, hl_last=False, size=17, head_fill="navy", 
         yy = y + rh + 8 + i * (rh + 6); last = hl_last and i == len(rows) - 1
         s.rect(x, yy, W_, rh, fill="cream" if last else ("card" if i % 2 == 0 else "F7F8FD"), r=10, border=None if last else "line", bw=1)
         cells(yy, r, last=last)
+
+VIS = '/tmp/claude-0/work/pro/vis/'
+def vimg(s, x, y, w, h, name, fit="cover", r=0):
+    s.img(x, y, w, h, "file://" + VIS + name + ".png", fit=fit, r=r); s.items[-1]["localsrc"] = VIS + name + ".png"
+def img_panel(name):
+    return lambda s, x, y, w, h: vimg(s, x, y, w, h, name)
+
+def project(d, code, title, scenario, data_tags, objectives, picture):
+    s = d.new(); header(s, code, "Health data · hands-on", title)
+    card(s, MX, TOP, 640, 464)
+    vimg(s, MX, TOP, 640, 190, picture, r=18)
+    label(s, MX + 32, TOP + 216, 560, "The scenario")
+    s.text(MX + 32, TOP + 248, 580, 130, scenario, size=19, lh=1.55)
+    label(s, MX + 32, TOP + 390, 560, "Your data")
+    x = MX + 32
+    for t in data_tags: x += tag(s, x, TOP + 420, t) + 12
+    card(s, MX + 664, TOP, 600, 464)
+    label(s, MX + 696, TOP + 32, 520, "Learning objectives")
+    checks(s, MX + 696, TOP + 80, 540, objectives, gap=92, size=19)
