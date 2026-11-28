@@ -28,7 +28,7 @@ class Deck:
         N = len(s.S)
         for i, sl in enumerate(s.S, 1):
             if sl.bg not in ("navy",) and i != 1: footer(sl, s.label, i, N, rtl=s.rtl)
-            tl = [("Best AI Tools for Data Analysis", {"weight": 700}), ("  ·  SPSS, Claude & ChatGPT: which one is accurate?", {})]
+            tl = [("Best AI Tools for Data Analysis", {"weight": 700}), ("  ·  SPSS and Claude: which one is accurate?", {})]
             if sl.bg == "navy": sl.text(MX, 62, 600, 24, tl, size=13, color="soft", valign="middle")
             else: sl.text(MX + CW - 660, 22 if i == 1 else 62, 660, 24, tl, size=13, color="muted", align="right", valign="middle")
         h = f'{OUT}/{name}.html'
