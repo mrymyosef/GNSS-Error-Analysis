@@ -8,7 +8,7 @@ def page(name, en, ar, pnl, tag_en, tag_ar, hsize=60):
     def side(cls, kick, h1, p, d1, d2, tag, idd, hs):
         return f'''<div class="ad {cls}" id="{idd}"><div class="l"><div class="kick">{kick}</div><h1 style="font-size:{hs}px">{h1}</h1><div class="tl"><b>Best AI Tools for Data Analysis</b><br><span>SPSS and Claude: which one is accurate?</span></div><p>{p}</p>
 <div class="pills"><div class="pill">{d1}</div><div class="pill hot">{d2}</div></div><div class="logo"><b>@</b>mrym_data<span></span></div></div>
-<div class="r">{pnl}<div class="shade"></div><div class="tag">{tag}</div><div class="who"><b>Maryam Alburai</b><i>Senior Data Analyst</i></div></div></div>'''
+<div class="r">{pnl}<div class="shade"></div><div class="tag">{tag}</div><div class="who"><div class="nm"><b>Maryam Alburai</b><i>Senior Data Analyst</i></div><img class="me" src="me.jpg"></div></div></div>'''
     html = head + "<body>" + side("", "FREE LIVE WORKSHOP · ONLINE", en[0], en[1], "Sun 13 Dec · 8:00 PM KSA", "Free · 60 min", tag_en, "en", hsize) + '<div style="height:40px"></div>' \
          + side("ar", "ورشة مجانية مباشرة · أونلاين", ar[0], ar[1], "الأحد 13 ديسمبر · 8:00 م بتوقيت الرياض", "مجانية · 60 دقيقة", tag_ar, "ar", 66) + "</body></html>"
     open(f'ad_{name}.html','w').write(html)
