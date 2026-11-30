@@ -2,62 +2,69 @@
 @font-face{font-family:Readex;src:url(file:///root/.fonts/ReadexPro.ttf)}
 *{margin:0;padding:0;box-sizing:border-box}
 body{width:1500px;height:500px;font-family:Readex,sans-serif}
-.b{position:relative;width:1500px;height:500px;overflow:hidden;background:radial-gradient(700px 360px at 70% 55%,#1A1B2E 0%,#0B0B12 70%)}
-.logo{position:absolute;right:60px;top:40px;text-align:right;color:#fff;line-height:1}
-.logo b{display:block;font-size:30px;font-weight:700;letter-spacing:.04em}
-.logo b span{color:#F6DA7A}
-.logo i{display:block;font-style:normal;font-size:13px;letter-spacing:.32em;color:#9AA0B8;margin-top:6px}
-/* cards */
-.cards{position:absolute;right:120px;top:132px;display:flex;flex-direction:row-reverse;gap:22px}
-.c{width:168px;height:236px;border-radius:12px;padding:16px 14px;position:relative;direction:rtl;text-align:right;box-shadow:0 18px 40px rgba(0,0,0,.55);overflow:hidden}
-.c .m{font-size:9px;font-weight:700;letter-spacing:.12em;opacity:.8;direction:ltr;text-align:left}
-.c .ic{margin:18px 0 12px}
-.c h3{font-size:19px;font-weight:700;line-height:1.3}
-.c p{font-size:11.5px;line-height:1.5;margin-top:8px;opacity:.85}
-.c .ft{position:absolute;bottom:12px;right:14px;left:14px;font-size:10px;font-weight:600;opacity:.75;direction:ltr;text-align:left}
-.c1{background:#FFFFFF;color:#14162E}.c1 h3{color:#B0287A}
-.c2{background:#1E3B8B;color:#fff}
-.c3{background:#F6B53D;color:#14162E}
-.c4{background:#22232F;color:#fff;border:1px solid #33354A}
-/* left text */
-.t{position:absolute;left:96px;top:150px;width:420px;direction:rtl;text-align:right}
-.t .big{font-size:40px;font-weight:700;color:#fff;line-height:1.2}
-.t .big span{direction:ltr;unicode-bidi:isolate;display:inline-block}
-.t .y{font-size:19px;color:#F6DA7A;font-weight:600;margin-top:12px}
-.t .tl{font-size:15px;color:#C9CDE0;margin-top:14px;letter-spacing:.04em;direction:ltr;text-align:right}
-.t .h{font-size:18px;color:#fff;font-weight:600;margin-top:16px;direction:ltr;text-align:right}
-/* handwritten arrow note */
-.note{position:absolute;left:560px;top:52px;color:#F6DA7A;font-size:16px;font-weight:600;direction:rtl;text-align:center;line-height:1.3}
-svg.arrow{position:absolute;left:640px;top:62px}
+.b{position:relative;width:1500px;height:500px;overflow:hidden;background:
+ radial-gradient(620px 420px at 100% 0%,rgba(176,40,122,.10),transparent 70%),
+ radial-gradient(700px 500px at 0% 100%,rgba(30,59,139,.12),transparent 70%),#F8F9FD}
+.dots{position:absolute;inset:0;background-image:radial-gradient(#D5DAEB 1.2px,transparent 1.3px);background-size:22px 22px;opacity:.7;
+ -webkit-mask-image:linear-gradient(90deg,#000 0%,rgba(0,0,0,.6) 40%,transparent 62%)}
+.bar{position:absolute;right:0;top:0;width:8px;height:500px;background:linear-gradient(#B0287A,#1E3B8B)}
+/* dashboard card */
+.card{direction:rtl;position:absolute;left:70px;top:46px;width:420px;height:300px;background:#fff;border-radius:22px;border:1px solid #E6E9F4;box-shadow:0 24px 60px rgba(20,22,46,.12);padding:22px 24px}
+.ch{display:flex;justify-content:space-between;align-items:flex-start}
+.kp b{display:block;font-size:46px;font-weight:700;color:#14162E;line-height:1}
+.kp span{font-size:14px;color:#7A8099;font-weight:500}
+.up{background:#EAF7EF;color:#17803D;font-size:13px;font-weight:700;padding:6px 10px;border-radius:20px}
+.card svg{display:block;margin-top:14px}
+.tools{display:flex;gap:8px;margin-top:14px}
+.tools div{flex:1;text-align:center;font-size:14px;font-weight:700;padding:8px 0;border-radius:10px;border:1.5px solid #E3E7F3;color:#14162E;background:#F8F9FD}
+/* floating chips */
+.chip{position:absolute;background:#fff;border:1px solid #E6E9F4;border-radius:14px;box-shadow:0 12px 30px rgba(20,22,46,.10);padding:10px 14px;font-size:14px;font-weight:600;color:#14162E;display:flex;align-items:center;gap:8px;direction:rtl}
+.chip i{width:10px;height:10px;border-radius:50%;display:block}
+/* text */
+.r{position:absolute;right:64px;top:50px;width:720px;direction:rtl;text-align:right}
+.k{display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:600;color:#1E3B8B;background:#E9EEFC;padding:6px 14px;border-radius:20px}
+.k i{width:8px;height:8px;border-radius:50%;background:#B0287A;display:block}
+h1{font-size:56px;font-weight:700;color:#14162E;line-height:1.12;margin-top:14px;letter-spacing:-.01em}
+h1 em{font-style:normal;background:linear-gradient(90deg,#B0287A,#6C2BB0);-webkit-background-clip:text;color:transparent}
+.sub{font-size:21px;font-weight:500;color:#4A4F63;margin-top:6px}
+.line{height:1px;background:linear-gradient(270deg,#D9DDEC,transparent);margin:20px 0 16px;width:640px;margin-right:0}
+.sv{display:grid;grid-template-columns:auto auto;justify-content:start;gap:11px 34px}
+.sv div{display:flex;align-items:center;gap:10px;font-size:17.5px;color:#14162E;font-weight:500;white-space:nowrap}
+.sv svg{flex:none}
+.cta{position:absolute;right:64px;bottom:34px;direction:rtl;display:flex;align-items:center;gap:16px}
+.btn{background:#14162E;color:#fff;font-size:17px;font-weight:600;padding:11px 26px;border-radius:30px;display:flex;align-items:center;gap:10px}
+.btn span{color:#F6DA7A}
+.h{font-size:16px;color:#7A8099;font-weight:500;direction:ltr}
 </style></head><body><div class="b">
-<div class="logo"><b>MRYM <span>|</span> DATA</b><i>RESEARCH · ANALYSIS</i></div>
-
-<div class="note">تواصل معي<br>الآن</div>
-<svg class="arrow" width="150" height="80" viewBox="0 0 150 80"><path d="M10,18 C60,0 120,10 136,62" fill="none" stroke="#F6DA7A" stroke-width="2.4" stroke-dasharray="6 6" stroke-linecap="round"/><path d="M126,54 L137,66 L144,51" fill="none" stroke="#F6DA7A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-
-<div class="cards">
- <div class="c c1"><div class="m">MRYM | DATA</div>
-  <div class="ic"><svg width="44" height="44" viewBox="0 0 44 44"><rect x="4" y="22" width="7" height="18" rx="2" fill="#E9EEFC"/><rect x="15" y="14" width="7" height="26" rx="2" fill="#C9D3F2"/><rect x="26" y="18" width="7" height="22" rx="2" fill="#E9EEFC"/><rect x="37" y="6" width="5" height="34" rx="2" fill="#B0287A"/><path d="M4,18 L18,10 L29,14 L41,3" fill="none" stroke="#1E3B8B" stroke-width="2.4" stroke-linecap="round"/></svg></div>
-  <h3>تحليل البيانات<br>الكمي والنوعي</h3><p>تحليل، تفسير ومناقشة النتائج</p>
-  <div class="ft">SPSS · R · Power BI · Python</div></div>
- <div class="c c2"><div class="m">MRYM | DATA</div>
-  <div class="ic"><svg width="44" height="44" viewBox="0 0 44 44"><rect x="8" y="4" width="28" height="36" rx="4" fill="none" stroke="#F6DA7A" stroke-width="2.4"/><path d="M14,14 H30 M14,21 H30 M14,28 H24" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg></div>
-  <h3>كتابة المقترح<br>البحثي</h3><p>من الفكرة إلى خطة بحث واضحة</p>
-  <div class="ft">PROPOSAL</div></div>
- <div class="c c3"><div class="m">MRYM | DATA</div>
-  <div class="ic"><svg width="44" height="44" viewBox="0 0 44 44"><circle cx="22" cy="22" r="17" fill="none" stroke="#14162E" stroke-width="2.4"/><path d="M14,23 L20,29 L31,16" fill="none" stroke="#14162E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-  <h3>فصل النتائج<br>والمناقشة</h3><p>رفع مستوى البحث وكتابة المراجع المناسبة</p>
-  <div class="ft">RESULTS &amp; DISCUSSION</div></div>
- <div class="c c4"><div class="m">MRYM | DATA</div>
-  <div class="ic"><svg width="44" height="44" viewBox="0 0 44 44"><path d="M8,34 L8,28 L28,8 L36,16 L16,36 L10,36 Z" fill="none" stroke="#F6DA7A" stroke-width="2.4" stroke-linejoin="round"/><path d="M24,12 L32,20" stroke="#F6DA7A" stroke-width="2.4"/></svg></div>
-  <h3>المراجعة<br>والتدقيق</h3><p>تدقيق لغوي، إعادة صياغة أكاديمية، ومراجعة الاقتباس</p>
-  <div class="ft">PROOFREADING</div></div>
+<div class="dots"></div><div class="bar"></div>
+<div class="card">
+ <div class="ch"><div class="kp" style="direction:rtl;text-align:right"><b style="direction:ltr;text-align:right">+150</b><span>مشروع بحثي وتحليل بيانات</span></div></div>
+ <svg width="372" height="120" viewBox="0 0 372 120" style="direction:ltr">
+  <defs><linearGradient id="a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B0287A" stop-opacity=".28"/><stop offset="1" stop-color="#B0287A" stop-opacity="0"/></linearGradient></defs>
+  <g stroke="#EEF0F7" stroke-width="1"><line x1="0" y1="20" x2="372" y2="20"/><line x1="0" y1="60" x2="372" y2="60"/><line x1="0" y1="100" x2="372" y2="100"/></g>
+  <g fill="#E3E8FA"><rect x="14" y="70" width="26" height="50" rx="5"/><rect x="74" y="58" width="26" height="62" rx="5"/><rect x="134" y="64" width="26" height="56" rx="5"/><rect x="194" y="44" width="26" height="76" rx="5"/><rect x="254" y="34" width="26" height="86" rx="5"/><rect x="314" y="16" width="26" height="104" rx="5" fill="#C9D3F2"/></g>
+  <path d="M0,96 C40,88 60,70 90,74 S150,60 180,50 S240,40 270,30 S330,14 372,8 L372,120 L0,120 Z" fill="url(#a)"/>
+  <path d="M0,96 C40,88 60,70 90,74 S150,60 180,50 S240,40 270,30 S330,14 372,8" fill="none" stroke="#B0287A" stroke-width="3"/>
+  <circle cx="372" cy="8" r="5" fill="#B0287A"/>
+ </svg>
+ <div class="tools"><div>SPSS</div><div>R</div><div>Power BI</div><div>Python</div></div>
 </div>
-
-<div class="t">
- <div class="big">أكثر من 150 مشروع<br>بحثي وتحليل بيانات</div>
- <div class="y">لطلاب الدراسات العليا والباحثين</div>
- <div class="tl">SPSS · R · POWER BI · PYTHON</div>
- <div class="h">@mrym_data</div>
+<div class="chip" style="left:440px;top:30px"><i style="background:#1E3B8B"></i>تحليل كمي</div>
+<div class="chip" style="left:452px;top:326px"><i style="background:#B0287A"></i>تحليل نوعي</div>
+<div class="r">
+ <div class="k"><i></i>Mrym | Data · لطلاب الدراسات العليا والباحثين</div>
+ <h1>ارفع جودة <em>تحليل بياناتك</em></h1>
+ <div class="sub">تحليل كمي ونوعي للبيانات · تفسير ومناقشة النتائج</div>
+ <div class="line"></div>
+ <div class="sv">
+  <div><svg width="22" height="22" viewBox="0 0 22 22"><circle cx="11" cy="11" r="11" fill="#E9EEFC"/><path d="M6.5 11.3l3 3 6-6.3" fill="none" stroke="#1E3B8B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>كتابة المقترح البحثي</div>
+  <div><svg width="22" height="22" viewBox="0 0 22 22"><circle cx="11" cy="11" r="11" fill="#E9EEFC"/><path d="M6.5 11.3l3 3 6-6.3" fill="none" stroke="#1E3B8B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>كتابة فصل النتائج والمناقشة</div>
+  <div><svg width="22" height="22" viewBox="0 0 22 22"><circle cx="11" cy="11" r="11" fill="#E9EEFC"/><path d="M6.5 11.3l3 3 6-6.3" fill="none" stroke="#1E3B8B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>رفع مستوى البحث</div>
+  <div><svg width="22" height="22" viewBox="0 0 22 22"><circle cx="11" cy="11" r="11" fill="#E9EEFC"/><path d="M6.5 11.3l3 3 6-6.3" fill="none" stroke="#1E3B8B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Proofreading وتدقيق لغوي</div>
+  <div><svg width="22" height="22" viewBox="0 0 22 22"><circle cx="11" cy="11" r="11" fill="#E9EEFC"/><path d="M6.5 11.3l3 3 6-6.3" fill="none" stroke="#1E3B8B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>إعادة صياغة أكاديمية بأسلوب الباحث</div>
+  <div><svg width="22" height="22" viewBox="0 0 22 22"><circle cx="11" cy="11" r="11" fill="#E9EEFC"/><path d="M6.5 11.3l3 3 6-6.3" fill="none" stroke="#1E3B8B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>مراجعة الاقتباس وتجنّب الانتحال</div>
+  <div><svg width="22" height="22" viewBox="0 0 22 22"><circle cx="11" cy="11" r="11" fill="#E9EEFC"/><path d="M6.5 11.3l3 3 6-6.3" fill="none" stroke="#1E3B8B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>كتابة المراجع المناسبة</div>
+ </div>
 </div>
+<div class="cta"><div class="btn">تواصل معي الآن <span>←</span></div><div class="h">@mrym_data</div></div>
 </div></body></html>
