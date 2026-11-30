@@ -2,60 +2,69 @@
 @font-face{font-family:Readex;src:url(file:///root/.fonts/ReadexPro.ttf)}
 *{margin:0;padding:0;box-sizing:border-box}
 body{width:1500px;height:500px;font-family:Readex,sans-serif}
-.b{position:relative;width:1500px;height:500px;overflow:hidden;
- background:radial-gradient(900px 500px at 15% 110%,#F7D9EE 0%,rgba(247,217,238,0) 60%),radial-gradient(700px 400px at 95% -10%,#DCE6FF 0%,rgba(220,230,255,0) 60%),linear-gradient(120deg,#FFFFFF 0%,#F4F6FF 55%,#FBF0F8 100%)}
-.grid{position:absolute;inset:0;background-image:linear-gradient(#E6E9F5 1px,transparent 1px),linear-gradient(90deg,#E6E9F5 1px,transparent 1px);background-size:50px 50px;opacity:.55;-webkit-mask-image:linear-gradient(90deg,#000 0%,#000 45%,transparent 70%)}
-svg.ch{position:absolute;left:0;top:0}
-.r{position:absolute;right:56px;top:40px;width:700px;direction:rtl;text-align:right}
-.k{font-size:17px;font-weight:600;color:#B0287A;letter-spacing:.02em}
-h1{font-size:54px;font-weight:700;color:#14162E;line-height:1.15;margin-top:8px}
-h1 em{font-style:normal;color:#B0287A}
-.sub{font-size:24px;font-weight:600;color:#1E3B8B;margin-top:6px}
-.sv{display:grid;grid-template-columns:auto auto;justify-content:start;gap:10px 22px;margin-top:18px}
-.sv div{display:flex;align-items:center;gap:10px;font-size:18.5px;white-space:nowrap;color:#14162E;font-weight:500}
-.sv i{flex:none;width:24px;height:24px;border-radius:50%;background:#B0287A;color:#fff;font-style:normal;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}
-.cta{position:absolute;right:56px;bottom:34px;direction:rtl;display:flex;align-items:center;gap:14px}
-.cta .btn{background:#14162E;color:#fff;font-size:18px;font-weight:600;padding:10px 24px;border-radius:30px}
-.cta span{font-size:17px;color:#4A4F63;font-weight:500;direction:ltr}
-.l{position:absolute;left:480px;top:84px;width:250px}
-.st{background:#fff;border:1.5px solid #E3E7F3;border-radius:20px;padding:18px 22px;box-shadow:0 14px 34px rgba(30,59,139,.12);direction:rtl;text-align:right}
-.st b{display:block;font-size:52px;font-weight:700;color:#1E3B8B;line-height:1;direction:ltr;text-align:right}
-.st span{font-size:18px;color:#4A4F63;font-weight:500}
-.tools{margin-top:16px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.tools div{background:#14162E;color:#fff;border-radius:12px;font-size:19px;font-weight:600;text-align:center;padding:10px 0}
-.tools div:nth-child(2){background:#1E3B8B}.tools div:nth-child(3){background:#B0287A}.tools div:nth-child(4){background:#3A5BD9}
-.tl{text-align:center;font-size:14px;color:#7A8099;font-weight:600;margin-top:10px;letter-spacing:.08em}
+.b{position:relative;width:1500px;height:500px;overflow:hidden;background:
+ radial-gradient(620px 420px at 100% 0%,rgba(176,40,122,.10),transparent 70%),
+ radial-gradient(700px 500px at 0% 100%,rgba(30,59,139,.12),transparent 70%),#F8F9FD}
+.dots{position:absolute;inset:0;background-image:radial-gradient(#D5DAEB 1.2px,transparent 1.3px);background-size:22px 22px;opacity:.7;
+ -webkit-mask-image:linear-gradient(90deg,#000 0%,rgba(0,0,0,.6) 40%,transparent 62%)}
+.bar{position:absolute;right:0;top:0;width:8px;height:500px;background:linear-gradient(#B0287A,#1E3B8B)}
+/* dashboard card */
+.card{direction:rtl;position:absolute;left:70px;top:46px;width:420px;height:300px;background:#fff;border-radius:22px;border:1px solid #E6E9F4;box-shadow:0 24px 60px rgba(20,22,46,.12);padding:22px 24px}
+.ch{display:flex;justify-content:space-between;align-items:flex-start}
+.kp b{display:block;font-size:46px;font-weight:700;color:#14162E;line-height:1}
+.kp span{font-size:14px;color:#7A8099;font-weight:500}
+.up{background:#EAF7EF;color:#17803D;font-size:13px;font-weight:700;padding:6px 10px;border-radius:20px}
+.card svg{display:block;margin-top:14px}
+.tools{display:flex;gap:8px;margin-top:14px}
+.tools div{flex:1;text-align:center;font-size:14px;font-weight:700;padding:8px 0;border-radius:10px;border:1.5px solid #E3E7F3;color:#14162E;background:#F8F9FD}
+/* floating chips */
+.chip{position:absolute;background:#fff;border:1px solid #E6E9F4;border-radius:14px;box-shadow:0 12px 30px rgba(20,22,46,.10);padding:10px 14px;font-size:14px;font-weight:600;color:#14162E;display:flex;align-items:center;gap:8px;direction:rtl}
+.chip i{width:10px;height:10px;border-radius:50%;display:block}
+/* text */
+.r{position:absolute;right:64px;top:50px;width:720px;direction:rtl;text-align:right}
+.k{display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:600;color:#1E3B8B;background:#E9EEFC;padding:6px 14px;border-radius:20px}
+.k i{width:8px;height:8px;border-radius:50%;background:#B0287A;display:block}
+h1{font-size:56px;font-weight:700;color:#14162E;line-height:1.12;margin-top:14px;letter-spacing:-.01em}
+h1 em{font-style:normal;background:linear-gradient(90deg,#B0287A,#6C2BB0);-webkit-background-clip:text;color:transparent}
+.sub{font-size:21px;font-weight:500;color:#4A4F63;margin-top:6px}
+.line{height:1px;background:linear-gradient(270deg,#D9DDEC,transparent);margin:20px 0 16px;width:640px;margin-right:0}
+.sv{display:grid;grid-template-columns:auto auto;justify-content:start;gap:11px 34px}
+.sv div{display:flex;align-items:center;gap:10px;font-size:17.5px;color:#14162E;font-weight:500;white-space:nowrap}
+.sv svg{flex:none}
+.cta{position:absolute;right:64px;bottom:34px;direction:rtl;display:flex;align-items:center;gap:16px}
+.btn{background:#14162E;color:#fff;font-size:17px;font-weight:600;padding:11px 26px;border-radius:30px;display:flex;align-items:center;gap:10px}
+.btn span{color:#F6DA7A}
+.h{font-size:16px;color:#7A8099;font-weight:500;direction:ltr}
 </style></head><body><div class="b">
-<div class="grid"></div>
-<svg class="ch" width="460" height="500" viewBox="0 0 460 500">
- <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B0287A" stop-opacity=".9"/><stop offset="1" stop-color="#B0287A" stop-opacity=".15"/></linearGradient>
- <linearGradient id="h" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3A5BD9" stop-opacity=".85"/><stop offset="1" stop-color="#3A5BD9" stop-opacity=".12"/></linearGradient></defs>
- <rect x="40" y="330" width="40" height="170" rx="8" fill="url(#h)"/>
- <rect x="100" y="280" width="40" height="220" rx="8" fill="url(#g)"/>
- <rect x="160" y="300" width="40" height="200" rx="8" fill="url(#h)"/>
- <rect x="220" y="220" width="40" height="280" rx="8" fill="url(#g)"/>
- <rect x="280" y="180" width="40" height="320" rx="8" fill="url(#h)"/>
- <rect x="340" y="120" width="40" height="380" rx="8" fill="url(#g)"/>
- <polyline points="20,300 80,250 140,270 200,190 260,200 320,120 400,60" fill="none" stroke="#14162E" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
- <g fill="#fff" stroke="#14162E" stroke-width="3"><circle cx="80" cy="250" r="7"/><circle cx="200" cy="190" r="7"/><circle cx="320" cy="120" r="7"/><circle cx="400" cy="60" r="9" fill="#B0287A" stroke="#fff"/></g>
-</svg>
-<div class="l">
- <div class="st"><b>+150</b><span>مشروع بحثي وتحليل</span></div>
+<div class="dots"></div><div class="bar"></div>
+<div class="card">
+ <div class="ch"><div class="kp" style="direction:rtl;text-align:right"><b style="direction:ltr;text-align:right">+150</b><span>مشروع بحثي وتحليل بيانات</span></div></div>
+ <svg width="372" height="120" viewBox="0 0 372 120" style="direction:ltr">
+  <defs><linearGradient id="a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B0287A" stop-opacity=".28"/><stop offset="1" stop-color="#B0287A" stop-opacity="0"/></linearGradient></defs>
+  <g stroke="#EEF0F7" stroke-width="1"><line x1="0" y1="20" x2="372" y2="20"/><line x1="0" y1="60" x2="372" y2="60"/><line x1="0" y1="100" x2="372" y2="100"/></g>
+  <g fill="#E3E8FA"><rect x="14" y="70" width="26" height="50" rx="5"/><rect x="74" y="58" width="26" height="62" rx="5"/><rect x="134" y="64" width="26" height="56" rx="5"/><rect x="194" y="44" width="26" height="76" rx="5"/><rect x="254" y="34" width="26" height="86" rx="5"/><rect x="314" y="16" width="26" height="104" rx="5" fill="#C9D3F2"/></g>
+  <path d="M0,96 C40,88 60,70 90,74 S150,60 180,50 S240,40 270,30 S330,14 372,8 L372,120 L0,120 Z" fill="url(#a)"/>
+  <path d="M0,96 C40,88 60,70 90,74 S150,60 180,50 S240,40 270,30 S330,14 372,8" fill="none" stroke="#B0287A" stroke-width="3"/>
+  <circle cx="372" cy="8" r="5" fill="#B0287A"/>
+ </svg>
  <div class="tools"><div>SPSS</div><div>R</div><div>Power BI</div><div>Python</div></div>
 </div>
+<div class="chip" style="left:440px;top:30px"><i style="background:#1E3B8B"></i>تحليل كمي</div>
+<div class="chip" style="left:452px;top:326px"><i style="background:#B0287A"></i>تحليل نوعي</div>
 <div class="r">
- <div class="k">Mrym | Data · لطلاب الدراسات العليا والباحثين</div>
+ <div class="k"><i></i>Mrym | Data · لطلاب الدراسات العليا والباحثين</div>
  <h1>ارفع جودة <em>تحليل بياناتك</em></h1>
  <div class="sub">تحليل كمي ونوعي للبيانات · تفسير ومناقشة النتائج</div>
+ <div class="line"></div>
  <div class="sv">
-  <div><i>✓</i>كتابة المقترح البحثي</div>
-  <div><i>✓</i>كتابة فصل النتائج والمناقشة</div>
-  <div><i>✓</i>رفع مستوى البحث</div>
-  <div><i>✓</i>Proofreading وتدقيق لغوي</div>
-  <div><i>✓</i>إعادة صياغة أكاديمية بأسلوب الباحث</div>
-  <div><i>✓</i>مراجعة الاقتباس وتجنّب الانتحال</div>
-  <div><i>✓</i>كتابة المراجع المناسبة</div>
+  <div><svg width="22" height="22" viewBox="0 0 22 22"><circle cx="11" cy="11" r="11" fill="#E9EEFC"/><path d="M6.5 11.3l3 3 6-6.3" fill="none" stroke="#1E3B8B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>كتابة المقترح البحثي</div>
+  <div><svg width="22" height="22" viewBox="0 0 22 22"><circle cx="11" cy="11" r="11" fill="#E9EEFC"/><path d="M6.5 11.3l3 3 6-6.3" fill="none" stroke="#1E3B8B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>كتابة فصل النتائج والمناقشة</div>
+  <div><svg width="22" height="22" viewBox="0 0 22 22"><circle cx="11" cy="11" r="11" fill="#E9EEFC"/><path d="M6.5 11.3l3 3 6-6.3" fill="none" stroke="#1E3B8B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>رفع مستوى البحث</div>
+  <div><svg width="22" height="22" viewBox="0 0 22 22"><circle cx="11" cy="11" r="11" fill="#E9EEFC"/><path d="M6.5 11.3l3 3 6-6.3" fill="none" stroke="#1E3B8B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Proofreading وتدقيق لغوي</div>
+  <div><svg width="22" height="22" viewBox="0 0 22 22"><circle cx="11" cy="11" r="11" fill="#E9EEFC"/><path d="M6.5 11.3l3 3 6-6.3" fill="none" stroke="#1E3B8B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>إعادة صياغة أكاديمية بأسلوب الباحث</div>
+  <div><svg width="22" height="22" viewBox="0 0 22 22"><circle cx="11" cy="11" r="11" fill="#E9EEFC"/><path d="M6.5 11.3l3 3 6-6.3" fill="none" stroke="#1E3B8B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>مراجعة الاقتباس وتجنّب الانتحال</div>
+  <div><svg width="22" height="22" viewBox="0 0 22 22"><circle cx="11" cy="11" r="11" fill="#E9EEFC"/><path d="M6.5 11.3l3 3 6-6.3" fill="none" stroke="#1E3B8B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>كتابة المراجع المناسبة</div>
  </div>
 </div>
-<div class="cta"><div class="btn">تواصل معي الآن</div><span>@mrym_data</span></div>
+<div class="cta"><div class="btn">تواصل معي الآن <span>←</span></div><div class="h">@mrym_data</div></div>
 </div></body></html>
