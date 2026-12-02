@@ -190,7 +190,7 @@ for code, title, items, out in MODS:
 
 heading("مواضيع اختيارية متقدّمة")
 para("تُضاف حسب مستوى المشاركين، أو في دورة متقدمة لاحقة:", False, 11, BODY)
-for x in ["تحليل التباين الثنائي Two-Way ANOVA وتحليل التغاير ANCOVA", "تحليل التباين المتعدد MANOVA", "الانحدار اللوجستي Logistic Regression", "التحليل العاملي التوكيدي CFA ونمذجة المعادلات البنائية SEM", "الاستجابات المتعددة Multiple Response"]:
+for x in ["تحليل التباين الثنائي Two-Way ANOVA وتحليل التغاير ANCOVA", "تحليل التباين المتعدد MANOVA", "الانحدار اللوجستي Logistic Regression"]:
     bullet(x)
 
 heading("الأنشطة والأدوات المستخدمة")
