@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>تحليل البيانات بـ SPSS</title>
+<meta name="description" content="دورة تحليل البيانات بـ SPSS من الصفر للاحتراف للباحثين وطلاب الدراسات العليا: 6 أجزاء، 16 ساعة، 6 مشاريع تطبيقية.">
+<meta property="og:title" content="تحليل البيانات بـ SPSS من الصفر للاحتراف">
+<meta property="og:description" content="6 أجزاء · 16 ساعة · 6 مشاريع تطبيقية · الرسوم 38 ر.ع">
+<meta property="og:image" content="learning_map.webp">
+<style>body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style>
+
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, a course invitation for researchers, confident and clear
+   IDEA the printed course brochure, turned into a page: navy cover, white cards, yellow marker
+   PICTURE the instructor portrait ringed in yellow beside the title, then the six-part route from raw file to report
+   COLOUR navy #1E3B8B ground, ink #14162E, yellow #F7C948 marker, orange #C2410C for project names
+   TYPE Readex Pro 700 display + Readex Pro text
+   LAYOUT laptop: title right, portrait left, stats row under; phone: title, portrait, stats stacked */
+:root{color-scheme:light dark;--bg:light-dark(#F7F8FC,#0F1226);--ink:light-dark(#14162E,#EEF0FA);--mut:light-dark(#4A4F63,#B5BAD0);--card:light-dark(#fff,#181C36);--line:light-dark(#E3E7F3,#2A2F52);--navy:#1E3B8B;--y:#F7C948;--ysoft:light-dark(#FBF1C7,#3A3420);--yline:light-dark(#F0DA8A,#6B5A22);--or:light-dark(#C2410C,#FB8A4C);--h:light-dark(#1E3B8B,#9DB4FF)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.75 "Almarai",Tahoma,sans-serif;overflow-x:clip;direction:rtl;text-align:right}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1080px;margin:0 auto}
+.hero{background:var(--navy);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 3rem);border-bottom:8px solid var(--y)}
+.top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:40px;align-items:center}
+.kick{display:inline-block;background:rgba(255,255,255,.12);color:var(--y);font-size:14px;font-weight:600;padding:6px 14px;border-radius:20px}
+h1{font-size:clamp(34px,5.4vw,58px);line-height:1.25;font-weight:800;margin-top:18px;letter-spacing:-.01em}
+h1 span{background:linear-gradient(180deg,transparent 58%,rgba(247,201,72,.55) 58%,rgba(247,201,72,.55) 92%,transparent 92%);padding:0 4px}
+.sub{font-size:clamp(16px,1.6vw,19px);color:#C9D3F2;margin-top:16px;max-width:600px}
+.tl{margin-top:14px;font-size:14px;direction:ltr;text-align:right;line-height:1.5}
+.tl b{color:var(--y)}
+.me{text-align:center;width:240px}
+.me img{width:220px;height:220px;border-radius:50%;object-fit:cover;border:6px solid var(--y);box-shadow:0 14px 34px rgba(0,0,0,.35)}
+.me b{display:block;font-size:20px;margin-top:12px;direction:ltr}
+.me i{display:block;font-style:normal;font-size:13px;color:#C9D3F2;direction:ltr}
+.me .ar{display:block;font-size:19px;font-weight:700;margin-top:2px}
+.me p{font-size:14px;color:#E3E8F7;line-height:1.6;margin-top:10px}
+.pay{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:14px;align-items:stretch}
+.price{background:var(--navy);color:#fff;border-radius:16px;padding:22px 24px}
+.price .l{font-size:15px;color:#C9D3F2}
+.price b{display:block;font-size:clamp(40px,6vw,56px);color:var(--y);line-height:1.1;margin:6px 0 10px}
+.price p{font-size:14px;color:#E3E8F7}
+.paysteps{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:18px 22px 18px 18px;list-style:none;counter-reset:s}
+.paysteps li{counter-increment:s;position:relative;padding-right:40px;font-size:15px;color:var(--mut);margin-block:10px}
+.paysteps li:before{content:counter(s);position:absolute;right:0;top:0;width:28px;height:28px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700}
+.paysteps b{color:var(--ink)}
+.mapwrap{position:relative}
+.mapimg{display:block;border:1.5px solid var(--line);border-radius:16px;overflow:hidden;background:#fff}
+.mapimg img{display:block;width:100%;height:auto}
+.mapnote{font-size:13px;color:var(--mut);margin-top:8px}
+.route{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;list-style:none;position:relative}
+.route:before{content:"";position:absolute;top:22px;right:8%;left:8%;border-top:3px dotted var(--navy);opacity:.5}
+.st{position:relative;display:flex;flex-direction:column;gap:8px}
+.st .dot{width:46px;height:46px;border-radius:50%;background:var(--navy);color:#fff;border:4px solid var(--y);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px;margin-inline:auto;position:relative}
+.st .cd{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:12px 12px 14px;flex:1;display:flex;flex-direction:column;gap:6px}
+.st .ses{align-self:flex-start;background:light-dark(#DCE3F5,#26305A);color:var(--h);border-radius:20px;padding:2px 10px;font-size:12.5px;font-weight:600}
+.st h3{font-size:17px;font-weight:700;line-height:1.35}
+.st .pj{margin-top:0;font-size:13.5px}
+.st .tags{display:flex;flex-wrap:wrap;gap:5px}
+.st .tags span{border:1px solid var(--line);border-radius:8px;padding:1px 7px;font-size:12px;direction:ltr}
+.st .out{margin-top:auto;padding-top:8px;border-top:1px solid var(--line);font-size:13.5px;color:var(--mut)}
+.st .out b{color:var(--h)}
+.mapmeta{display:flex;flex-wrap:wrap;gap:8px;margin:-4px 0 18px}
+.mapmeta span{background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:4px 14px;font-size:14px;font-weight:600}
+@media(max-width:980px){.route{grid-template-columns:repeat(3,minmax(0,1fr))}.route:before{display:none}}
+@media(max-width:600px){.route{grid-template-columns:1fr}.st{flex-direction:row;align-items:flex-start;gap:12px}.st .dot{margin:0;flex:none}}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:34px}
+.stats div{background:#fff;color:#14162E;border-radius:14px;padding:14px 18px}
+.stats b{display:block;font-size:clamp(20px,2.4vw,26px);color:#1E3B8B;line-height:1.2}
+.stats span{font-size:14px;color:#4A4F63}
+h2{font-size:clamp(22px,2.6vw,28px);font-weight:700;color:var(--h);margin:0 0 16px;display:flex;align-items:center;gap:10px}
+h2:before{content:"";width:6px;height:24px;border-radius:3px;background:var(--y);flex:none}
+.sec+.sec{margin-top:40px}
+.who{display:flex;flex-wrap:wrap;gap:8px}
+.who span{background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:7px 16px;font-size:15px;font-weight:600}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.f{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:18px 20px}
+.f h3{font-size:18px;font-weight:700}
+.f p{font-size:15px;color:var(--mut);margin-top:4px}
+.f.y{background:var(--ysoft);border-color:var(--yline)}
+.steps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;list-style:none}
+.steps li{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:14px 8px;text-align:center;font-size:14px;font-weight:600;line-height:1.4}
+.steps b{display:flex;width:32px;height:32px;border-radius:50%;background:var(--navy);color:#fff;align-items:center;justify-content:center;margin:0 auto 8px}
+.mods-h{font-size:clamp(28px,4vw,42px);font-weight:700;line-height:1.2}
+.k{font-size:15px;font-weight:700;color:var(--or)}
+.lead{color:var(--mut);margin:6px 0 20px}
+.m{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:18px 20px;position:relative}
+.m.hl{background:var(--ysoft);border-color:var(--yline)}
+.m .n{position:absolute;left:16px;top:12px;font-size:32px;font-weight:700;color:light-dark(#E3E8FA,#2A3260);direction:ltr}
+.m h3{font-size:18px;font-weight:700;color:var(--h);padding-left:56px}
+.m ul{list-style:none;margin-top:8px}
+.m li{font-size:15px;color:var(--mut);padding-right:16px;position:relative}
+.m li:before{content:"";position:absolute;right:0;top:10px;width:7px;height:7px;border-radius:50%;background:var(--y)}
+.pj{margin-top:10px;font-size:14px;font-weight:700;color:var(--or)}
+.outs{display:flex;flex-wrap:wrap;gap:10px}
+.outs span{background:var(--navy);color:#fff;border-radius:12px;padding:9px 16px;font-size:15px;font-weight:600}
+.cert{margin-top:24px;background:var(--ysoft);border:1.5px solid var(--yline);border-radius:16px;padding:16px 20px}
+.cert b{font-size:18px;display:block}.cert span{font-size:15px;color:var(--mut)}
+.cta{background:#14162E;color:#fff;padding-bottom:calc(clamp(28px,4vw,56px) + env(safe-area-inset-bottom,0px))}
+.cta .wrap{display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between}
+.cta h3{font-size:clamp(24px,3vw,30px);font-weight:700}
+.cta p{font-size:15px;color:#C9D3F2;margin-top:4px}
+.btn{background:var(--y);color:#14162E;border-radius:30px;padding:14px 26px;font-size:20px;font-weight:700;display:inline-flex;align-items:center;gap:10px;direction:ltr;text-decoration:none;white-space:nowrap}
+.btn:hover{filter:brightness(1.05)}.btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media(max-width:820px){.steps{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){.pay{grid-template-columns:1fr}.me{width:100%;max-width:340px}.top{grid-template-columns:1fr}.me{order:-1;margin:0 auto}.me img{width:170px;height:170px}.stats{grid-template-columns:1fr}.g2{grid-template-columns:1fr}}
+</style>
+
+<header class="hero band"><div class="wrap">
+ <div class="top">
+  <div>
+   <div class="kick">دورة تدريبية · للباحثين وطلاب الدراسات العليا</div>
+   <h1>تحليل البيانات بـ SPSS<br><span>من الصفر للاحتراف</span></h1>
+   <p class="sub">من سؤال البحث وتنظيف البيانات إلى اختبار الفرضيات وكتابة النتائج بنظام APA، على استبيان شامل: ديموغرافي ومالي وصحي.</p>
+   <p class="tl"><b>Best AI Tools for Data Analysis</b><br>SPSS and Claude: which one is accurate?</p>
+  </div>
+  <div class="me"><img src="me_big.jpg" alt="مريم البرعي"><span class="ar">مريم البرعي</span><i>Senior Data Analyst</i><p>7 سنوات في تحليل البيانات وأكثر من 150 مشروعًا بحثيًا مع طلبة الدراسات العليا والباحثين.</p></div>
+ </div>
+ <div class="stats">
+  <div><b>6 أجزاء · 16 ساعة</b><span>8 جلسات حتى فصل النتائج</span></div>
+  <div><b>أكثر من 150</b><span>مشروع بحثي وتحليل بيانات للمدرّبة</span></div>
+  <div><b>6 مشاريع</b><span>على استبيان شامل لـ400 مشارك</span></div>
+ </div>
+</div></header>
+
+<main class="band"><div class="wrap">
+ <section class="sec"><h2>لمن الدورة؟</h2>
+  <div class="who"><span>طلبة الماجستير</span><span>طلبة الدكتوراه</span><span>الباحثون</span><span>أعضاء هيئة التدريس</span><span>العاملون في القطاع الصحي</span><span>المعلمون</span></div>
+ </section>
+ <section class="sec"><h2>ما يميّز الدورة</h2>
+  <div class="g2">
+   <div class="f y"><h3>شرح مفصّل بمستوى الدراسات العليا</h3><p>كل تحليل: متى أستخدمه، وكيف أطبّقه، وكيف أقرأ نتائجه وأكتبها في الرسالة.</p></div>
+   <div class="f"><h3>بيانات تناسب تخصصك</h3><p>ملف واحد يجمع الجوانب الديموغرافية والمالية والصحية، يناسب التعليم والصحة والإدارة والهندسة.</p></div>
+   <div class="f"><h3>فقرة نتائج جاهزة لكل تحليل</h3><p>تخرج بنص وجدول بنظام APA تقدر تبني عليه فصل النتائج.</p></div>
+   <div class="f"><h3>Claude مساعد، لا بديل</h3><p>تسأل Claude، ثم تتحقق من كل رقم في SPSS، وتوثّق استخدامه حسب سياسة جامعتك.</p></div>
+  </div>
+ </section>
+ <section class="sec"><h2>كل تحليل نشرحه في 6 خطوات</h2>
+  <ol class="steps"><li><b>1</b>متى أستخدمه؟</li><li><b>2</b>جاهزية البيانات</li><li><b>3</b>التطبيق في SPSS</li><li><b>4</b>قراءة النتائج</li><li><b>5</b>كتابة التقرير</li><li><b>6</b>أخطاء شائعة</li></ol>
+ </section>
+ <section class="sec mapwrap" id="map"><h2>خريطة التعلم</h2>
+  <a class="mapimg" href="learning_map.webp" target="_blank" rel="noopener"><img src="learning_map.webp" alt="خريطة التعلم: ست محطات من أساسيات الإحصاء إلى الثبات والانحدار وكتابة النتائج" width="1200" height="675" loading="lazy"></a>
+ </section>
+ <section class="sec">
+  <div class="k">محاور الدورة</div>
+  <div class="mods-h">من ملف خام إلى تقرير احترافي</div>
+  <p class="lead">6 محاور، وكل محور ينتهي بمشروع عملي على استبيان لـ400 شخص: ديموغرافي ومالي وصحي.</p>
+  <div class="g2" id="mods"></div>
+ </section>
+ <section class="sec"><h2>تطلع من الدورة بـ</h2>
+  <div class="outs"><span>ملف SPSS نظيف ومجهّز</span><span>سجل تنظيف وفقرة منهجية</span><span>فقرة APA لكل تحليل</span><span>فصل نتائج مختصر</span></div>
+  <div class="cert"><b>🎓 شهادة حضور</b><span>لمن يكمل محاور الدورة · التقديم بالعربية والمصطلحات بالإنجليزية</span></div>
+ </section>
+ <section class="sec" id="payment"><h2>طريقة الدفع</h2>
+  <div class="pay">
+   <div class="price"><div class="l">المبلغ المطلوب</div><b>38 ر.ع</b><p>تحويل بنكي، وعمولة التحويل على المحوِّل بحيث يصل المبلغ كاملًا.</p></div>
+   <ol class="paysteps">
+    <li>راسلنا على واتساب <b dir="ltr">+968 7698 4791</b>، وتصلك تفاصيل الحساب البنكي على الخاص.</li>
+    <li>حوِّل مبلغ <b>38 ر.ع</b> إلى الحساب.</li>
+    <li>أرسل صورة إيصال التحويل مع اسمك.</li>
+    <li>يصلك تأكيد التسجيل ورابط Zoom.</li>
+   </ol>
+  </div>
+ </section>
+</div></main>
+
+<footer class="cta band"><div class="wrap">
+ <div><h3>للتسجيل والاستفسار</h3><p>الرسوم 38 ر.ع · التسجيل عبر الواتساب</p><p>ملفات التمرين ونماذج فقرات النتائج مع الدورة</p></div>
+ <a class="btn" href="https://wa.me/96876984791"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#25D366"/><path d="M17.3 14.6c-.3-.1-1.6-.8-1.8-.9-.2-.1-.4-.1-.6.1-.2.3-.7.9-.8 1-.2.2-.3.2-.6.1-.3-.1-1.1-.4-2.1-1.3-.8-.7-1.3-1.5-1.4-1.8-.2-.3 0-.4.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1.1 2.7c.1.2 1.8 2.8 4.4 3.9 2.1.8 2.5.7 3 .6.5-.1 1.6-.6 1.8-1.3.2-.6.2-1.2.2-1.3-.1-.1-.3-.2-.6-.3z" fill="#fff"/></svg>+968 7698 4791</a>
+</div></footer>
+
+<script>
+{
+const M=[
+ ["01","افهم بياناتك قبل ما تحللها",["أنواع البيانات والمتغيرات في ملفك","لخّص بياناتك بأرقام تحكي القصة","من سؤالك إلى التحليل المناسب"],"من شارك في الاستبيان؟",0],
+ ["02","بيانات نظيفة = نتائج موثوقة",["اكتشف القيم المفقودة والأخطاء والتكرار","افصل الخطأ عن الحالة الحقيقية","وثّق كل تعديل بسجل احترافي"],"تنظيف ملف الاستبيان",1],
+ ["03","جهّز ملفك للتحليل باحتراف",["ادمج عدة ملفات في ملف واحد","أنشئ متغيرات وفئات جديدة بضغطة","غيّر شكل بياناتك حسب التحليل"],"ملف واحد من أربعة ملفات",0],
+ ["04","حوّل الأرقام إلى رؤى ورسوم",["استكشف بياناتك واكتشف أنماطها","رسوم بيانية واضحة تقنع القارئ","اكتشف العلاقات بين المتغيرات"],"الدخل والنوم والرفاه",0],
+ ["05","اختبر أفكارك بالبيانات",["قارن بين الفئات بثقة","اختر التحليل المناسب لبياناتك","اعرف حجم الفرق، مو بس وجوده"],"من يستفيد ومن يتعثر؟",0],
+ ["06","من التحليل إلى تقرير احترافي",["تأكد من جودة الاستبيان وموثوقيته","اكتشف العوامل اللي تتنبأ بالنتيجة","تقرير وجداول جاهزة للرسالة والنشر"],"تقرير نتائج الاستبيان",1]];
+const S=[
+ ["1","الجلستان 1 و2 · 4 ساعات","أساسيات الإحصاء","من شارك في الاستبيان؟",["SPSS","Mean · SD"],"ملف SPSS <b>معرَّف</b> + جدول ملخص"],
+ ["2","الجلسة 3 · ساعتان","تنظيف البيانات","تنظيف ملف الاستبيان",["Missing 999","Boxplot"],"ملف نظيف + <b>سجل تنظيف</b>"],
+ ["3","الجلستان 4 و5 · 4 ساعات","إعادة بناء البيانات","ملف واحد من أربعة أجزاء",["Compute","Merge Files"],"ملف <b>جاهز للتحليل</b> من 4 أجزاء"],
+ ["4","الجلسة 6 · ساعتان","التحليل والرسوم","الدخل والنوم والرفاه",["Charts","Correlation"],"3 رسوم + <b>فقرة نتائج</b>"],
+ ["5","الجلسة 7 · ساعتان","اختبار الفرضيات","من يستفيد ومن يتعثر؟",["t-test · ANOVA","Chi-square"],"فقرات <b>APA</b> + حجم الأثر"],
+ ["6","الجلسة 8 · ساعتان","الثبات والانحدار وكتابة النتائج","تقرير نتائج الاستبيان",["Cronbach α","Regression"],"<b>فصل نتائج</b> + جداول APA"]];
+const RT=document.getElementById("route");if(RT)RT.innerHTML=S.map(([n,s,t,p,g,o])=>`<li class="st"><div class="dot">${n}</div><div class="cd"><span class="ses">${s}</span><h3>${t}</h3><div class="pj">المشروع ${n}: ${p}</div><div class="tags">${g.map(x=>`<span>${x}</span>`).join("")}</div><div class="out">${o}</div></div></li>`).join("");
+document.getElementById("mods").innerHTML=M.map(([n,t,l,p,h])=>`<div class="m${h?" hl":""}"><div class="n">${n}</div><h3>${t}</h3><ul>${l.map(x=>`<li>${x}</li>`).join("")}</ul><div class="pj">المشروع: ${p}</div></div>`).join("");
+}
+</script>
+
+</html>
