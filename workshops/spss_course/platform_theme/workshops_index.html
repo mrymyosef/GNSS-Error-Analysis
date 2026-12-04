@@ -64,11 +64,37 @@ body{background:#F7F8FA}
 .btn.o{background:#fff;color:var(--pri);border-color:var(--pri)}
 .note{background:var(--pri-50);color:#24305E}
 .note a{color:var(--pri)}
+
+/* شهادات + يوتيوب */
+.gal{padding:8px 16px 48px}
+.gal h2{font:700 26px "Readex Pro";margin:28px 0 6px;color:var(--ink)}
+.gal .sub{color:var(--mut);margin:0 0 16px}
+.yt{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;background:var(--pri);color:#fff;border-radius:18px;padding:20px 22px;margin-top:8px}
+.yt b{font:700 20px "Readex Pro";display:block}.yt span{color:#DCE3F7;font-size:14px}
+.yt a{background:var(--y);color:var(--pri-d);font-weight:700;text-decoration:none;border-radius:12px;padding:10px 18px;white-space:nowrap}
+.yt a:hover{filter:brightness(1.05)}
+.cg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.cg a{display:block;border-radius:14px;overflow:hidden;border:1px solid var(--line);box-shadow:0 10px 24px rgba(17,19,34,.08);transition:transform .2s}
+.cg a:hover{transform:translateY(-3px)}
+.cg img{display:block;width:100%;height:auto}
+.gal .cnote{font-size:13px;color:var(--mut);margin-top:10px}
+@media(max-width:760px){.cg{grid-template-columns:1fr}.yt{flex-direction:column;align-items:flex-start}}
 </style>
 </head>
 <body>
 <header class="hero"><div class="wrap"><a class="back" href="/">→ الرجوع للصفحة الرئيسية</a><h1>📅 الورش والفعاليات</h1><p>ورش مباشرة على Zoom في تحليل البيانات · تُسجَّل للي ما قدر يحضر</p></div></header>
 <main class="wrap ev" id="app"></main>
+<section class="wrap gal" id="certs">
+ <div class="yt"><div><b>▶ تسجيلات الورش على يوتيوب</b><span>تابع الورش السابقة والمقاطع القصيرة على قناة <bdi dir="ltr">@mrym_data</bdi></span></div><a href="https://www.youtube.com/@mrym_data" target="_blank" rel="noopener">افتح القناة</a></div>
+ <h2>🎓 من شهادات المشاركين</h2>
+ <p class="sub">ورشة «<bdi dir="ltr">Analyse Your Data with Confidence Using SPSS &amp; Claude</bdi>» · الثلاثاء 10 نوفمبر 2026 · أونلاين · بتنظيم كرسي الإيسيسكو لأخلاقيات الذكاء الاصطناعي، جامعة التقنية والعلوم التطبيقية</p>
+ <div class="cg">
+  <a href="certs/c1.jpg" target="_blank" rel="noopener"><img src="certs/c1.jpg" alt="عينة من شهادة حضور ورشة SPSS و Claude" loading="lazy" width="1008" height="698"></a>
+  <a href="certs/c2.jpg" target="_blank" rel="noopener"><img src="certs/c2.jpg" alt="عينة من شهادة حضور ورشة SPSS و Claude" loading="lazy" width="1200" height="855"></a>
+  <a href="certs/c3.jpg" target="_blank" rel="noopener"><img src="certs/c3.jpg" alt="عينة من شهادة حضور ورشة SPSS و Claude" loading="lazy" width="1200" height="842"></a>
+ </div>
+ <p class="cnote">أسماء المشاركين مخفية حفاظًا على خصوصيتهم.</p>
+</section>
 <script src="events.js"></script>
 <script>
 const WA='96876984791';
