@@ -145,12 +145,29 @@ img{display:block;max-width:100%}
 .trainer p{color:var(--mut);margin-top:8px;font-size:16px}
 .trainer .lnk{display:inline-block;margin-top:10px;font-size:15px}
 
-/* الآراء (تظهر بعد إضافة آراء حقيقية) */
-.reviews{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:32px}
-.rv{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:22px}
-.rv p{font-size:16px;color:var(--txt)}
-.rv footer{margin-top:14px;font-size:14px;color:var(--mut)}
-.rv footer b{color:var(--ink);display:block}
+/* آراء المتدربين */
+.rv-wrap{display:grid;grid-template-columns:260px minmax(0,1fr);gap:clamp(20px,4vw,48px);margin-top:32px;align-items:start}
+.score{position:sticky;top:calc(var(--nav) + 20px)}
+.score b{display:block;font-family:"Readex Pro";font-size:72px;line-height:1;color:var(--ink)}
+.stars{color:var(--sec);letter-spacing:2px;font-size:20px;margin-top:8px}
+.score>span{display:block;color:var(--mut);font-size:15px}
+.score p{margin-top:16px;padding-top:16px;border-top:1px solid var(--line);font-weight:600;color:var(--ink)}
+.score p strong{font-family:"Readex Pro";color:var(--pri);font-size:20px}
+.score small{display:block;margin-top:6px;color:var(--mut);font-size:13px}
+.reviews{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.rv{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:22px;display:flex;flex-direction:column;gap:12px}
+.rv.big{grid-column:1/-1}
+.rv .stars{font-size:15px;margin:0}
+.rv p{font-size:16.5px;color:var(--ink);flex:1}
+.rv.big p{font-size:clamp(17px,1.8vw,19.5px);font-weight:500}
+.rv p[dir=ltr]{text-align:left}
+.rv footer{font-size:14px;color:var(--mut)}
+.rv footer b{color:var(--ink);font-weight:600}
+.hero-rate{display:flex;align-items:center;gap:8px;margin-top:16px;font-size:14.5px;color:var(--mut);text-decoration:none;width:max-content}
+.hero-rate .stars{font-size:15px;margin:0}
+.hero-rate b{color:var(--ink)}
+@media (max-width:960px){.rv-wrap{grid-template-columns:1fr}.score{position:static;display:grid;grid-template-columns:auto 1fr;column-gap:16px;align-items:center}.score b{grid-row:span 2;font-size:56px}.score .stars{margin:0}.score p,.score small{grid-column:1/-1}}
+@media (max-width:640px){.reviews{grid-template-columns:1fr}}
 
 /* التسجيل (قسم واحد يجمع السعر والخطوات والتواصل) */
 .reg{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);border-radius:20px;overflow:hidden;border:1px solid var(--line);margin-top:32px}
@@ -210,7 +227,6 @@ footer.site nav{display:flex;gap:18px;flex-wrap:wrap}
  .steps{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:22px}
  .steps li:nth-child(3):after{display:none}
  .split,.reg{grid-template-columns:1fr}
- .reviews{grid-template-columns:1fr}
 }
 .menu li.m-login{display:none}
 @media (max-width:640px){
@@ -253,6 +269,7 @@ footer.site nav{display:flex;gap:18px;flex-wrap:wrap}
    <li><a href="#why">الدورة</a></li>
    <li><a href="#axes">المحاور</a></li>
    <li><a href="#trainer">المدربة</a></li>
+   <li><a href="#reviews">الآراء</a></li>
    <li><a href="#register">التسجيل</a></li>
    <li><a href="#faq">الأسئلة</a></li>
    <li><a href="/workshops/">الورش</a></li>
@@ -278,6 +295,7 @@ footer.site nav{display:flex;gap:18px;flex-wrap:wrap}
     <a class="btn" href="#register">سجّل في الدورة <span class="ar">←</span></a>
     <a class="lnk" href="#axes">شوف محاور الدورة</a>
    </div>
+   <a class="hero-rate rv-in d3" href="#reviews"><span class="stars" aria-hidden="true">★★★★★</span><span><b>4.7</b> من 22 تقييمًا من متدربين سابقين</span></a>
    <div class="facts rv-in d3">
     <div><b>6 محاور</b><span>16 ساعة تدريبية</span></div>
     <div><b>8 جلسات</b><span>حتى فصل النتائج</span></div>
@@ -382,17 +400,28 @@ footer.site nav{display:flex;gap:18px;flex-wrap:wrap}
  </div>
 </section>
 
-<!-- آراء المتدربين: يظهر القسم بعد إضافة آراء حقيقية بإذن أصحابها (احذف hidden وأضف رابط «الآراء» في القائمة)
-<section class="sec" id="reviews" hidden>
+<section class="sec" id="reviews">
  <div class="wrap">
-  <span class="eyebrow">آراء المتدربين</span>
-  <h2 class="h2">من الدفعات السابقة</h2>
-  <div class="reviews">
-   <blockquote class="rv"><p>«نص الرأي كما كتبه صاحبه»</p><footer><b>الاسم</b>المرحلة أو التخصص</footer></blockquote>
+  <span class="eyebrow rv-in">آراء المتدربين</span>
+  <h2 class="h2 rv-in">من الدفعات السابقة</h2>
+  <div class="rv-wrap">
+   <div class="score rv-in">
+    <b>4.7</b>
+    <div class="stars" aria-label="4.7 من 5">★★★★★</div>
+    <span>من 22 تقييمًا</span>
+    <p><strong>91%</strong> منحوا الدورة خمس نجوم</p>
+    <small>من صفحة تقييمات الدورة</small>
+   </div>
+   <div class="reviews">
+    <blockquote class="rv big rv-in"><div class="stars" aria-label="5 من 5">★★★★★</div><p>«شرح جميل ومبسط ما شاء الله فادني كتير جدا حضور الكورس حسن من مستوايا في الاحصاء ويقدر اكمل في مجال تحليل البيانات ان شاء الله»</p><footer><b>متدرب في الدورة</b></footer></blockquote>
+    <blockquote class="rv rv-in"><div class="stars" aria-label="5 من 5">★★★★★</div><p dir="ltr">“One of the best Courses in SPSS analysis step by step that delivered by an expert in Data science. Highly recommend 💯👍”</p><footer><b>rwad2</b></footer></blockquote>
+    <blockquote class="rv rv-in d1"><div class="stars" aria-label="5 من 5">★★★★★</div><p dir="ltr">“It is a very good course, I recommend everyone to take it”</p><footer><b>Aladdin</b></footer></blockquote>
+    <blockquote class="rv rv-in"><div class="stars" aria-label="5 من 5">★★★★★</div><p>«شرح وافي وممتاز»</p><footer><b>متدرب في الدورة</b></footer></blockquote>
+    <blockquote class="rv rv-in d1"><div class="stars" aria-label="5 من 5">★★★★★</div><p dir="ltr">“Great course”</p><footer><b>abdullahajab</b></footer></blockquote>
+   </div>
   </div>
  </div>
 </section>
--->
 
 <section class="sec" id="register">
  <div class="wrap">
