@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>الدخول لمنصة دورة SPSS</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0F1B3D;--ink:#14162E;--mut:#5A6078;--line:#E3E7F3;--blue:#3056C8;--teal:#12B5A5;--red:#E5484D;--y:#F6C945}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+body{min-height:100vh;color:var(--ink);font:16px/1.75 "IBM Plex Sans Arabic",Tahoma,sans-serif;background:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px) 0 0/44px 44px,linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px) 0 0/44px 44px,radial-gradient(120% 90% at 30% 30%,#1B2E63 0%,#0F1B3D 55%,#0A1229 100%);padding:40px max(16px,4vw)}
+h1,h2{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif}
+.wrap{max-width:900px;margin:0 auto}
+.top{color:#fff;text-align:center}
+.top a{color:#C9D3F2;font-size:14px;text-decoration:none}
+.top h1{font-size:clamp(26px,4vw,38px);line-height:1.35;margin-top:10px}
+.top h1 span{background:linear-gradient(90deg,#4F7BF0,#12B5A5);-webkit-background-clip:text;background-clip:text;color:transparent}
+.top p{color:#C9D3F2;margin-top:6px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:28px}
+.card{background:#fff;border-radius:18px;padding:24px;box-shadow:0 14px 34px rgba(0,0,0,.25)}
+.card h2{font-size:21px}
+.card p.d{color:var(--mut);font-size:15px;margin-top:4px}
+label{display:block;font-weight:600;font-size:14px;margin-top:16px}
+input{width:100%;margin-top:6px;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;font:600 18px/1.4 "IBM Plex Sans Arabic",monospace;letter-spacing:.06em;text-align:center;direction:ltr;text-transform:uppercase}
+input:focus{outline:2px solid var(--blue);border-color:transparent}
+.btn{display:inline-flex;justify-content:center;align-items:center;gap:8px;width:100%;margin-top:14px;border:0;border-radius:999px;padding:12px 20px;font:700 16px "IBM Plex Sans Arabic",sans-serif;cursor:pointer;text-decoration:none;color:#fff;background:linear-gradient(90deg,#3056C8,#12B5A5)}
+.btn.wa{background:#1FA855}
+.err{margin-top:12px;background:#FDECEC;color:#B4232A;border-radius:10px;padding:8px 12px;font-size:14.5px}
+.err[hidden]{display:none}
+ol{margin:14px 22px 0 0;display:flex;flex-direction:column;gap:8px;font-size:15px}
+.price{display:flex;align-items:baseline;gap:8px;margin-top:10px}
+.price b{font-family:"Readex Pro";font-size:34px;color:var(--navy)}
+.small{font-size:13px;color:var(--mut);margin-top:10px}
+@media(max-width:720px){.cards{grid-template-columns:1fr}}
+/* === هوية موحّدة مع صفحة الهبوط === */
+:root{--navy:#1E3B8B;--pri:#1E3B8B;--pri-d:#152B68;--pri-50:#EEF1F9;--blue:#1E3B8B;--teal:#1E3B8B;--y:#F7C948;--ink:#111322;--mut:#5F6375;--line:#E5E7EE}
+body{background:#F7F8FA}
+.top{color:var(--ink)}
+.top a{color:var(--pri);font-weight:600}
+.top h1 span{background:linear-gradient(transparent 66%,var(--y) 66%,var(--y) 90%,transparent 90%);-webkit-background-clip:border-box;background-clip:border-box;color:var(--pri);padding:0 4px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.top p{color:var(--mut)}
+.card{border:1px solid var(--line);box-shadow:0 10px 30px rgba(17,19,34,.06);border-radius:16px}
+input:focus{outline-color:var(--pri)}
+.btn,.btn.wa{background:var(--pri);border-radius:12px;transition:background .2s}
+.btn:hover,.btn.wa:hover{background:var(--pri-d)}
+.price b{color:var(--pri)}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div class="top"><a href="/">→ صفحة الدورة</a><h1>منصة دورة<br><span>تحليل البيانات بـ SPSS</span></h1><p>المنصة للمشتركين في الدورة: الفيديوهات، الشرائح، ملفات التمرين، المشاريع والورش.</p></div>
+ <div class="cards">
+  <form class="card" method="post" action="/api/login">
+   <h2>🔑 عندي كود</h2>
+   <p class="d">اكتب كود الاشتراك اللي وصلك على الواتساب بعد الدفع.</p>
+   <label for="code">كود الاشتراك</label>
+   <input id="code" name="code" required autocomplete="one-time-code" placeholder="SPSS-XXXX-XXXX" spellcheck="false" autocapitalize="characters">
+   <div class="err" id="err" hidden>الكود غير صحيح أو موقوف. تأكد منه، أو راسلنا على الواتساب.</div>
+   <button class="btn" type="submit">ادخل المنصة ←</button>
+   <p class="small">تدخل الكود مرة وحدة، والجهاز يتذكرك.</p>
+  </form>
+  <div class="card">
+   <h2>📝 ما اشتركت بعد؟</h2>
+   <div class="price"><b>375 ر.س</b><span>الدورة كاملة</span></div>
+   <ol>
+    <li>راسلنا على الواتساب، وتوصلك تفاصيل الحساب البنكي.</li>
+    <li>حوّل المبلغ، وأرسل صورة الإيصال مع اسمك.</li>
+    <li>يوصلك <b>كود الاشتراك</b>، وتدخل المنصة على طول.</li>
+   </ol>
+   <a class="btn wa" href="https://wa.me/96876984791?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%A8%D9%8A%20%D8%A3%D8%B4%D8%AA%D8%B1%D9%83%20%D9%81%D9%8A%20%D8%AF%D9%88%D8%B1%D8%A9%20%D8%AA%D8%AD%D9%84%D9%8A%D9%84%20%D8%A7%D9%84%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA%20%D8%A8%D9%80%20SPSS" target="_blank" rel="noopener">اشترك عبر الواتساب</a>
+   <p class="small">عمولة التحويل على المحوِّل بحيث يصل المبلغ كاملًا.</p>
+  </div>
+ </div>
+</div>
+<script>if(/[?&]e=1/.test(location.search))document.getElementById('err').hidden=false;</script>
+</body>
+</html>
