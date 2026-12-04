@@ -1,0 +1,24 @@
+/* === هوية موحّدة مع صفحة الهبوط: كحلي + أصفر === */
+:root{--navy:#1E3B8B;--pri-d:#152B68;--y:#F7C948;--ac:#1E3B8B;--bg:light-dark(#F7F8FA,#0C1122);--ink:light-dark(#111322,#E8ECF7);--mut:light-dark(#5F6375,#A3ADC8);--line:light-dark(#E5E7EE,#2A3352)}
+.hero{background:var(--navy)}
+.hero:before{display:none}
+.hero h1 span{color:var(--y)}
+.lh{background:light-dark(#fff,#151C33);color:var(--ink);border-bottom:1px solid var(--line)}
+.lh h2{color:var(--ink)}
+.lvrow,.meta{color:var(--mut)}
+.lh .bar i{background:var(--line)}.lh .bar i.on{background:var(--y)}
+.hook{border-top:4px solid var(--y);box-shadow:0 12px 30px rgba(17,19,34,.08)}
+.hook .big{color:var(--navy)}
+.card,.step,.qz,.res,.rep{border-radius:16px}
+.ghost{border-radius:12px}
+.sn,.qq span{background:var(--navy)}
+.sec:before{background:var(--y)}
+.nav{background:var(--navy)}
+.bonus{background:var(--navy)}
+.badge.won{border-color:var(--navy)}
+.badge.won .md{background:radial-gradient(circle at 35% 30%,#fff,var(--y) 80%);box-shadow:0 0 0 5px var(--card),0 0 0 8px var(--navy)}
+.badge.won b{color:var(--navy)}
+.cert{background:var(--navy)}
+.foot{background:var(--navy)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .lh h2,:root:not([data-theme=light]) .hook .big,:root:not([data-theme=light]) .badge.won b{color:#C9D3F2}}
+:root[data-theme=dark] .lh h2,:root[data-theme=dark] .hook .big,:root[data-theme=dark] .badge.won b{color:#C9D3F2}
