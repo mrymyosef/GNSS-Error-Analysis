@@ -1,0 +1,12 @@
+/* === هوية موحّدة v2: كحلي أغمق + ألوان أوضح + أرقام موحّدة === */
+:root{--navy:#152B68;--ac:#152B68}
+body,input,textarea,button{font-family:"IBM Plex Sans","IBM Plex Sans Arabic",Tahoma,sans-serif}
+.cert p{color:#E6EBF8}
+.cbox{background:rgba(5,12,40,.28)}
+.cbox input::placeholder{color:rgba(247,201,72,.7)}
+.medals div{color:#DCE3F7;font-weight:500}
+.medals i{opacity:.85;filter:grayscale(.35);background:rgba(255,255,255,.07);border-color:rgba(247,201,72,.5)}
+.medals .w i{border-color:var(--y);background:radial-gradient(circle at 35% 30%,#fff,var(--y) 80%)}
+.medals .w{color:var(--y);font-weight:700}
+.prog #won{font-size:40px;color:var(--y);font-weight:700}
+.qq span,.sn,.chip,.kpi b{display:inline-block;unicode-bidi:isolate}
