@@ -6,7 +6,8 @@ blk=m.group(0)
 kau=re.search(r'<img class="kau"[^>]*>',blk).group(0); utas=re.search(r'<img class="utas"[^>]*>',blk).group(0)
 def card(img,hide): 
     img2=img.replace('alt="','alt="" data-a="') if hide else img
-    return f'<li{" aria-hidden=\"true\"" if hide else ""}>{img2}</li>'
+    ah=' aria-hidden="true"' if hide else ''
+    return '<li'+ah+'>'+img2+'</li>'
 items=lambda hide:''.join(card(kau,hide)+card(utas,hide) for _ in range(3))
 new=f'''<div class="acad" aria-label="اعتماد أكاديمي">
  <div class="wrap acad-head"><p>دورة معتمدة أكاديميًا من</p></div>
