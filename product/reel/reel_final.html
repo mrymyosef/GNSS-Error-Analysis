@@ -54,6 +54,7 @@ body{width:1080px;height:1920px;overflow:hidden;position:relative;font-family:La
 .svc{color:#F3D9D2;font-weight:400;font-size:40px;margin-top:8px;opacity:.9}
 #prog{position:absolute;bottom:0;right:0;height:14px;background:#D99A8A;z-index:10}
 .demo{position:absolute;bottom:60px;left:0;right:0;text-align:center;color:#F3D9D2;font-size:34px;font-weight:700;z-index:9;opacity:.85}
+.tw{font-family:Inter,sans-serif;direction:ltr;unicode-bidi:isolate;font-size:.82em;font-weight:inherit}
 </style>
 </head>
 <body>
@@ -65,7 +66,7 @@ body{width:1080px;height:1920px;overflow:hidden;position:relative;font-family:La
   <div class="title"><span class="pill">جمعتي بياناتك… <span class="hl">وبعدين؟</span></span></div>
   <div class="card" style="top:560px;background:transparent;box-shadow:none">
     <div class="chips">
-      <div class="chip c1">اختبار ت؟</div>
+      <div class="chip c1"><span class="tw">t-test</span>؟</div>
       <div class="chip c2">تحليل التباين؟</div>
       <div class="chip c3">كاي تربيع؟</div>
     </div>
@@ -77,7 +78,7 @@ body{width:1080px;height:1920px;overflow:hidden;position:relative;font-family:La
   <div class="title"><span class="pill">وإذا اخترتي <span class="hl">غلط</span>؟</span></div>
   <div class="card note" style="top:640px">
     <div class="lbl">SUPERVISOR'S COMMENT</div>
-    <div class="q">«الاختبار المستخدم<br>غير مناسب»</div>
+    <div class="q">«الـ<span class="tw">test</span> المستخدم<br>غير مناسب»</div>
   </div>
 </div>
 
@@ -89,9 +90,9 @@ body{width:1080px;height:1920px;overflow:hidden;position:relative;font-family:La
 
 <!-- S3 map -->
 <div class="scene" id="s3">
-  <div class="title"><span class="pill">خريطة قرار + <span class="hl">20 اختبار</span></span></div>
+  <div class="title"><span class="pill">خريطة قرار + <span class="hl">20 <span class="tw">tests</span></span></span></div>
   <div class="page" id="p8" style="top:390px;margin-left:-320px"><img src="assets/hp8.png"></div>
-  <div class="badge" id="b20" style="left:60px;top:1100px"><div class="n">20</div><div class="t">اختباراً</div></div>
+  <div class="badge" id="b20" style="left:60px;top:1100px"><div class="n">20</div><div class="t"><span class="tw">tests</span></div></div>
 </div>
 
 <!-- S4 claude -->
@@ -130,7 +131,7 @@ body{width:1080px;height:1920px;overflow:hidden;position:relative;font-family:La
 <script>
 const T = 30.89;
 const S = [[0, 5.6], [5.6, 9.69], [9.69, 15.6], [15.6, 20.02], [20.02, 26.02], [26.02, 26.02], [26.02, 30.89]];
-const C = [[0.04, 1.21, "<span class=\"b\">جمعتي بياناتك</span>"], [1.23, 3.97, "<span class=\"b\">وفتحتي <span class=\"en\" style=\"font-size:.8em\">SPSS</span>. <span class=\"k\">وبعدين؟</span> اختبار ت؟</span>"], [4.0, 5.65, "<span class=\"b\">أنوفا؟ كاي تربيع؟</span>"], [5.65, 7.46, "<span class=\"b\">وإذا اخترتي <span class=\"k\">غلط،</span> الملاحظة</span>"], [7.46, 9.69, "<span class=\"b\">جاهزة: الاختبار غير مناسب.</span>"], [9.69, 10.69, "<span class=\"b\">عشان هيك</span>"], [10.7, 12.41, "<span class=\"b\">عملتلك دليل «أي اختبار</span>"], [12.41, 13.75, "<span class=\"b\">أستخدم؟» أربع أسئلة بس</span>"], [13.75, 15.6, "<span class=\"b\">بتوصلك للاختبار <span class=\"k\">الصح.</span></span>"], [15.6, 17.82, "<span class=\"b\">فيه عشرين اختبار <span class=\"k\">مشروح،</span> مع</span>"], [17.82, 20.02, "<span class=\"b\">الشروط والبديل وطريقة كتابة النتيجة.</span>"], [20.05, 22.29, "<span class=\"b\">والجديد: خمس أوامر جاهزة</span>"], [22.29, 23.88, "<span class=\"b\"><span class=\"k\">لكلود،</span> بتفحصي فيها</span>"], [23.88, 26.02, "<span class=\"b\">الشروط وبتقرئي المخرجات.</span>"], [26.02, 27.41, "<span class=\"b\"><span class=\"k\">الرابط بالبايو</span> 👆</span>"], [27.5, 28.7, "<span class=\"b\">وإذا بدك حد يحلل معك،</span>"], [28.7, 30.740000000000002, "<span class=\"b\"><span class=\"k\">الخاص مفتوح</span> 📩</span>"]];
+const C = [[0.04, 1.21, "<span class=\"b\">جمعتي بياناتك</span>"], [1.23, 3.97, "<span class=\"b\">وفتحتي <span class=\"en\" style=\"font-size:.8em\">SPSS</span>. <span class=\"k\">وبعدين؟</span> <span class=\"tw\">t-test</span>؟</span>"], [4.0, 5.65, "<span class=\"b\">أنوفا؟ كاي تربيع؟</span>"], [5.65, 7.46, "<span class=\"b\">وإذا اخترتي <span class=\"k\">غلط،</span> الملاحظة</span>"], [7.46, 9.69, "<span class=\"b\">جاهزة: الـ<span class=\"tw\">test</span> غير مناسب.</span>"], [9.69, 10.69, "<span class=\"b\">عشان هيك</span>"], [10.7, 12.41, "<span class=\"b\">عملتلك دليل «أي <span class=\"tw\">test</span></span>"], [12.41, 13.75, "<span class=\"b\">أستخدم؟» أربع أسئلة بس</span>"], [13.75, 15.6, "<span class=\"b\">بتوصلك للـ<span class=\"tw\">test</span> <span class=\"k\">الصح.</span></span>"], [15.6, 17.82, "<span class=\"b\">فيه عشرين <span class=\"tw\">test</span> <span class=\"k\">مشروح،</span> مع</span>"], [17.82, 20.02, "<span class=\"b\">الشروط والبديل وطريقة كتابة النتيجة.</span>"], [20.05, 22.29, "<span class=\"b\">والجديد: خمس أوامر جاهزة</span>"], [22.29, 23.88, "<span class=\"b\"><span class=\"k\">لكلود،</span> بتفحصي فيها</span>"], [23.88, 26.02, "<span class=\"b\">الشروط وبتقرئي المخرجات.</span>"], [26.02, 27.41, "<span class=\"b\"><span class=\"k\">الرابط بالبايو</span> 👆</span>"], [27.5, 28.7, "<span class=\"b\">وإذا بدك حد يحلل معك،</span>"], [28.7, 30.740000000000002, "<span class=\"b\"><span class=\"k\">الخاص مفتوح</span> 📩</span>"]];
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 const ease=x=>1-Math.pow(1-clamp(x,0,1),3);
 const back=x=>{x=clamp(x,0,1);const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
