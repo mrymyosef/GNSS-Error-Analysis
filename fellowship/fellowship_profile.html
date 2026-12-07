@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>زمالة تحليل البيانات مع Claude</title>
+<style>
+@page{size:1600px 900px;margin:0}
+:root{--navy:#152B68;--ink:#1B2133;--mut:#5B6478;--line:#D5DAE6;--soft:#F3F5FA;--hl:#FFE98A}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#fff}
+body{font-family:"IBM Plex Sans Arabic",sans-serif;color:var(--ink)}
+.s{width:1600px;height:900px;position:relative;overflow:hidden;page-break-after:always;padding:90px 120px 110px}
+.s:last-child{page-break-after:auto}
+h2{font-size:52px;font-weight:700;color:var(--navy);display:flex;align-items:center;gap:22px;margin-bottom:56px}
+h2::before{content:"";width:12px;height:52px;background:var(--navy);border-radius:2px}
+.sub{font-size:26px;color:var(--mut);margin:-44px 0 26px 34px;padding-right:34px}
+.ft{position:absolute;bottom:44px;right:120px;left:120px;display:flex;justify-content:space-between;align-items:center;font-size:18px;color:var(--mut);border-top:1px solid var(--line);padding-top:16px}
+.ft b{color:var(--navy);font-weight:600}
+.pn{font-weight:700;color:var(--navy)}
+p.lead{font-size:29px;line-height:1.85;margin-bottom:28px;max-width:1300px}
+mark{background:linear-gradient(transparent 55%,var(--hl) 55%);color:inherit;padding:0 4px}
+ul.b{list-style:none;display:flex;flex-direction:column;gap:22px}
+ul.b li{font-size:29px;line-height:1.55;position:relative;padding-right:40px}
+ul.b li::before{content:"";position:absolute;right:4px;top:17px;width:12px;height:12px;background:var(--navy);border-radius:2px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:22px 70px}
+.en{direction:ltr;unicode-bidi:isolate}
+table{width:100%;border-collapse:separate;border-spacing:0 8px;font-size:23px}
+th{background:var(--navy);color:#fff;font-weight:600;padding:16px 20px;text-align:right}
+th:first-child{border-radius:0 8px 8px 0} th:last-child{border-radius:8px 0 0 8px}
+td{background:var(--soft);padding:12px 20px;line-height:1.4}
+td:first-child{border-radius:0 8px 8px 0;font-weight:600;color:var(--navy)} td:last-child{border-radius:8px 0 0 8px}
+td.c,th.c{text-align:center}
+.tot td{background:#fff;border-top:2px solid var(--navy);font-weight:700;color:var(--navy)}
+.box{background:var(--soft);border-radius:16px;padding:40px 48px}
+.note{font-size:20px;color:var(--mut);margin-top:22px}
+/* cover */
+.cover{padding:0;display:grid;grid-template-columns:1fr 520px}
+.cover .l{background:var(--navy);color:#fff;padding:120px 110px;display:flex;flex-direction:column;justify-content:center}
+.cover .k{font-size:24px;letter-spacing:.5px;opacity:.75;margin-bottom:26px}
+.cover h1{font-size:86px;line-height:1.25;font-weight:700}
+.cover h1 span{border-bottom:5px solid var(--hl);padding-bottom:2px}
+.cover .e{direction:ltr;text-align:right;font-size:28px;opacity:.85;margin-top:22px}
+.cover .who{margin-top:70px;font-size:28px}
+.cover .who small{display:block;font-size:21px;opacity:.75;margin-top:6px}
+.cover .r{display:flex;align-items:center;justify-content:center;background:#fff}
+.cover .r img{width:400px;height:400px;object-fit:cover;border-radius:50%;border:1px solid var(--line)}
+.draft{position:absolute;top:44px;left:44px;font-size:18px;color:var(--navy);background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 18px}
+/* toc */
+.toc{display:grid;grid-template-columns:1fr 1fr;gap:6px 80px;font-size:28px}
+.toc div{display:flex;justify-content:space-between;border-bottom:1px dashed var(--line);padding:14px 0}
+.toc span:last-child{color:var(--navy);font-weight:700}
+/* cards */
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;margin-top:20px}
+.card{border:1px solid var(--line);border-radius:18px;padding:34px 30px;min-height:300px}
+.card .n{font-size:40px;font-weight:700;color:var(--navy);margin-bottom:20px}
+.card p{font-size:26px;line-height:1.6}
+/* plan */
+.plan{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.ph{border:1px solid var(--line);border-radius:20px;padding:40px 46px}
+.ph h3{font-size:34px;color:var(--navy);margin-bottom:8px}
+.ph .m{font-size:23px;color:var(--mut);margin-bottom:28px}
+.ph ul{list-style:none}
+.ph li{font-size:26px;padding:14px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:20px}
+.ph li:last-child{border:0}
+.ph li b{color:var(--navy);white-space:nowrap}
+/* bags detail */
+.bags{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.bag{background:var(--soft);border-radius:16px;padding:30px 32px}
+.bag h4{font-size:27px;color:var(--navy);margin-bottom:4px}
+.bag .m{font-size:19px;color:var(--mut);margin-bottom:16px}
+.bag ol{margin-right:26px;font-size:21px;line-height:1.55;display:flex;flex-direction:column;gap:5px}
+/* trainer */
+.tr{display:grid;grid-template-columns:380px 1fr;gap:80px;align-items:center}
+.tr img{width:380px;height:380px;object-fit:cover;border-radius:50%;border:1px solid var(--line)}
+.tr h3{font-size:46px;color:var(--navy)}
+.tr .e{direction:ltr;text-align:right;font-size:24px;color:var(--mut);margin:8px 0 34px}
+.tr p{font-size:27px;line-height:1.8;margin-bottom:18px}
+/* end */
+.end{background:var(--navy);color:#fff;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.end h2{color:#fff;justify-content:center;font-size:72px;margin-bottom:40px}
+.end h2::before{display:none}
+.end .lk{font-size:28px;line-height:2.1;display:grid;grid-template-columns:auto auto;gap:0 36px;text-align:right}
+.end .lk span{opacity:.7}
+.end .lk i{font-style:normal;direction:ltr;unicode-bidi:isolate;text-align:left}
+</style>
+</head>
+<body>
+
+<!-- 1 cover -->
+<section class="s cover">
+  <div class="l">
+    <div class="k">الملف التعريفي</div>
+    <h1>زمالة <span>تحليل البيانات</span><br>مع Claude</h1>
+    <div class="e">Data Analysis Fellowship · SPSS &amp; Claude</div>
+    <div class="who">مريم البرعي<small>Senior Data Analyst</small></div>
+  </div>
+  <div class="r"><img src="me.jpg" alt=""></div>
+  <div class="draft">مسودة للمراجعة</div>
+</section>
+
+<!-- 2 toc -->
+<section class="s">
+  <h2>المحتويات</h2>
+  <div class="toc">
+    <div><span>التعريف بالزمالة</span><span>3</span></div>
+    <div><span>الخطة الدراسية</span><span>9</span></div>
+    <div><span>أهداف الزمالة</span><span>4</span></div>
+    <div><span>المرحلة الأولى: الحقائب التدريبية</span><span>10</span></div>
+    <div><span>مميزات الزمالة</span><span>5</span></div>
+    <div><span>المرحلة الثانية: ورش العمل</span><span>13</span></div>
+    <div><span>مخرجات الزمالة</span><span>6</span></div>
+    <div><span>مشروع التخرج</span><span>14</span></div>
+    <div><span>الفئات المستهدفة</span><span>7</span></div>
+    <div><span>متطلبات الاجتياز</span><span>15</span></div>
+    <div><span>شروط القبول</span><span>8</span></div>
+    <div><span>نظام التقييم</span><span>16</span></div>
+  </div>
+  <div class="ft"><b>زمالة تحليل البيانات مع Claude</b><span class="pn">2</span></div>
+</section>
+
+<!-- 3 intro -->
+<section class="s">
+  <h2>التعريف بالزمالة</h2>
+  <p class="lead"><b>زمالة تحليل البيانات مع Claude</b> برنامج تطبيقي يأخذ الباحث من ملف البيانات الخام إلى فصل نتائج جاهز للرسالة، باستخدام SPSS في التحليل، و Claude كمساعد في التخطيط والشرح والكتابة.</p>
+  <p class="lead">فكرة الزمالة الأساسية: <mark>الأداة تحسب، والباحث يراجع.</mark> لذلك لا يقف التدريب عند «كيف أشغّل الاختبار»، بل يكمل إلى «كيف أتأكد أن ما حُسب صحيح» قبل أن يدخل الرسالة.</p>
+  <p class="lead">يتعلم المشارك على ملفات عامة حقيقية، وينهي كل حقيبة بمشروع تطبيقي، ثم يختم الزمالة بمشروع تخرج يحلل فيه ملفاً كاملاً ويكتب نتائجه بأسلوب APA.</p>
+  <div class="ft"><b>زمالة تحليل البيانات مع Claude</b><span class="pn">3</span></div>
+</section>
+
+<!-- 4 goals -->
+<section class="s">
+  <h2>أهداف الزمالة</h2>
+  <ul class="b">
+    <li>تمكين الباحث من تجهيز ملف بياناته في SPSS: تعريف المتغيرات، وتنظيفها، وإعادة بنائها.</li>
+    <li>اختيار التحليل الإحصائي المناسب لسؤال البحث ونوع المتغيرات.</li>
+    <li>فحص شروط الاختبارات قبل تطبيقها، وقراءة النتيجة وحجم الأثر.</li>
+    <li>توثيق كل تعديل على البيانات في سجل تنظيف يمكن الرجوع إليه.</li>
+    <li>استخدام Claude في التخطيط والشرح والكتابة، مع مراجعة كل مخرج قبل اعتماده.</li>
+    <li>كتابة فقرات النتائج وجداولها بأسلوب APA جاهزة للرسالة والنشر.</li>
+    <li>ربط المعرفة بالتطبيق من خلال مشاريع على ملفات حقيقية ومشروع تخرج.</li>
+  </ul>
+  <div class="ft"><b>زمالة تحليل البيانات مع Claude</b><span class="pn">4</span></div>
+</section>
+
+<!-- 5 features -->
+<section class="s">
+  <h2>مميزات الزمالة</h2>
+  <ul class="b">
+    <li>منهجية تطبيقية تجمع بين الحقائب التدريبية، وورش العمل المباشرة، ومشروع التخرج.</li>
+    <li>ملف بيانات واحد يرافق المشارك في كل الحقائب، فيرى أثر كل خطوة على النتيجة.</li>
+    <li>تمارين إضافية على ملفات عامة من Kaggle في نهاية كل حقيبة.</li>
+    <li>ورش متخصصة في تنظيف البيانات: القيم المفقودة، والمتطرفة، والأصفار المستحيلة، والمكررة.</li>
+    <li>جزء خاص بـ Claude: ماذا تطلب منه، وماذا تراجع بعده.</li>
+    <li>ملفات جاهزة للتحميل: البيانات، والعروض، والمشاريع، وقالب سجل التنظيف.</li>
+    <li>كتاب مشاريع تحليل البيانات هدية مع الزمالة.</li>
+  </ul>
+  <div class="ft"><b>زمالة تحليل البيانات مع Claude</b><span class="pn">5</span></div>
+</section>
+
+<!-- 6 outputs -->
+<section class="s">
+  <h2>مخرجات الزمالة</h2>
+  <div class="box">
+  <ul class="b">
+    <li>شهادة إتمام زمالة تحليل البيانات مع Claude بعد استيفاء جميع المتطلبات.</li>
+    <li>ستة مشاريع منجزة، مشروع لكل حقيبة، يحتفظ بها المشارك كنماذج لعمله.</li>
+    <li>ملف SPSS نظيف مع سجل تنظيف موثّق.</li>
+    <li>فصل نتائج مع جداول APA من مشروع التخرج.</li>
+    <li>قائمة مراجعة يطبقها المشارك على أي نتيجة يكتبها بمساعدة Claude.</li>
+  </ul>
+  </div>
+  <div class="ft"><b>زمالة تحليل البيانات مع Claude</b><span class="pn">6</span></div>
+</section>
+
+<!-- 7 audience -->
+<section class="s">
+  <h2>الفئات المستهدفة</h2>
+  <ul class="b">
+    <li>طلاب الماجستير والدكتوراه في مرحلة تحليل بيانات الرسالة.</li>
+    <li>الباحثون في المجالات الصحية والتربوية والاجتماعية.</li>
+    <li>أعضاء هيئة التدريس والمشرفون الراغبون في مراجعة تحليلات طلابهم.</li>
+    <li>الموظفون الذين يحللون بيانات الاستبيانات في جهات عملهم.</li>
+    <li>من يستخدم Claude أو أدوات الذكاء الاصطناعي في التحليل ويريد طريقة منظمة لمراجعة مخرجاتها.</li>
+  </ul>
+  <div class="ft"><b>زمالة تحليل البيانات مع Claude</b><span class="pn">7</span></div>
+</section>
+
+<!-- 8 admission -->
+<section class="s">
+  <h2>شروط القبول</h2>
+  <div class="cards">
+    <div class="card"><div class="n">01</div><p>الدراسة في مرحلة الدراسات العليا، أو العمل على بحث أو مشروع فيه بيانات</p></div>
+    <div class="card"><div class="n">02</div><p>جهاز عليه برنامج SPSS (أي إصدار حديث)</p></div>
+    <div class="card"><div class="n">03</div><p>حساب في Claude لجزء الذكاء الاصطناعي</p></div>
+    <div class="card"><div class="n">04</div><p>تعبئة نموذج التسجيل وسداد الرسوم وفق آلية السداد المعتمدة</p></div>
+  </div>
+  <div class="ft"><b>زمالة تحليل البيانات مع Claude</b><span class="pn">8</span></div>
+</section>
+
+<!-- 9 plan -->
+<section class="s">
+  <h2>الخطة الدراسية</h2>
+  <div class="plan">
+    <div class="ph">
+      <h3>المرحلة الأولى</h3>
+      <div class="m">الدراسة النظرية والتطبيقية</div>
+      <ul>
+        <li>حقائب تدريبية <b>6 حقائب</b></li>
+        <li>جلسات <b>8 جلسات</b></li>
+        <li>ساعات <b>16 ساعة</b></li>
+        <li>مشاريع تطبيقية <b>مشروع لكل حقيبة</b></li>
+      </ul>
+    </div>
+    <div class="ph">
+      <h3>المرحلة الثانية</h3>
+      <div class="m">ورش العمل ومشروع التخرج</div>
+      <ul>
+        <li>ورش تنظيف البيانات <b>4 ورش</b></li>
+        <li>ورشة Claude: اسأل ثم راجع <b>1 ورشة</b></li>
+        <li>لقاء خبير <b>1 لقاء</b></li>
+        <li>مشروع التخرج <b>1 مشروع</b></li>
+      </ul>
+    </div>
+  </div>
+  <div class="ft"><b>زمالة تحليل البيانات مع Claude</b><span class="pn">9</span></div>
+</section>
+
+<!-- 10 phase 1 table -->
+<section class="s">
+  <h2>المرحلة الأولى: الحقائب التدريبية</h2>
+  <div class="sub">6 حقائب · 8 جلسات · 16 ساعة · عن بعد</div>
+  <table>
+    <tr><th>الحقيبة</th><th class="c">الجلسات</th><th class="c">الساعات</th><th>المشروع التطبيقي</th><th>المخرج</th></tr>
+    <tr><td>أساسيات الإحصاء</td><td class="c">1 و 2</td><td class="c">4</td><td>من شارك في الاستبيان؟</td><td>ملف SPSS معرَّف وجدول ملخص</td></tr>
+    <tr><td>تنظيف البيانات</td><td class="c">3</td><td class="c">2</td><td>تنظيف ملف الاستبيان</td><td>ملف نظيف وسجل تنظيف</td></tr>
+    <tr><td>إعادة بناء البيانات</td><td class="c">4 و 5</td><td class="c">4</td><td>ملف واحد من أربعة أجزاء</td><td>ملف جاهز للتحليل</td></tr>
+    <tr><td>التحليل والرسوم</td><td class="c">6</td><td class="c">2</td><td>الدخل والنوم والرفاه</td><td>3 رسوم وفقرة نتائج</td></tr>
+    <tr><td>اختبار الفرضيات</td><td class="c">7</td><td class="c">2</td><td>من يستفيد ومن يتعثر؟</td><td>فقرات APA وحجم الأثر</td></tr>
+    <tr><td>الثبات والانحدار وكتابة النتائج</td><td class="c">8</td><td class="c">2</td><td>تقرير نتائج الاستبيان</td><td>فصل نتائج وجداول APA</td></tr>
+    <tr class="tot"><td>المجموع</td><td class="c">8</td><td class="c">16</td><td></td><td></td></tr>
+  </table>
+  <div class="ft"><b>زمالة تحليل البيانات مع Claude</b><span class="pn">10</span></div>
+</section>
+
+<!-- 11 bags 1-3 -->
+<section class="s">
+  <h2>محتوى الحقائب (1 إلى 3)</h2>
+  <div class="bags">
+    <div class="bag"><h4>أساسيات الإحصاء</h4><div class="m">افهم بياناتك قبل ما تحللها</div>
+      <ol><li>أنواع البيانات ومستويات القياس</li><li>فتح ملف Excel في SPSS وتعريف المتغيرات</li><li>Value Labels والقيم المفقودة</li><li>التكرارات والنسب (Frequencies)</li><li>المتوسط والوسيط والانحراف المعياري</li><li>من سؤال البحث إلى التحليل المناسب</li></ol></div>
+    <div class="bag"><h4>تنظيف البيانات</h4><div class="m">بيانات نظيفة = نتائج موثوقة</div>
+      <ol><li>لماذا ننظف البيانات؟ أنواع الأخطاء</li><li>الصفوف المكررة (Identify Duplicate Cases)</li><li>القيم المفقودة وكود 999</li><li>القيم المستحيلة والمتطرفة (Explore و Boxplot)</li><li>سجل التنظيف: وثّق كل تعديل</li></ol></div>
+    <div class="bag"><h4>إعادة بناء البيانات</h4><div class="m">جهّز ملفك للتحليل باحتراف</div>
+      <ol><li>دمج الملفات: إضافة حالات (Add Cases)</li><li>دمج الملفات: إضافة متغيرات (Add Variables)</li><li>Recode و Automatic Recode</li><li>Visual Binning و Rank</li><li>Compute: متغيرات جديدة</li><li>Select Cases و Split File</li></ol></div>
+  </div>
+  <div class="ft"><b>زمالة تحليل البيانات مع Claude</b><span class="pn">11</span></div>
+</section>
+
+<!-- 12 bags 4-6 -->
+<section class="s">
+  <h2>محتوى الحقائب (4 إلى 6)</h2>
+  <div class="bags">
+    <div class="bag"><h4>التحليل والرسوم</h4><div class="m">حوّل الأرقام إلى رؤى ورسوم</div>
+      <ol><li>Explore: شكل التوزيع والقيم المتطرفة</li><li>أي رسم يناسب متغيرك؟</li><li>Chart Builder: رسم واضح ومقنع</li><li>الارتباط: Pearson أو Spearman</li><li>كتابة فقرة النتائج</li></ol></div>
+    <div class="bag"><h4>اختبار الفرضيات</h4><div class="m">اختبر أفكارك بالبيانات</div>
+      <ol><li>الفرضيات وقيمة p</li><li>فحص الشروط: الطبيعية وتجانس التباين</li><li>Chi-square بين متغيرين فئويين</li><li>t-test أو Mann-Whitney</li><li>ANOVA أو Kruskal-Wallis</li><li>حجم الأثر والكتابة بأسلوب APA</li></ol></div>
+    <div class="bag"><h4>الثبات والانحدار وكتابة النتائج</h4><div class="m">من التحليل إلى تقرير احترافي</div>
+      <ol><li>الثبات: Cronbach's Alpha</li><li>الانحدار الخطي البسيط</li><li>الانحدار المتعدد وشروطه</li><li>قراءة جداول الانحدار</li><li>جداول APA وفصل النتائج</li></ol></div>
+  </div>
+  <div class="ft"><b>زمالة تحليل البيانات مع Claude</b><span class="pn">12</span></div>
+</section>
+
+<!-- 13 phase 2 -->
+<section class="s">
+  <h2>المرحلة الثانية: ورش العمل</h2>
+  <div class="sub">مباشرة عبر Zoom · تُسجَّل وتتاح للمشاركين</div>
+  <table>
+    <tr><th>الورشة</th><th>السؤال الذي تجيب عنه</th><th class="c">المدة</th></tr>
+    <tr><td>القيم المفقودة</td><td>تحذف الناقص، أو تفهمه؟ ومتى يضلّلك التعويض بالمتوسط؟</td><td class="c">35 إلى 45 د</td></tr>
+    <tr><td>القيم المتطرفة</td><td>نحذف القيمة أم نبقيها؟ وكيف نقرر؟</td><td class="c">تُحدَّد</td></tr>
+    <tr><td>الأصفار المستحيلة</td><td>متى يكون الصفر قيمة مفقودة مكتوبة كرقم؟</td><td class="c">تُحدَّد</td></tr>
+    <tr><td>القيم المكررة</td><td>كيف نكتشف الصف المكرر ونتأكد قبل حذفه؟</td><td class="c">تُحدَّد</td></tr>
+    <tr><td>Claude: اسأل ثم راجع</td><td>ماذا تطلب من Claude، وماذا تراجع بعده قبل أن تعتمد النتيجة؟</td><td class="c">تُحدَّد</td></tr>
+    <tr><td>لقاء خبير</td><td>أخطاء التحليل التي تتكرر في الرسائل، مع أسئلة وأجوبة</td><td class="c">تُحدَّد</td></tr>
+  </table>
+  <div class="ft"><b>زمالة تحليل البيانات مع Claude</b><span class="pn">13</span></div>
+</section>
+
+<!-- 14 capstone -->
+<section class="s">
+  <h2>مشروع التخرج</h2>
+  <p class="lead">مشروع التخرج هو التطبيق العملي لكل ما تعلمه المشارك: يأخذ ملف بيانات عام كاملاً، وينقله من الخام إلى فصل نتائج.</p>
+  <div class="two">
+    <ul class="b">
+      <li>تنظيف الملف مع سجل تنظيف لكل تعديل</li>
+      <li>إعادة بناء المتغيرات اللازمة للتحليل</li>
+      <li>اختيار الاختبارات المناسبة وفحص شروطها</li>
+    </ul>
+    <ul class="b">
+      <li>فقرة Methods تصف ما تم بالضبط</li>
+      <li>فصل نتائج مع جداول APA وحجم الأثر</li>
+      <li>مراجعة موثّقة لكل ما ساعد فيه Claude</li>
+    </ul>
+  </div>
+  <p class="note">يُعرض المشروع في جلسة ختامية، ويُقيَّم وفق نظام التقييم في الصفحة 16.</p>
+  <div class="ft"><b>زمالة تحليل البيانات مع Claude</b><span class="pn">14</span></div>
+</section>
+
+<!-- 15 requirements -->
+<section class="s">
+  <h2>متطلبات اجتياز الزمالة</h2>
+  <p class="lead" style="margin-bottom:34px"><b>يشترط لمنح شهادة إتمام الزمالة استيفاء المتطلبات الآتية:</b></p>
+  <ul class="b">
+    <li>إكمال الحقائب التدريبية الست وتسليم مشروع كل حقيبة.</li>
+    <li>حضور ورش العمل المباشرة أو مشاهدة تسجيلها.</li>
+    <li>اجتياز الاختبارات القصيرة المقررة خلال البرنامج.</li>
+    <li>تنفيذ مشروع التخرج وعرضه في الجلسة الختامية.</li>
+    <li>الالتزام بأخلاقيات البيانات: لا بيانات شخصية لمشاركين حقيقيين في التمارين أو المشروع.</li>
+  </ul>
+  <div class="ft"><b>زمالة تحليل البيانات مع Claude</b><span class="pn">15</span></div>
+</section>
+
+<!-- 16 assessment -->
+<section class="s">
+  <h2>نظام التقييم</h2>
+  <p class="lead" style="margin-bottom:30px">يُمنح المشارك شهادة الإتمام بعد استيفاء متطلبات التقييم وفق العناصر والأوزان الآتية:</p>
+  <table>
+    <tr><th class="c" style="width:90px">م</th><th>عنصر التقييم</th><th class="c" style="width:260px">النسبة</th></tr>
+    <tr><td class="c">1</td><td style="font-weight:400;color:var(--ink)">مشاريع الحقائب الست</td><td class="c">30%</td></tr>
+    <tr><td class="c">2</td><td style="font-weight:400;color:var(--ink)">ورش العمل والتطبيقات</td><td class="c">20%</td></tr>
+    <tr><td class="c">3</td><td style="font-weight:400;color:var(--ink)">الاختبارات القصيرة</td><td class="c">15%</td></tr>
+    <tr><td class="c">4</td><td style="font-weight:400;color:var(--ink)">مشروع التخرج</td><td class="c">35%</td></tr>
+  </table>
+  <div class="ft"><b>زمالة تحليل البيانات مع Claude</b><span class="pn">16</span></div>
+</section>
+
+<!-- 17 trainer -->
+<section class="s">
+  <h2>المدربة</h2>
+  <div class="tr">
+    <img src="me.jpg" alt="">
+    <div>
+      <h3>مريم البرعي</h3>
+      <div class="e">Maryam Alburai · Senior Data Analyst</div>
+      <p>محللة بيانات أولى، تعمل مع طلاب الدراسات العليا على التحليل الإحصائي لرسائلهم.</p>
+      <p>قدّمت ورشة <span class="en">«Analyse Your Data with Confidence Using SPSS &amp; Claude»</span> مع كرسي الإيسيسكو لأخلاقيات الذكاء الاصطناعي في جامعة التقنية والعلوم التطبيقية (10 نوفمبر 2026).</p>
+    </div>
+  </div>
+  <div class="ft"><b>زمالة تحليل البيانات مع Claude</b><span class="pn">17</span></div>
+</section>
+
+<!-- 18 end -->
+<section class="s end">
+  <h2>شكراً لكم</h2>
+  <div class="lk">
+    <span>الكورس</span><i>spss-maryam.pages.dev</i>
+    <span>المشاريع</span><i>github.com/mrymyosef</i>
+    <span>حساباتي</span><i>@mrym_data</i>
+  </div>
+</section>
+
+</body>
+</html>
