@@ -40,7 +40,8 @@ td.c,th.c{text-align:center}
 .cover h1{font-size:86px;line-height:1.25;font-weight:700}
 .cover h1 span{border-bottom:5px solid var(--hl);padding-bottom:2px}
 .cover .e{direction:ltr;text-align:right;font-size:28px;opacity:.85;margin-top:22px}
-.cover .who{margin-top:70px;font-size:28px}
+.cover .vb{margin-top:40px;font-size:34px;font-weight:600;letter-spacing:.5px}
+.cover .who{margin-top:54px;font-size:28px}
 .cover .who small{display:block;font-size:21px;opacity:.75;margin-top:6px}
 .cover .r{display:flex;align-items:center;justify-content:center;background:#fff}
 .cover .r img{width:400px;height:400px;object-fit:cover;border-radius:50%;border:1px solid var(--line)}
@@ -68,6 +69,9 @@ td.c,th.c{text-align:center}
 .bag{background:var(--soft);border-radius:16px;padding:30px 32px}
 .bag h4{font-size:27px;color:var(--navy);margin-bottom:4px}
 .bag .m{font-size:19px;color:var(--mut);margin-bottom:16px}
+.bag .k{font-size:19px;color:var(--mut);margin-bottom:6px}
+.b2 .bag .k{font-size:21px}
+td small{display:block;white-space:nowrap;font-size:.78em;font-weight:400;color:var(--mut);margin-top:2px}
 .bags.b2{grid-template-columns:1fr 1fr;gap:40px}
 .b2 .bag{padding:38px 44px}
 .b2 .bag h4{font-size:31px}
@@ -97,6 +101,7 @@ td.c,th.c{text-align:center}
     <div class="k">الملف التعريفي</div>
     <h1>زمالة <span>تحليل البيانات</span><br>مع Claude</h1>
     <div class="e">Data Analysis Fellowship · SPSS &amp; Claude</div>
+    <div class="vb">نظّف · استكشف · صوّر · قرّر</div>
     <div class="who">مريم البرعي<small>Senior Data Analyst</small></div>
   </div>
   <div class="r"><img src="me.jpg" alt=""></div>
@@ -152,7 +157,7 @@ td.c,th.c{text-align:center}
   <h2>مميزات الزمالة</h2>
   <ul class="b">
     <li>منهجية تطبيقية تجمع بين الحقائب التدريبية، وورش العمل المباشرة، ومشروع التخرج.</li>
-    <li>تسلسل واضح: من جودة البيانات، إلى استكشافها، إلى التنبؤ، إلى سرد النتائج.</li>
+    <li>أربع خطوات بنفس ترتيب عمل الباحث: نظّف، استكشف، صوّر، قرّر.</li>
     <li>ملف بيانات واحد يرافق المشارك في كل الحقائب، فيرى أثر كل خطوة على النتيجة.</li>
     <li>تمارين إضافية على ملفات عامة من Kaggle في نهاية كل حقيبة.</li>
     <li>ورش متخصصة في تنظيف البيانات: القيم المفقودة، والمتطرفة، والأصفار المستحيلة، والمكررة.</li>
@@ -172,7 +177,7 @@ td.c,th.c{text-align:center}
     <li>أربعة مشاريع منجزة، مشروع لكل حقيبة، يحتفظ بها المشارك كنماذج لعمله.</li>
     <li>ملف SPSS جاهز للتحليل مع سجل تنظيف موثّق.</li>
     <li>فصل نتائج مع جداول APA من مشروع التخرج.</li>
-    <li>نموذجا انحدار (خطي ولوجستي) مع توصيات، وملخص قرار من صفحة واحدة.</li>
+    <li>رسوم جاهزة للرسالة والعرض، ونموذجا انحدار (خطي ولوجستي) مع موجز قرار من صفحة واحدة.</li>
     <li>قائمة مراجعة يطبقها المشارك على أي نتيجة يكتبها بمساعدة Claude.</li>
   </ul>
   </div>
@@ -212,10 +217,10 @@ td.c,th.c{text-align:center}
       <h3>المرحلة الأولى</h3>
       <div class="m">الدراسة النظرية والتطبيقية</div>
       <ul>
-        <li>جودة البيانات وتنظيفها <b>الحقيبة 1</b></li>
-        <li>استكشاف البيانات <b>الحقيبة 2</b></li>
-        <li>التنبؤ ودعم القرار <b>الحقيبة 3</b></li>
-        <li>سرد النتائج <b>الحقيبة 4</b></li>
+        <li>نظّف: بيانات تعتمد عليها <b>الحقيبة 1</b></li>
+        <li>استكشف: اسأل بياناتك <b>الحقيبة 2</b></li>
+        <li>صوّر: رسم يشرح نفسه <b>الحقيبة 3</b></li>
+        <li>قرّر: من الرقم إلى القرار <b>الحقيبة 4</b></li>
       </ul>
     </div>
     <div class="ph">
@@ -238,34 +243,34 @@ td.c,th.c{text-align:center}
   <div class="sub">4 حقائب · مخرج كل حقيبة هو مدخل الحقيبة التالية</div>
   <table>
     <tr><th>الحقيبة</th><th>ماذا يتعلم المشارك</th><th>المشروع التطبيقي</th><th>المخرج</th></tr>
-    <tr><td>جودة البيانات وتنظيفها</td><td>تعريف البيانات في SPSS، وفحص جودتها وثبات المقياس، وتنظيفها وإعادة بنائها</td><td>تنظيف ملف الاستبيان</td><td>ملف جاهز للتحليل وسجل تنظيف</td></tr>
-    <tr><td>استكشاف البيانات</td><td>الوصف، وشكل التوزيع، والرسوم، والعلاقات، والمقارنة بين المجموعات</td><td>من يستفيد ومن يتعثر؟</td><td>مخرجات مقروءة وموثقة</td></tr>
-    <tr><td>التنبؤ ودعم القرار</td><td>الانحدار الخطي واللوجستي، وقراءة النموذج، وتحويله إلى توصية</td><td>تكاليف التأمين (خطي) والإصابة بالسكري (لوجستي)</td><td>نموذجا انحدار وتوصيات</td></tr>
-    <tr><td>سرد النتائج</td><td>عرض النتائج كقصة: فصل نتائج بأسلوب APA للجنة، وملخص لصاحب القرار</td><td>تقرير نتائج الاستبيان</td><td>فصل نتائج وملخص قرار</td></tr>
+    <tr><td>نظّف<small>أساليب جودة البيانات</small></td><td>تعريف البيانات في SPSS، وكشف المكرر والمفقود والمستحيل والمتطرف، وثبات المقياس</td><td>تنظيف ملف الاستبيان</td><td>ملف نظيف وسجل تنظيف</td></tr>
+    <tr><td>استكشف<small>أدوات استكشاف البيانات</small></td><td>الوصف، ودمج الملفات وإعادة بنائها، وشكل التوزيع، والعلاقات</td><td>ملف واحد من أربعة أجزاء</td><td>ملف مدمج ووصف للعينة</td></tr>
+    <tr><td>صوّر<small>تصوير البيانات</small></td><td>اختيار الرسم المناسب، وقراءته، وتجنب الرسم المضلل، وتنسيقه بأسلوب APA</td><td>الدخل والنوم والرفاه</td><td>ثلاثة رسوم جاهزة للرسالة والعرض</td></tr>
+    <tr><td>قرّر<small>آليات صنع القرار</small></td><td>اختبار الفرضيات وحجم الأثر، والانحدار الخطي واللوجستي، وتحويل النتيجة إلى توصية</td><td>من يستفيد ومن يتعثر؟ والإصابة بالسكري (لوجستي)</td><td>فصل نتائج APA وموجز قرار</td></tr>
   </table>
   <div class="ft"><b>زمالة تحليل البيانات مع Claude</b><span class="pn">10</span></div>
 </section>
 
 <!-- 11 bags 1-3 -->
 <section class="s">
-  <h2>محتوى الحقائب (1 و 2)</h2>
+  <h2>محتوى الحقائب: نظّف واستكشف</h2>
   <div class="bags b2">
-    <div class="bag"><h4>الحقيبة 1: جودة البيانات وتنظيفها</h4><div class="m">من الملف الخام إلى ملف جاهز للتحليل</div>
-      <ol><li>أنواع البيانات ومستويات القياس، وتعريف المتغيرات في SPSS</li><li>المكرر والمفقود (كود 999) والقيم المستحيلة</li><li>القيم المتطرفة: خطأ إدخال أم حالة حقيقية؟</li><li>ثبات المقياس: Cronbach's Alpha</li><li>دمج الملفات، و Recode و Compute و Visual Binning</li><li>سجل التنظيف: وثّق كل تعديل</li></ol></div>
-    <div class="bag"><h4>الحقيبة 2: استكشاف البيانات</h4><div class="m">اعرف ما في بياناتك قبل أن تحكم</div>
-      <ol><li>الوصف: Frequencies و Descriptives</li><li>شكل التوزيع: Explore وفحص الطبيعية</li><li>أي رسم يناسب متغيرك؟ Chart Builder</li><li>العلاقات: Pearson أو Spearman</li><li>المقارنة: Chi-square و t-test و ANOVA وبدائلها</li><li>Claude: يقترح الاختبار، وأنت تراجع الشروط</li></ol></div>
+    <div class="bag"><div class="k">الحقيبة 1 · أساليب جودة البيانات</div><h4>نظّف: بيانات تعتمد عليها</h4><div class="m">تعرف المشكلة قبل أن تغيّر النتيجة</div>
+      <ol><li>أنواع البيانات ومستويات القياس، وتعريف المتغيرات في SPSS</li><li>المكرر والمفقود (كود 999) والقيم المستحيلة</li><li>القيم المتطرفة: خطأ إدخال أم حالة حقيقية؟</li><li>ثبات المقياس: Cronbach's Alpha</li><li>سجل التنظيف وقائمة الفحص قبل التحليل</li><li>Claude: يقترح خطة التنظيف، وأنت تراجعها</li></ol></div>
+    <div class="bag"><div class="k">الحقيبة 2 · أدوات استكشاف البيانات</div><h4>استكشف: اسأل بياناتك</h4><div class="m">تعرف ما في بياناتك قبل أي اختبار</div>
+      <ol><li>من سؤال البحث إلى التحليل المناسب</li><li>الوصف: Frequencies و Descriptives</li><li>دمج الملفات، و Recode و Compute و Visual Binning</li><li>Select Cases و Split File</li><li>شكل التوزيع: Explore وفحص الطبيعية</li><li>العلاقات: Pearson أو Spearman</li></ol></div>
   </div>
   <div class="ft"><b>زمالة تحليل البيانات مع Claude</b><span class="pn">11</span></div>
 </section>
 
 <!-- 12 bags 4-6 -->
 <section class="s">
-  <h2>محتوى الحقائب (3 و 4)</h2>
+  <h2>محتوى الحقائب: صوّر وقرّر</h2>
   <div class="bags b2">
-    <div class="bag"><h4>الحقيبة 3: التنبؤ ودعم القرار</h4><div class="m">من العلاقة إلى التنبؤ</div>
-      <ol><li>الانحدار الخطي البسيط والمتعدد وشروطه</li><li>قراءة جداول الانحدار: المعاملات و R²</li><li>الانحدار اللوجستي: حين تكون النتيجة نعم أو لا</li><li>قراءة Odds Ratio وجدول التصنيف</li><li>الدلالة الإحصائية مقابل الأهمية العملية، وحدود النموذج</li><li>من النموذج إلى توصية تدعم القرار</li></ol></div>
-    <div class="bag"><h4>الحقيبة 4: سرد النتائج (Data Storytelling)</h4><div class="m">نتيجة واحدة، وجمهوران: اللجنة وصاحب القرار</div>
-      <ol><li>ترتيب القصة: السؤال، ثم النتيجة، ثم ماذا تعني</li><li>حجم الأثر: كم الفرق، وليس وجوده فقط</li><li>فقرة النتائج وجداولها بأسلوب APA</li><li>رسم واحد يوصل الفكرة</li><li>ملخص في صفحة واحدة لصاحب القرار</li><li>مطابقة نص Claude مع جداول المخرجات</li></ol></div>
+    <div class="bag"><div class="k">الحقيبة 3 · تصوير البيانات</div><h4>صوّر: رسم يشرح نفسه</h4><div class="m">تختار الرسم الصحيح وتتجنب الرسم المضلل</div>
+      <ol><li>أي رسم يناسب متغيرك؟ Bar أم Histogram</li><li>Chart Builder في SPSS</li><li>قراءة Histogram و Boxplot و Scatterplot</li><li>الرسوم المضللة: المحور المقطوع وأربعة فخاخ أخرى</li><li>رسوم مقارنة المجموعات، وتنسيق الشكل بأسلوب APA</li><li>رسم واحد لصاحب القرار</li></ol></div>
+    <div class="bag"><div class="k">الحقيبة 4 · آليات صنع القرار</div><h4>قرّر: من الرقم إلى القرار</h4><div class="m">تختار الاختبار الصحيح، وتحوّل النتيجة إلى توصية</div>
+      <ol><li>الفرضيات، وقيمة p، وحجم الأثر</li><li>t-test و ANOVA و Chi-square وبدائلها</li><li>الانحدار الخطي البسيط والمتعدد</li><li>الانحدار اللوجستي: Odds Ratio وجدول التصنيف</li><li>فصل النتائج وجداوله بأسلوب APA</li><li>موجز قرار في صفحة، ومطابقة نص Claude مع المخرجات</li></ol></div>
   </div>
   <div class="ft"><b>زمالة تحليل البيانات مع Claude</b><span class="pn">12</span></div>
 </section>
