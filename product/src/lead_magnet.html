@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>10 أخطاء قاتلة في التحليل الإحصائي · @mrym_data</title>
+<style>
+@font-face{font-family:Lateef;src:url(fonts/Lateef-400.ttf);font-weight:400}
+@font-face{font-family:Lateef;src:url(fonts/Lateef-600.ttf);font-weight:600}
+@font-face{font-family:Lateef;src:url(fonts/Lateef-700.ttf);font-weight:700}
+@font-face{font-family:Lateef;src:url(fonts/Lateef-800.ttf);font-weight:800}
+:root{
+  --pink:#D99A8A; --pink2:#F3D9D2; --pink3:#FAEDE9; --rose:#A8645A;
+  --navy:#22328A; --yellow:#FBE7A1; --ink:#2b2430; --muted:#7c6a6a;
+}
+@page{size:210mm 297mm;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#ddd}
+body{font-family:Lateef,Inter,sans-serif;color:var(--ink);font-size:26px;line-height:1.45;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.en{font-family:Inter,sans-serif;direction:ltr;unicode-bidi:isolate;font-size:.72em}
+
+.page{width:210mm;height:297mm;position:relative;overflow:hidden;page-break-after:always;
+  background:linear-gradient(160deg,#fff7f4 0%,var(--pink3) 35%,var(--pink2) 100%);margin:0 auto}
+.page::before{content:"";position:absolute;width:520px;height:520px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,255,255,.75),rgba(255,255,255,0) 70%);top:-160px;left:-160px}
+.page::after{content:"";position:absolute;width:420px;height:420px;border-radius:50%;
+  background:radial-gradient(circle,rgba(217,154,138,.30),rgba(217,154,138,0) 70%);bottom:-140px;right:-120px}
+.frame{position:absolute;inset:16px;border:1.5px solid rgba(255,255,255,.9);border-radius:26px;z-index:1}
+.inner{position:absolute;inset:44px 50px 70px 50px;z-index:2;display:flex;flex-direction:column;gap:14px}
+.spark{position:absolute;z-index:2;color:#fff;font-size:26px;top:34px;left:60px;font-family:Inter}
+.spark.s2{top:66px;left:96px;font-size:14px}
+
+.tag{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;border:1.6px solid var(--navy);
+  border-radius:40px;padding:3px 16px 4px;font-family:Inter;font-weight:800;font-size:11px;letter-spacing:.22em;color:var(--navy);direction:ltr;background:rgba(255,255,255,.55)}
+.tag i{width:7px;height:7px;border-radius:50%;background:var(--pink);display:inline-block}
+h1{font-weight:800;color:var(--navy);font-size:60px;line-height:1.05}
+h2{font-weight:800;color:var(--navy);font-size:30px;line-height:1.15}
+h3{font-weight:800;color:var(--navy);font-size:25px;line-height:1.2}
+.hl{background:linear-gradient(transparent 52%,var(--yellow) 52%,var(--yellow) 92%,transparent 92%);padding:0 4px}
+.sub{color:var(--rose);font-weight:700;font-size:27px;margin-top:-6px}
+.lead{font-size:26px}
+.card{background:#fff;border-radius:20px;padding:16px 22px;box-shadow:0 6px 22px rgba(168,100,90,.13);border:1px solid rgba(217,154,138,.35);position:relative}
+.card.stripe{border-right:6px solid var(--pink)}
+.card.navy{border-right:6px solid var(--navy)}
+.card.dark{background:var(--navy);color:#fff;border:none}
+.card.dark h2,.card.dark h3{color:#fff}
+.card.soft{background:rgba(255,255,255,.6)}
+ul.dots{list-style:none;display:flex;flex-direction:column;gap:3px;margin-top:6px}
+ul.dots li{position:relative;padding-right:28px}
+ul.dots li::before{content:"";position:absolute;right:2px;top:.5em;width:15px;height:15px;border-radius:50%;
+  background:radial-gradient(circle at 35% 35%,#f6d2c8,var(--pink) 60%,var(--rose))}
+ul.checks{list-style:none;margin-top:6px}
+ul.checks li{padding-right:30px;position:relative}
+ul.checks li::before{content:"";position:absolute;right:0;top:.38em;width:17px;height:17px;border:2px solid var(--navy);border-radius:5px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.num{font-family:Inter;font-weight:800;font-size:13px;color:#fff;background:var(--navy);border-radius:20px;padding:2px 10px;display:inline-block;letter-spacing:.08em}
+.badge{display:inline-block;font-family:Inter;font-size:11.5px;font-weight:700;border-radius:20px;padding:2px 10px;letter-spacing:.04em;direction:ltr}
+.b-navy{background:var(--navy);color:#fff}.b-pink{background:var(--pink);color:#fff}.b-yel{background:var(--yellow);color:var(--navy)}
+.b-line{border:1.4px solid var(--navy);color:var(--navy)}
+.muted{color:var(--muted)}
+.small{font-size:22px}
+.tiny{font-size:18px}
+.apa{font-family:Inter;direction:ltr;text-align:left;font-size:13.5px;line-height:1.55;background:#fbf6f4;border-radius:12px;padding:9px 13px;color:#2b2430;border-left:4px solid var(--pink)}
+.apa b{color:var(--navy)}
+.foot{position:absolute;bottom:34px;left:56px;right:56px;z-index:3;display:flex;justify-content:space-between;align-items:center}
+.foot .brand{font-family:Inter;font-weight:800;color:var(--navy);font-size:15px;direction:ltr}
+.foot .brand span{color:var(--rose);font-weight:600}
+.foot .pg{font-family:Inter;font-size:10.5px;letter-spacing:.2em;color:var(--rose);direction:ltr}
+
+table.map{width:100%;border-collapse:separate;border-spacing:0;font-size:20px;background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 6px 22px rgba(168,100,90,.13)}
+table.map th{background:var(--navy);color:#fff;font-weight:700;padding:8px 10px;text-align:right;font-size:20px}
+table.map td{padding:6px 10px;border-bottom:1px solid #f0e2de;vertical-align:middle;line-height:1.25}
+table.map tr:nth-child(even) td{background:#fdf7f5}
+table.map td .en{font-size:13px;font-weight:700;color:var(--navy)}
+table.map td .np{font-size:13px;font-weight:600;color:var(--rose)}
+table.map td.goal{font-weight:700;color:var(--navy)}
+
+table.apa-t{border-collapse:collapse;font-family:Inter;direction:ltr;font-size:12.5px;width:100%}
+table.apa-t caption{text-align:left;font-size:12.5px;caption-side:top;padding-bottom:4px}
+table.apa-t caption em{display:block}
+table.apa-t th{border-top:1.6px solid #222;border-bottom:1px solid #222;padding:4px 6px;text-align:center;font-weight:600}
+table.apa-t td{padding:3px 6px;text-align:center}
+table.apa-t tr:last-child td{border-bottom:1.6px solid #222}
+table.apa-t td:first-child,table.apa-t th:first-child{text-align:left}
+
+.test{background:#fff;border-radius:18px;padding:12px 18px 13px;box-shadow:0 5px 18px rgba(168,100,90,.12);border:1px solid rgba(217,154,138,.35);border-right:6px solid var(--navy)}
+.test .hd{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.test .hd h3{font-size:25px}
+.test .hd .en{font-size:13px;font-weight:700;color:var(--rose)}
+.test .rows{display:grid;grid-template-columns:86px 1fr;gap:1px 8px;font-size:20px;margin:4px 0 7px;line-height:1.3}
+.test .rows b{color:var(--rose);font-weight:700}
+.alt{background:var(--pink3);border-radius:10px;padding:2px 10px;font-size:19px;display:inline-block}
+
+/* flow */
+.flow{display:flex;flex-direction:column;gap:8px}
+.q{background:var(--navy);color:#fff;border-radius:16px;padding:8px 16px;font-weight:700;font-size:23px;display:flex;align-items:center;gap:10px}
+.q .num{background:var(--yellow);color:var(--navy)}
+.opts{display:grid;gap:8px}
+.opt{background:#fff;border-radius:14px;padding:6px 12px;border:1.5px solid rgba(34,50,138,.25);font-size:20px;line-height:1.25}
+.opt b{color:var(--navy)}
+.arrow{text-align:center;color:var(--pink);font-size:22px;line-height:.6;font-family:Inter}
+
+/* cover */
+.cover .inner{inset:60px 60px 70px 60px}
+.cover h1{font-size:96px;line-height:1}
+.cover .bigsub{font-size:34px;color:var(--rose);font-weight:700}
+.price{font-family:Inter}
+svg{direction:ltr}
+</style>
+</head>
+<body><section class="page cover">
+  <div class="frame"></div><div class="spark">✦</div><div class="spark s2">✦</div>
+  <div class="inner">
+    <div class="tag"><i></i>FREE GUIDE · BEFORE YOUR DEFENSE</div>
+    <h1 style="margin-top:18px;font-size:84px">10 أخطاء <span class="hl">قاتلة</span><br>في التحليل الإحصائي</h1>
+    <div class="bigsub">افحص فصل النتائج قبل ما يفحصه المشرف ♡</div>
+    <p class="lead" style="max-width:600px">هذه الأخطاء تتكرر في أغلب رسائل الماجستير والدكتوراه، وكل واحد منها كفيل بملاحظة «الاختبار المستخدم غير مناسب». خذ 5 دقائق وتأكد إن ولا واحد منها في رسالتك.</p>
+    <div class="card stripe" style="margin-top:10px">
+      <h3>كيف تستخدم هذا الملف</h3>
+      <ul class="checks">
+        <li>افتح فصل النتائج بجانب الصفحة التالية</li>
+        <li>مرّ على الأخطاء العشرة واحداً واحداً</li>
+        <li>علّم كل خطأ موجود عندك وصحّحه</li>
+        <li>شيك القائمة الأخيرة قبل ما ترسل الفصل</li>
+      </ul>
+    </div>
+    <div style="flex:1"></div>
+    <div style="display:flex;justify-content:space-between;align-items:flex-end">
+      <div><div class="en" style="font-weight:800;font-size:24px;color:var(--navy)">@mrym_data</div><div class="en tiny" style="letter-spacing:.2em;color:var(--rose);font-size:11px">SPSS · R · PYTHON</div></div>
+      <div class="small muted">دليل مجاني</div>
+    </div>
+  </div>
+</section>
+<!-- ============ 15. MISTAKES ============ -->
+<section class="page">
+  <div class="frame"></div><div class="spark">✦</div><div class="spark s2">✦</div>
+  <div class="inner" style="gap:10px">
+    <div class="tag"><i></i>AVOID THESE</div>
+    <h1 style="font-size:54px">10 <span class="hl">أخطاء</span> شائعة</h1>
+    <div class="sub">كل واحد منها رأيته في رسالة حقيقية قبل المناقشة ✦</div>
+    <div class="grid2" style="gap:10px">
+      <div class="card stripe small"><span class="num">01</span> فحص الطبيعية على العينة كاملة بدلاً من كل مجموعة لوحدها.</div>
+      <div class="card stripe small"><span class="num">02</span> عمل عدة اختبارات ت بدلاً من تحليل التباين لثلاث مجموعات.</div>
+      <div class="card stripe small"><span class="num">03</span> استخدام ت المستقل على بيانات قبلي/بعدي لنفس الأشخاص.</div>
+      <div class="card stripe small"><span class="num">04</span> تحليل كل بند ليكرت لوحده بدل المحور، ثم تفسير عشرات النتائج المتناقضة.</div>
+      <div class="card stripe small"><span class="num">05</span> كتابة <span class="en">p = .000</span>. الصحيح <span class="en">p &lt; .001</span>.</div>
+      <div class="card stripe small"><span class="num">06</span> الاكتفاء بقيمة <span class="en">p</span> بدون حجم الأثر. الدلالة لا تعني الأهمية.</div>
+      <div class="card stripe small"><span class="num">07</span> تفسير الارتباط على أنه سببية: «الدعم يسبب الرضا».</div>
+      <div class="card stripe small"><span class="num">08</span> نسيان عكس البنود السلبية قبل حساب الثبات والمتوسطات.</div>
+      <div class="card stripe small"><span class="num">09</span> قراءة السطر الخطأ في جدول ت بدون النظر إلى <span class="en">Levene</span>.</div>
+      <div class="card stripe small"><span class="num">10</span> إعلان «لا يوجد فرق» عند عدم الدلالة. الصحيح: «لم تظهر فروق دالة».</div>
+    </div>
+    <div class="card dark">
+      <h3>قبل ما ترسل الفصل للمشرف</h3>
+      <ul class="checks" style="font-size:21px">
+        <li style="color:#fff">كل فرضية لها اختبار، وكل اختبار له مبرر مكتوب</li>
+        <li style="color:#fff">الشروط مفحوصة ومذكورة نتيجتها</li>
+        <li style="color:#fff">كل نتيجة دالة معها حجم أثر</li>
+        <li style="color:#fff">الجداول بأسلوب <span class="en">APA</span> وبدون نسخ مخرجات البرنامج كما هي</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><div class="brand">@mrym_data</div><div class="pg">FREE GUIDE · 2</div></div>
+</section>
+
+<section class="page">
+  <div class="frame"></div><div class="spark">✦</div><div class="spark s2">✦</div>
+  <div class="inner">
+    <div class="tag"><i></i>YOUR NEXT STEP</div>
+    <h1>لقيت خطأ؟ <span class="hl">طبيعي</span></h1>
+    <div class="sub">أغلب الأخطاء تبدأ من سؤال واحد: أي اختبار أستخدم؟ ✦</div>
+    <p class="lead">تجنّب الأخطاء نصف الطريق. النصف الثاني إنك تختار الاختبار الصح من البداية، وتعرف ليش اخترته، وكيف تكتب نتيجته.</p>
+    <div class="card" style="display:grid;grid-template-columns:1fr 250px;gap:20px;align-items:center">
+      <div>
+        <h2>دليل «أي اختبار أستخدم؟»</h2>
+        <ul class="dots small">
+          <li>4 أسئلة وخريطة قرار في صفحة واحدة</li>
+          <li>20 اختباراً: الشروط، البديل، حجم الأثر</li>
+          <li>أمثلة كتابة النتائج بأسلوب <span class="en">APA</span></li>
+          <li>مسارات <span class="en">SPSS</span> وأوامر <span class="en">R</span> لكل اختبار</li>
+          <li>ورقة غش للطباعة وقوالب كتابة النتائج بالعربي</li>
+        </ul>
+      </div>
+      <img src="cover_assets/hp1.png" style="width:100%;border-radius:10px;box-shadow:0 20px 40px rgba(34,50,138,.3);transform:rotate(-3deg)">
+    </div>
+    <div class="card dark" style="text-align:center;padding:22px">
+      <h2 style="font-size:32px">هديتك لأنك حمّلت هذا الملف</h2>
+      <p style="font-size:24px;margin:6px 0 12px">خصم <b style="color:var(--yellow)">$5</b> على الدليل بالكود</p>
+      <div style="display:inline-block;background:var(--yellow);color:var(--navy);font-family:Inter;font-weight:800;font-size:30px;letter-spacing:.12em;border-radius:14px;padding:6px 30px;border:3px dashed var(--navy)">LEAD5</div>
+      <p class="en" style="font-size:17px;margin-top:14px;color:#fff;font-weight:700">mrymb.gumroad.com/l/which-test</p>
+    </div>
+    <div class="card soft small" style="text-align:center">بدك حد يراجع اختيارك قبل المناقشة؟ الخاص مفتوح 📩 <span class="en">@mrym_data</span></div>
+  </div>
+  <div class="foot"><div class="brand">@mrym_data</div><div class="pg">FREE GUIDE · 3</div></div>
+</section>
+</body></html>
