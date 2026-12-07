@@ -106,6 +106,9 @@ table.apa-t td:first-child,table.apa-t th:first-child{text-align:left}
 .cover .bigsub{font-size:34px;color:var(--rose);font-weight:700}
 .price{font-family:Inter}
 svg{direction:ltr}
+.prompt{background:#fffbea;border:1.5px dashed #e3c766;border-radius:12px;padding:8px 13px;margin-top:6px;font-size:20.5px;line-height:1.45;color:#2b2430}
+.prompt b{color:var(--navy)}
+.pnum{display:inline-flex;width:30px;height:30px;border-radius:50%;background:var(--navy);color:var(--yellow);font-family:Inter;font-weight:800;font-size:14px;align-items:center;justify-content:center;margin-left:8px;vertical-align:middle}
 </style>
 </head>
 <body>
@@ -222,7 +225,8 @@ svg{direction:ltr}
         <tr><td>هدية 1: ورقة الغش للطباعة</td><td class="en" style="text-align:left">16</td></tr>
         <tr><td>هدية 2: قوالب كتابة النتائج <span class="en">APA</span></td><td class="en" style="text-align:left">17</td></tr>
         <tr><td>هدية 3: مسارات <span class="en">SPSS</span> وأوامر <span class="en">R</span></td><td class="en" style="text-align:left">18</td></tr>
-        <tr><td>خطوتك التالية</td><td class="en" style="text-align:left">19</td></tr>
+        <tr><td>هدية 4: حلّل مع <span class="en">Claude</span>، 5 أوامر جاهزة</td><td class="en" style="text-align:left">19</td></tr>
+        <tr><td>خطوتك التالية</td><td class="en" style="text-align:left">20</td></tr>
         </tbody>
       </table>
     </div>
@@ -751,7 +755,39 @@ svg{direction:ltr}
   <div class="foot"><div class="brand">@mrym_data</div><div class="pg">WHICH TEST? · 18</div></div>
 </section>
 
-<!-- ============ 19. NEXT STEP ============ -->
+<!-- ============ 19. BONUS 4 CLAUDE PROMPTS ============ -->
+<section class="page">
+  <div class="frame"></div><div class="spark">✦</div><div class="spark s2">✦</div>
+  <div class="inner" style="gap:8px">
+    <div class="tag"><i></i>BONUS 4 · AI ASSISTANT</div>
+    <h1 style="font-size:48px">حلّل مع <span class="hl en" style="font-size:.8em">Claude</span></h1>
+    <div class="sub">5 أوامر جاهزة: انسخ، واملأ ما بين [ ]، والصق ✦</div>
+    <div class="card" style="padding:10px 16px">
+      <h3><span class="pnum">1</span>اختيار الاختبار</h3>
+      <div class="prompt">أنت خبير إحصاء يساعد باحثين في رسائل الماجستير. سؤال بحثي: [السؤال]. المتغير المستقل: [الاسم ونوعه]. التابع: [الاسم ونوعه]. عدد المجموعات: [ ] وهي [مستقلة/مترابطة]. حجم العينة: [ ]. اقترح الاختبار المناسب ولماذا، وشروطه، وبديله إذا ما تحققت، وحجم الأثر المطلوب. <b>إذا نقصتك معلومة، اسألني قبل ما تجاوب.</b></div>
+    </div>
+    <div class="card" style="padding:10px 16px">
+      <h3><span class="pnum">2</span>فحص الشروط على ملفك</h3>
+      <div class="prompt">أرفقت ملف بياناتي [Excel/CSV]. افحص طبيعية [التابع] لكل مجموعة من [المستقل] باختبار شابيرو ويلك، وتجانس التباين باختبار ليفين. اعرض النتائج في جدول، وقل لي: أستخدم الاختبار المعلمي أم البديل اللامعلمي؟</div>
+    </div>
+    <div class="card" style="padding:10px 16px">
+      <h3><span class="pnum">3</span>قراءة مخرجات <span class="en">SPSS</span></h3>
+      <div class="prompt">هذه مخرجات <span class="en">SPSS</span> لاختبار [اسم الاختبار] [الصق الجدول أو أرفق صورة]. اشرح لي كل رقم مهم بلغة بسيطة: أي سطر أقرأ، هل النتيجة دالة، وما حجم الأثر وتفسيره.</div>
+    </div>
+    <div class="card" style="padding:10px 16px">
+      <h3><span class="pnum">4</span>كتابة النتيجة بأسلوب <span class="en">APA</span></h3>
+      <div class="prompt">اكتب فقرة نتائج بالعربية حسب <span class="en">APA 7</span> لهذه المخرجات [الصقها]، فيها قيمة الإحصائي ودرجات الحرية و<span class="en">p</span> وحجم الأثر، ثم جدولاً بتنسيق <span class="en">APA</span>. لا تضف تفسيراً غير موجود في الأرقام.</div>
+    </div>
+    <div class="card" style="padding:10px 16px">
+      <h3><span class="pnum">5</span>بروفة المناقشة</h3>
+      <div class="prompt">تصرّف كعضو لجنة مناقشة متخصص في الإحصاء. استخدمتُ [الاختبار] لفرضية [الفرضية]. اسألني 5 أسئلة صعبة عن اختياري، <b>سؤالاً واحداً كل مرة</b>، وقيّم إجابتي بعد كل سؤال.</div>
+    </div>
+    <div class="card dark tiny" style="padding:10px 16px"><b style="color:var(--yellow)">قبل ما تستخدم الذكاء الاصطناعي:</b> احذف الأسماء وأي بيانات شخصية من الملف · طابق كل رقم مع مخرجات البرنامج بنفسك · استخدم الدليل لتفهم وتتحقق من اقتراحه · راجع سياسة جامعتك في استخدام الذكاء الاصطناعي.</div>
+  </div>
+  <div class="foot"><div class="brand">@mrym_data</div><div class="pg">WHICH TEST? · 19</div></div>
+</section>
+
+<!-- ============ 20. NEXT STEP ============ -->
 <section class="page">
   <div class="frame"></div><div class="spark">✦</div><div class="spark s2">✦</div>
   <div class="inner">
@@ -779,7 +815,7 @@ svg{direction:ltr}
     </div>
     <div class="card soft tiny muted">© 2026 @mrym_data. هذا الدليل للاستخدام الشخصي. يمنع إعادة بيعه أو نشره. الأمثلة توضيحية لأغراض تعليمية، والقرار النهائي في التحليل يعود لطبيعة بياناتك وتصميم دراستك.</div>
   </div>
-  <div class="foot"><div class="brand">@mrym_data</div><div class="pg">WHICH TEST? · 19</div></div>
+  <div class="foot"><div class="brand">@mrym_data</div><div class="pg">WHICH TEST? · 20</div></div>
 </section>
 
 </body>
