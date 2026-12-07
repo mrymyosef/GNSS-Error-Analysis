@@ -180,6 +180,10 @@ d.std(L, "Common mistakes", "What examiners question in logistic regression",
  card(dots(["“42% more likely”: OR is about <b>odds</b>, not probability", "Reporting Nagelkerke R² as variance explained", "Leaving impossible zeros in the predictors", "Reporting overall % correct without sensitivity"])) +
  card(dots(["Fewer than 10 events per predictor", "Not saying which group is coded 1", "Causal language: “glucose causes diabetes”", "Reporting B instead of Exp(B) and its CI"])) + "</div>")
 
+d.std(L, "Using Claude responsibly", "Claude explains, SPSS decides",
+ '<div class="g2 mt fill" style="align-items:stretch">' +
+ card('<div class="lbl">Ask Claude to</div>' + dots(["Explain an Exp(B) in plain words for your variable and unit", "Check your APA paragraph against the SPSS table you paste", "List what a reviewer will ask about your cut-off"])) +
+ card('<div class="lbl">Then you</div>' + checks(["Check every OR and CI against Variables in the Equation", "Check odds wording: never “times more likely”", "Keep the Syntax file as proof"])) + "</div>")
 
 d.std("Project 6.4", "Public data · hands-on", "Project: Who needs a follow-up test?",
  '<div class="g64 mt-s fill" style="align-items:stretch">' +
