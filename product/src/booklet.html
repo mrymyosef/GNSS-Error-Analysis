@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>أي اختبار أستخدم؟ · @mrym_data</title>
+<style>
+@font-face{font-family:Lateef;src:url(fonts/Lateef-400.ttf);font-weight:400}
+@font-face{font-family:Lateef;src:url(fonts/Lateef-600.ttf);font-weight:600}
+@font-face{font-family:Lateef;src:url(fonts/Lateef-700.ttf);font-weight:700}
+@font-face{font-family:Lateef;src:url(fonts/Lateef-800.ttf);font-weight:800}
+:root{
+  --pink:#D99A8A; --pink2:#F3D9D2; --pink3:#FAEDE9; --rose:#A8645A;
+  --navy:#22328A; --yellow:#FBE7A1; --ink:#2b2430; --muted:#7c6a6a;
+}
+@page{size:210mm 297mm;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#ddd}
+body{font-family:Lateef,Inter,sans-serif;color:var(--ink);font-size:26px;line-height:1.45;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.en{font-family:Inter,sans-serif;direction:ltr;unicode-bidi:isolate;font-size:.72em}
+
+.page{width:210mm;height:297mm;position:relative;overflow:hidden;page-break-after:always;
+  background:linear-gradient(160deg,#fff7f4 0%,var(--pink3) 35%,var(--pink2) 100%);margin:0 auto}
+.page::before{content:"";position:absolute;width:520px;height:520px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,255,255,.75),rgba(255,255,255,0) 70%);top:-160px;left:-160px}
+.page::after{content:"";position:absolute;width:420px;height:420px;border-radius:50%;
+  background:radial-gradient(circle,rgba(217,154,138,.30),rgba(217,154,138,0) 70%);bottom:-140px;right:-120px}
+.frame{position:absolute;inset:16px;border:1.5px solid rgba(255,255,255,.9);border-radius:26px;z-index:1}
+.inner{position:absolute;inset:44px 50px 70px 50px;z-index:2;display:flex;flex-direction:column;gap:14px}
+.spark{position:absolute;z-index:2;color:#fff;font-size:26px;top:34px;left:60px;font-family:Inter}
+.spark.s2{top:66px;left:96px;font-size:14px}
+
+.tag{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;border:1.6px solid var(--navy);
+  border-radius:40px;padding:3px 16px 4px;font-family:Inter;font-weight:800;font-size:11px;letter-spacing:.22em;color:var(--navy);direction:ltr;background:rgba(255,255,255,.55)}
+.tag i{width:7px;height:7px;border-radius:50%;background:var(--pink);display:inline-block}
+h1{font-weight:800;color:var(--navy);font-size:60px;line-height:1.05}
+h2{font-weight:800;color:var(--navy);font-size:30px;line-height:1.15}
+h3{font-weight:800;color:var(--navy);font-size:25px;line-height:1.2}
+.hl{background:linear-gradient(transparent 52%,var(--yellow) 52%,var(--yellow) 92%,transparent 92%);padding:0 4px}
+.sub{color:var(--rose);font-weight:700;font-size:27px;margin-top:-6px}
+.lead{font-size:26px}
+.card{background:#fff;border-radius:20px;padding:16px 22px;box-shadow:0 6px 22px rgba(168,100,90,.13);border:1px solid rgba(217,154,138,.35);position:relative}
+.card.stripe{border-right:6px solid var(--pink)}
+.card.navy{border-right:6px solid var(--navy)}
+.card.dark{background:var(--navy);color:#fff;border:none}
+.card.dark h2,.card.dark h3{color:#fff}
+.card.soft{background:rgba(255,255,255,.6)}
+ul.dots{list-style:none;display:flex;flex-direction:column;gap:3px;margin-top:6px}
+ul.dots li{position:relative;padding-right:28px}
+ul.dots li::before{content:"";position:absolute;right:2px;top:.5em;width:15px;height:15px;border-radius:50%;
+  background:radial-gradient(circle at 35% 35%,#f6d2c8,var(--pink) 60%,var(--rose))}
+ul.checks{list-style:none;margin-top:6px}
+ul.checks li{padding-right:30px;position:relative}
+ul.checks li::before{content:"";position:absolute;right:0;top:.38em;width:17px;height:17px;border:2px solid var(--navy);border-radius:5px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.num{font-family:Inter;font-weight:800;font-size:13px;color:#fff;background:var(--navy);border-radius:20px;padding:2px 10px;display:inline-block;letter-spacing:.08em}
+.badge{display:inline-block;font-family:Inter;font-size:11.5px;font-weight:700;border-radius:20px;padding:2px 10px;letter-spacing:.04em;direction:ltr}
+.b-navy{background:var(--navy);color:#fff}.b-pink{background:var(--pink);color:#fff}.b-yel{background:var(--yellow);color:var(--navy)}
+.b-line{border:1.4px solid var(--navy);color:var(--navy)}
+.muted{color:var(--muted)}
+.small{font-size:22px}
+.tiny{font-size:18px}
+.apa{font-family:Inter;direction:ltr;text-align:left;font-size:13.5px;line-height:1.55;background:#fbf6f4;border-radius:12px;padding:9px 13px;color:#2b2430;border-left:4px solid var(--pink)}
+.apa b{color:var(--navy)}
+.foot{position:absolute;bottom:34px;left:56px;right:56px;z-index:3;display:flex;justify-content:space-between;align-items:center}
+.foot .brand{font-family:Inter;font-weight:800;color:var(--navy);font-size:15px;direction:ltr}
+.foot .brand span{color:var(--rose);font-weight:600}
+.foot .pg{font-family:Inter;font-size:10.5px;letter-spacing:.2em;color:var(--rose);direction:ltr}
+
+table.map{width:100%;border-collapse:separate;border-spacing:0;font-size:20px;background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 6px 22px rgba(168,100,90,.13)}
+table.map th{background:var(--navy);color:#fff;font-weight:700;padding:8px 10px;text-align:right;font-size:20px}
+table.map td{padding:6px 10px;border-bottom:1px solid #f0e2de;vertical-align:middle;line-height:1.25}
+table.map tr:nth-child(even) td{background:#fdf7f5}
+table.map td .en{font-size:13px;font-weight:700;color:var(--navy)}
+table.map td .np{font-size:13px;font-weight:600;color:var(--rose)}
+table.map td.goal{font-weight:700;color:var(--navy)}
+
+table.apa-t{border-collapse:collapse;font-family:Inter;direction:ltr;font-size:12.5px;width:100%}
+table.apa-t caption{text-align:left;font-size:12.5px;caption-side:top;padding-bottom:4px}
+table.apa-t caption em{display:block}
+table.apa-t th{border-top:1.6px solid #222;border-bottom:1px solid #222;padding:4px 6px;text-align:center;font-weight:600}
+table.apa-t td{padding:3px 6px;text-align:center}
+table.apa-t tr:last-child td{border-bottom:1.6px solid #222}
+table.apa-t td:first-child,table.apa-t th:first-child{text-align:left}
+
+.test{background:#fff;border-radius:18px;padding:12px 18px 13px;box-shadow:0 5px 18px rgba(168,100,90,.12);border:1px solid rgba(217,154,138,.35);border-right:6px solid var(--navy)}
+.test .hd{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.test .hd h3{font-size:25px}
+.test .hd .en{font-size:13px;font-weight:700;color:var(--rose)}
+.test .rows{display:grid;grid-template-columns:86px 1fr;gap:1px 8px;font-size:20px;margin:4px 0 7px;line-height:1.3}
+.test .rows b{color:var(--rose);font-weight:700}
+.alt{background:var(--pink3);border-radius:10px;padding:2px 10px;font-size:19px;display:inline-block}
+
+/* flow */
+.flow{display:flex;flex-direction:column;gap:8px}
+.q{background:var(--navy);color:#fff;border-radius:16px;padding:8px 16px;font-weight:700;font-size:23px;display:flex;align-items:center;gap:10px}
+.q .num{background:var(--yellow);color:var(--navy)}
+.opts{display:grid;gap:8px}
+.opt{background:#fff;border-radius:14px;padding:6px 12px;border:1.5px solid rgba(34,50,138,.25);font-size:20px;line-height:1.25}
+.opt b{color:var(--navy)}
+.arrow{text-align:center;color:var(--pink);font-size:22px;line-height:.6;font-family:Inter}
+
+/* cover */
+.cover .inner{inset:60px 60px 70px 60px}
+.cover h1{font-size:96px;line-height:1}
+.cover .bigsub{font-size:34px;color:var(--rose);font-weight:700}
+.price{font-family:Inter}
+svg{direction:ltr}
+</style>
+</head>
+<body>
+
+<!-- ============ 1. COVER ============ -->
+<section class="page cover">
+  <div class="frame"></div><div class="spark">✦</div><div class="spark s2">✦</div>
+  <div class="inner">
+    <div class="tag"><i></i>STATISTICS · PRACTICAL GUIDE</div>
+    <h1 style="margin-top:18px">أي <span class="hl">اختبار</span><br>أستخدم؟</h1>
+    <div class="bigsub">دليلك لاختيار التحليل الإحصائي الصح لبياناتك في 5 دقائق ♡</div>
+    <p class="lead" style="max-width:560px">أربعة أسئلة فقط تفصلك عن الاختبار المناسب لرسالتك أو بحثك. بدون حفظ كتب، وبدون خوف من ملاحظة المشرف: «ليش اخترت هذا الاختبار؟»</p>
+
+    <div class="card" style="margin-top:8px;display:grid;grid-template-columns:1.15fr 1fr;gap:18px;align-items:center">
+      <div>
+        <h3>داخل الدليل</h3>
+        <ul class="dots small">
+          <li>خريطة قرار من 4 أسئلة</li>
+          <li>20 اختباراً مع شروط كل واحد وبديله</li>
+          <li>أمثلة كتابة النتائج بأسلوب <span class="en">APA</span></li>
+          <li>مسارات <span class="en">SPSS</span> وأوامر <span class="en">R</span> جاهزة</li>
+          <li>10 أخطاء يقع فيها أغلب الباحثين</li>
+        </ul>
+      </div>
+      <svg viewBox="0 0 300 210" width="100%">
+        <defs><linearGradient id="g1" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#22328A"/><stop offset="1" stop-color="#4a5bc0"/></linearGradient></defs>
+        <path d="M10 185 C 70 185, 90 40, 150 40 S 230 185, 290 185" fill="#F3D9D2" stroke="#D99A8A" stroke-width="3"/>
+        <line x1="150" y1="40" x2="150" y2="185" stroke="#A8645A" stroke-dasharray="5 5" stroke-width="2"/>
+        <rect x="40" y="120" width="34" height="65" rx="8" fill="url(#g1)"/>
+        <rect x="226" y="95" width="34" height="90" rx="8" fill="#D99A8A"/>
+        <line x1="8" y1="186" x2="292" y2="186" stroke="#2b2430" stroke-width="2"/>
+        <circle cx="150" cy="40" r="9" fill="#FBE7A1" stroke="#22328A" stroke-width="3"/>
+        <text x="150" y="25" font-family="Inter" font-size="14" font-weight="800" fill="#22328A" text-anchor="middle">p &lt; .05 ?</text>
+      </svg>
+    </div>
+
+    <div class="grid3" style="margin-top:4px">
+      <div class="card soft" style="text-align:center"><div class="en" style="font-size:30px;font-weight:800;color:var(--navy)">4</div><div class="small">أسئلة تحدد الاختبار</div></div>
+      <div class="card soft" style="text-align:center"><div class="en" style="font-size:30px;font-weight:800;color:var(--navy)">20</div><div class="small">اختباراً مشروحاً</div></div>
+      <div class="card soft" style="text-align:center"><div class="en" style="font-size:30px;font-weight:800;color:var(--navy)">3</div><div class="small">هدايا عملية</div></div>
+    </div>
+    <div style="flex:1"></div>
+    <div style="display:flex;justify-content:space-between;align-items:flex-end">
+      <div><div class="en" style="font-weight:800;font-size:24px;color:var(--navy)">@mrym_data</div><div class="en tiny" style="letter-spacing:.2em;color:var(--rose);font-size:11px">SPSS · R · PYTHON</div></div>
+      <div class="small muted">الإصدار الأول · 2026</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 2. WELCOME ============ -->
+<section class="page">
+  <div class="frame"></div><div class="spark">✦</div><div class="spark s2">✦</div>
+  <div class="inner">
+    <div class="tag"><i></i>WELCOME</div>
+    <h1>قبل ما <span class="hl">نبدأ</span></h1>
+    <div class="sub">الإحصاء مش حفظ، الإحصاء أسئلة صحيحة ♡</div>
+    <p class="lead">أغلب الباحثين لا يتعثرون في تشغيل البرنامج. يتعثرون في سؤال واحد قبله: <b style="color:var(--navy)">أي اختبار يناسب بياناتي؟</b> هذا الدليل مكتوب ليجيب عن هذا السؤال بالضبط، بلغة بسيطة، وبطريقة تقدر تدافع عنها أمام المشرف ولجنة المناقشة والمحكّم.</p>
+
+    <div class="card stripe">
+      <h2>هذا الدليل <span style="color:var(--rose)">لك</span> إذا كنت…</h2>
+      <ul class="dots">
+        <li>طالب ماجستير أو دكتوراه وصلت لفصل التحليل وتوقفت</li>
+        <li>جمعت بيانات استبيان أو تجربة ولا تعرف من أين تبدأ</li>
+        <li>تسمع «<span class="en">t-test</span>» و«<span class="en">ANOVA</span>» و«<span class="en">Chi-square</span>» ولا تعرف الفرق بينها</li>
+        <li>رجعت لك الرسالة بملاحظة: «الاختبار المستخدم غير مناسب»</li>
+        <li>تريد أن تفهم ما تفعله، لا أن تنسخ من رسالة قديمة</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>كيف تستخدم <span style="color:var(--rose)">هذا الدليل</span></h2>
+      <ul class="checks">
+        <li>افتح ملف بياناتك وورقة أسئلة بحثك بجانب الدليل</li>
+        <li>أجب عن الأسئلة الأربعة في الصفحات 4 إلى 7، سؤالاً سؤالاً</li>
+        <li>اذهب إلى «خريطة القرار» صفحة 8 واعرف اسم اختبارك</li>
+        <li>افتح صفحة الاختبار: الشروط، البديل، وطريقة كتابة النتيجة</li>
+        <li>نفّذ بالمسار الجاهز في <span class="en">SPSS</span> أو <span class="en">R</span> (صفحة 17 و18)</li>
+      </ul>
+    </div>
+
+    <div class="card dark">
+      <h3>وعد هذا الدليل</h3>
+      <p style="font-size:24px">بعد ما تخلص منه، ستعرف أي اختبار تستخدم، <span style="background:var(--yellow);color:var(--navy);padding:0 6px;border-radius:4px">ولماذا</span>، وكيف تكتب نتيجته في فصل النتائج.</p>
+    </div>
+  </div>
+  <div class="foot"><div class="brand">@mrym_data</div><div class="pg">WHICH TEST? · 2</div></div>
+</section>
+
+<!-- ============ 3. CONTENTS ============ -->
+<section class="page">
+  <div class="frame"></div><div class="spark">✦</div><div class="spark s2">✦</div>
+  <div class="inner">
+    <div class="tag"><i></i>CONTENTS</div>
+    <h1>المحتوى</h1>
+    <div class="sub">خطوة بخطوة، من سؤال البحث إلى سطر النتيجة ✦</div>
+    <div class="card" style="padding:10px 26px">
+      <table style="width:100%;border-collapse:collapse;font-size:23px">
+        <tbody>
+        <tr><td colspan="2" style="padding-top:8px"><span class="badge b-navy">PART 1</span> <b style="color:var(--rose)">الأسئلة الأربعة</b></td></tr>
+        <tr><td>السؤال 1: ماذا تريد أن تعرف؟</td><td class="en" style="text-align:left">4</td></tr>
+        <tr><td>السؤال 2: ما نوع متغيراتك؟</td><td class="en" style="text-align:left">5</td></tr>
+        <tr><td>السؤال 3: كم مجموعة لديك، ومستقلة أم مترابطة؟</td><td class="en" style="text-align:left">6</td></tr>
+        <tr><td>السؤال 4: هل تحققت الشروط؟</td><td class="en" style="text-align:left">7</td></tr>
+        <tr><td colspan="2" style="padding-top:12px"><span class="badge b-navy">PART 2</span> <b style="color:var(--rose)">خريطة القرار والاختبارات</b></td></tr>
+        <tr><td>خريطة القرار: اختبارك في صفحة واحدة</td><td class="en" style="text-align:left">8</td></tr>
+        <tr><td>المقارنة بين مجموعتين</td><td class="en" style="text-align:left">9</td></tr>
+        <tr><td>المقارنة بين ثلاث مجموعات أو أكثر</td><td class="en" style="text-align:left">10</td></tr>
+        <tr><td>القياسات المتكررة والتصاميم بعاملين</td><td class="en" style="text-align:left">11</td></tr>
+        <tr><td>العلاقات والارتباط والجداول التكرارية</td><td class="en" style="text-align:left">12</td></tr>
+        <tr><td>التنبؤ: الانحدار الخطي واللوجستي</td><td class="en" style="text-align:left">13</td></tr>
+        <tr><td>الثبات والصدق وعينة واحدة</td><td class="en" style="text-align:left">14</td></tr>
+        <tr><td>10 أخطاء يقع فيها أغلب الباحثين</td><td class="en" style="text-align:left">15</td></tr>
+        <tr><td colspan="2" style="padding-top:12px"><span class="badge b-pink">BONUS</span> <b style="color:var(--rose)">الهدايا</b></td></tr>
+        <tr><td>هدية 1: ورقة الغش للطباعة</td><td class="en" style="text-align:left">16</td></tr>
+        <tr><td>هدية 2: قوالب كتابة النتائج <span class="en">APA</span></td><td class="en" style="text-align:left">17</td></tr>
+        <tr><td>هدية 3: مسارات <span class="en">SPSS</span> وأوامر <span class="en">R</span></td><td class="en" style="text-align:left">18</td></tr>
+        <tr><td>خطوتك التالية</td><td class="en" style="text-align:left">19</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card soft small"><b style="color:var(--navy)">ملاحظة:</b> كل الأرقام في الأمثلة <b>توضيحية</b> ومصممة لتكون صحيحة حسابياً، وليست بيانات حقيقية لأي شخص.</div>
+  </div>
+  <div class="foot"><div class="brand">@mrym_data</div><div class="pg">WHICH TEST? · 3</div></div>
+</section>
+
+<!-- ============ 4. Q1 GOAL ============ -->
+<section class="page">
+  <div class="frame"></div><div class="spark">✦</div><div class="spark s2">✦</div>
+  <div class="inner">
+    <div class="tag"><i></i>QUESTION 1 · YOUR GOAL</div>
+    <h1>ماذا تريد أن <span class="hl">تعرف</span>؟</h1>
+    <div class="sub">كل اختبار يبدأ من فعل واحد في سؤال بحثك ♡</div>
+    <p class="lead">اقرأ سؤال بحثك أو فرضيتك وابحث عن الفعل. هذا الفعل وحده يحذف نصف الاختبارات من أمامك.</p>
+    <div class="grid2">
+      <div class="card navy"><span class="num">A</span><h3 style="margin-top:6px">أقارن</h3><p class="small">هل يوجد <b>فرق</b> بين مجموعات؟</p><p class="small muted">«هل يختلف القلق بين الذكور والإناث؟»</p><div style="margin-top:6px"><span class="badge b-line">t-test · ANOVA</span></div></div>
+      <div class="card navy"><span class="num">B</span><h3 style="margin-top:6px">أربط</h3><p class="small">هل توجد <b>علاقة</b> بين متغيرين؟</p><p class="small muted">«هل ترتبط ساعات النوم بالتحصيل؟»</p><div style="margin-top:6px"><span class="badge b-line">Pearson · Spearman · χ²</span></div></div>
+      <div class="card navy"><span class="num">C</span><h3 style="margin-top:6px">أتنبأ</h3><p class="small">هل <b>يفسّر</b> متغير أو أكثر متغيراً آخر؟</p><p class="small muted">«هل يتنبأ الدعم والتحفيز بالرضا الوظيفي؟»</p><div style="margin-top:6px"><span class="badge b-line">Regression</span></div></div>
+      <div class="card navy"><span class="num">D</span><h3 style="margin-top:6px">أصف</h3><p class="small">ما <b>مستوى</b> الظاهرة في العينة؟</p><p class="small muted">«ما مستوى الاحتراق النفسي لدى المعلمين؟»</p><div style="margin-top:6px"><span class="badge b-line">Mean · SD · %</span></div></div>
+    </div>
+    <div class="card stripe">
+      <h3>كلمات تكشف نوع السؤال</h3>
+      <table style="width:100%;font-size:21px;margin-top:4px;border-collapse:collapse">
+        <tr><td style="color:var(--navy);font-weight:700;width:90px">فرق</td><td>يختلف، يتفاوت، أعلى من، أفضل من، أثر البرنامج، قبل وبعد</td></tr>
+        <tr><td style="color:var(--navy);font-weight:700">علاقة</td><td>يرتبط، علاقة، يرتفع مع، كلما زاد زاد</td></tr>
+        <tr><td style="color:var(--navy);font-weight:700">تنبؤ</td><td>يتنبأ، يفسّر، يسهم في، القدرة التنبؤية، العوامل المؤثرة</td></tr>
+        <tr><td style="color:var(--navy);font-weight:700">وصف</td><td>ما مستوى، ما درجة، ما واقع، ما مدى</td></tr>
+      </table>
+    </div>
+    <div class="card dark small"><b style="color:var(--yellow)">نصيحة:</b> إذا كانت رسالتك فيها 5 أسئلة، فغالباً تحتاج 3 إلى 4 اختبارات مختلفة. طبّق هذه الصفحة على كل سؤال لوحده.</div>
+  </div>
+  <div class="foot"><div class="brand">@mrym_data</div><div class="pg">WHICH TEST? · 4</div></div>
+</section>
+
+<!-- ============ 5. Q2 VARIABLES ============ -->
+<section class="page p5">
+  <div class="frame"></div><div class="spark">✦</div><div class="spark s2">✦</div>
+  <div class="inner">
+    <div class="tag"><i></i>QUESTION 2 · VARIABLE TYPES</div><style>.p5 .inner{gap:9px}.p5 table.map td{padding:4px 10px}</style>
+    <h1>ما نوع <span class="hl">متغيراتك</span>؟</h1>
+    <div class="sub">نوع المتغير التابع هو نصف القرار ✦</div>
+    <div class="card navy">
+      <h3>أولاً: مين المستقل ومين التابع؟</h3>
+      <p class="small"><b style="color:var(--navy)">المستقل</b> هو الذي تقسّم به أو تفسّر به (الجنس، البرنامج، المؤهل). <b style="color:var(--navy)">التابع</b> هو النتيجة التي تقيسها (درجة القلق، التحصيل، الرضا).</p>
+      <p class="small muted">مثال: «أثر البرنامج التدريبي على التحصيل» ← المستقل: البرنامج · التابع: التحصيل</p>
+    </div>
+    <div class="grid3">
+      <div class="card stripe"><span class="badge b-pink">NOMINAL</span><h3 style="margin-top:6px">اسمي</h3><p class="small">فئات بلا ترتيب</p><p class="tiny muted">الجنس، التخصص، المدينة، نعم/لا</p></div>
+      <div class="card stripe"><span class="badge b-pink">ORDINAL</span><h3 style="margin-top:6px">ترتيبي</h3><p class="small">فئات لها ترتيب، والمسافات غير متساوية</p><p class="tiny muted">المؤهل، المستوى (منخفض، متوسط، مرتفع)، بند ليكرت واحد</p></div>
+      <div class="card stripe"><span class="badge b-navy">SCALE</span><h3 style="margin-top:6px">كمي</h3><p class="small">أرقام حقيقية، فتري أو نسبي</p><p class="tiny muted">العمر، الدرجة، الدخل، مجموع أو متوسط مقياس</p></div>
+    </div>
+    <div class="card" style="background:#fffbea;border-color:#f1dc8f">
+      <h3>سؤال ليكرت الشهير 🤍</h3>
+      <p class="small"><b>بند واحد</b> من 5 درجات هو متغير <b>ترتيبي</b>. أما <b>مجموع أو متوسط</b> بنود المحور (مثلاً متوسط 10 بنود) فيُعامل في أغلب الأبحاث كمتغير <b>كمي</b>، وتستخدم معه الاختبارات المعلمية إذا تحققت الشروط. لذلك حلّل المحاور، لا البنود المنفردة، عند اختبار الفرضيات.</p>
+    </div>
+    <div class="card">
+      <h3>كيف يغيّر النوع الاختبار؟</h3>
+      <table class="map" style="box-shadow:none;margin-top:4px;font-size:18px">
+        <tr><th>المستقل</th><th>التابع</th><th>العائلة المناسبة</th></tr>
+        <tr><td>اسمي (مجموعات)</td><td>كمي</td><td class="goal">مقارنة متوسطات <span class="en">(t, ANOVA)</span></td></tr>
+        <tr><td>اسمي</td><td>اسمي</td><td class="goal">جداول تكرارية <span class="en">(χ²)</span></td></tr>
+        <tr><td>كمي</td><td>كمي</td><td class="goal">ارتباط أو انحدار خطي</td></tr>
+        <tr><td>كمي أو اسمي</td><td>اسمي ثنائي</td><td class="goal">انحدار لوجستي</td></tr>
+        <tr><td>اسمي (مجموعات)</td><td>ترتيبي</td><td class="goal">اختبارات لامعلمية <span class="en">(Mann-Whitney…)</span></td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="foot"><div class="brand">@mrym_data</div><div class="pg">WHICH TEST? · 5</div></div>
+</section>
+
+<!-- ============ 6. Q3 GROUPS ============ -->
+<section class="page">
+  <div class="frame"></div><div class="spark">✦</div><div class="spark s2">✦</div>
+  <div class="inner">
+    <div class="tag"><i></i>QUESTION 3 · YOUR GROUPS</div>
+    <h1>كم <span class="hl">مجموعة</span> لديك؟</h1>
+    <div class="sub">وهل هم نفس الأشخاص أم أشخاص مختلفون؟ ♡</div>
+    <p class="lead">هذا السؤال لأسئلة <b style="color:var(--navy)">الفرق</b> فقط. جاوب عن شقّيه: العدد، ثم الاستقلال.</p>
+    <div class="grid2">
+      <div class="card navy">
+        <h3>العدد</h3>
+        <ul class="dots small">
+          <li><b>مجموعتان:</b> ذكور/إناث، تجريبية/ضابطة، قبلي/بعدي</li>
+          <li><b>ثلاث أو أكثر:</b> بكالوريوس/ماجستير/دكتوراه، ثلاث مدن، قبلي/بعدي/تتبعي</li>
+        </ul>
+      </div>
+      <div class="card navy">
+        <h3>الاستقلال</h3>
+        <ul class="dots small">
+          <li><b>مستقلة:</b> كل شخص في مجموعة واحدة فقط</li>
+          <li><b>مترابطة:</b> نفس الأشخاص قيسوا أكثر من مرة، أو أزواج متطابقة (توائم، زوج وزوجة)</li>
+        </ul>
+      </div>
+    </div>
+    <div class="card">
+      <h3>شكل البيانات يفضح نوعها</h3>
+      <div class="grid2" style="margin-top:8px">
+        <div>
+          <p class="small" style="color:var(--rose);font-weight:700">مستقلة: عمود للمجموعة وعمود للدرجة</p>
+          <table class="apa-t"><tr><th>ID</th><th>Group</th><th>Score</th></tr>
+          <tr><td>1</td><td>Male</td><td>34</td></tr><tr><td>2</td><td>Female</td><td>41</td></tr><tr><td>3</td><td>Female</td><td>38</td></tr></table>
+        </div>
+        <div>
+          <p class="small" style="color:var(--rose);font-weight:700">مترابطة: عمود لكل قياس</p>
+          <table class="apa-t"><tr><th>ID</th><th>Pre</th><th>Post</th></tr>
+          <tr><td>1</td><td>22</td><td>30</td></tr><tr><td>2</td><td>25</td><td>29</td></tr><tr><td>3</td><td>19</td><td>27</td></tr></table>
+        </div>
+      </div>
+    </div>
+    <div class="card stripe">
+      <h3>الحالة المحيّرة: تجريبية وضابطة مع قبلي وبعدي</h3>
+      <p class="small">لديك عامل مستقل (المجموعة) وعامل متكرر (الزمن). الأدق هنا هو <b>تحليل التباين المختلط</b> <span class="en">(Mixed ANOVA)</span> أو <b>تحليل التغاير</b> <span class="en">(ANCOVA)</span> بالبعدي كتابع والقبلي كمتغير مصاحب. تجنّب الاكتفاء بـ <span class="en">t</span> مستقل على البعدي فقط.</p>
+    </div>
+  </div>
+  <div class="foot"><div class="brand">@mrym_data</div><div class="pg">WHICH TEST? · 6</div></div>
+</section>
+
+<!-- ============ 7. Q4 ASSUMPTIONS ============ -->
+<section class="page">
+  <div class="frame"></div><div class="spark">✦</div><div class="spark s2">✦</div>
+  <div class="inner">
+    <div class="tag"><i></i>QUESTION 4 · ASSUMPTIONS</div>
+    <h1>هل تحققت <span class="hl">الشروط</span>؟</h1>
+    <div class="sub">معلمي أم لامعلمي؟ هنا يُحسم الأمر ✦</div>
+    <p class="lead">الاختبارات <b style="color:var(--navy)">المعلمية</b> (<span class="en">t, ANOVA, Pearson</span>) أقوى، لكن لها شروط. إذا لم تتحقق، تذهب إلى البديل <b style="color:var(--rose)">اللامعلمي</b>.</p>
+    <div class="grid2">
+      <div class="card navy">
+        <span class="num">01</span>
+        <h3 style="margin-top:6px">التوزيع الطبيعي</h3>
+        <svg viewBox="0 0 260 70" width="100%" style="margin:4px 0"><path d="M5 65 C 60 65, 85 6, 130 6 S 200 65, 255 65" fill="#F3D9D2" stroke="#22328A" stroke-width="2.5"/><line x1="5" y1="66" x2="255" y2="66" stroke="#2b2430" stroke-width="1.5"/></svg>
+        <ul class="dots small">
+          <li><span class="en">Shapiro-Wilk</span> للعينات الصغيرة والمتوسطة</li>
+          <li><span class="en">p &gt; .05</span> = التوزيع طبيعي ✔</li>
+          <li>افحصه لكل مجموعة لوحدها، لا للعينة كاملة</li>
+          <li>ادعمه برسم <span class="en">Q-Q</span> والالتواء والتفلطح</li>
+        </ul>
+      </div>
+      <div class="card navy">
+        <span class="num">02</span>
+        <h3 style="margin-top:6px">تجانس التباين</h3>
+        <svg viewBox="0 0 260 70" width="100%" style="margin:4px 0"><path d="M5 65 C 40 65, 55 10, 80 10 S 120 65, 150 65" fill="#F3D9D2" stroke="#22328A" stroke-width="2.5"/><path d="M110 65 C 145 65, 160 10, 185 10 S 225 65, 255 65" fill="rgba(217,154,138,.45)" stroke="#A8645A" stroke-width="2.5"/><line x1="5" y1="66" x2="255" y2="66" stroke="#2b2430" stroke-width="1.5"/></svg>
+        <ul class="dots small">
+          <li>اختبار <span class="en">Levene</span></li>
+          <li><span class="en">p &gt; .05</span> = التباين متجانس ✔</li>
+          <li>غير متجانس؟ استخدم سطر <span class="en">Welch</span> بدلاً من الحذف</li>
+        </ul>
+      </div>
+    </div>
+    <div class="grid2">
+      <div class="card stripe"><span class="num">03</span><h3 style="margin-top:6px">حجم العينة</h3><p class="small">مع 30 فرداً أو أكثر في كل مجموعة، تصبح الاختبارات المعلمية متسامحة مع الانحراف البسيط عن الطبيعية. مع أقل من 15، كن حذراً.</p></div>
+      <div class="card stripe"><span class="num">04</span><h3 style="margin-top:6px">القيم المتطرفة</h3><p class="small">افحص الصندوق <span class="en">(Boxplot)</span>. القيمة المتطرفة الواحدة قد تقلب النتيجة. تحقق أولاً: هل هي خطأ إدخال؟</p></div>
+    </div>
+    <div class="card dark">
+      <h3>القاعدة المختصرة</h3>
+      <p style="font-size:22px">تابع كمي + توزيع طبيعي (أو عينة كبيرة) ← <span style="background:var(--yellow);color:var(--navy);padding:0 6px;border-radius:4px">معلمي</span>&nbsp;&nbsp;·&nbsp;&nbsp;تابع ترتيبي أو عينة صغيرة غير طبيعية ← <span style="background:var(--pink);color:#fff;padding:0 6px;border-radius:4px">لامعلمي</span></p>
+    </div>
+  </div>
+  <div class="foot"><div class="brand">@mrym_data</div><div class="pg">WHICH TEST? · 7</div></div>
+</section>
+
+<!-- ============ 8. DECISION MAP ============ -->
+<section class="page">
+  <div class="frame"></div><div class="spark">✦</div><div class="spark s2">✦</div>
+  <div class="inner" style="gap:10px">
+    <div class="tag"><i></i>THE DECISION MAP</div>
+    <h1 style="font-size:54px">خريطة <span class="hl">القرار</span></h1>
+    <div class="sub">جاوبت الأسئلة الأربعة؟ اختبارك هنا ♡</div>
+    <table class="map">
+      <tr><th style="width:34%">هدفك وبياناتك</th><th>إذا تحققت الشروط <span class="en" style="font-size:11px;opacity:.8">PARAMETRIC</span></th><th>إذا لم تتحقق <span class="en" style="font-size:11px;opacity:.8">NON-PARAMETRIC</span></th></tr>
+      <tr><td colspan="3" style="background:var(--pink3);font-weight:800;color:var(--rose);padding:4px 10px">أقارن · تابع كمي</td></tr>
+      <tr><td class="goal">مجموعتان مستقلتان</td><td>ت لعينتين مستقلتين<br><span class="en">Independent t-test</span></td><td>مان ويتني<br><span class="np en">Mann-Whitney U</span></td></tr>
+      <tr><td class="goal">مجموعتان مترابطتان (قبلي/بعدي)</td><td>ت لعينتين مترابطتين<br><span class="en">Paired t-test</span></td><td>ويلكوكسون<br><span class="np en">Wilcoxon signed-rank</span></td></tr>
+      <tr><td class="goal">3+ مجموعات مستقلة</td><td>تحليل التباين الأحادي<br><span class="en">One-way ANOVA</span></td><td>كروسكال واليس<br><span class="np en">Kruskal-Wallis H</span></td></tr>
+      <tr><td class="goal">3+ قياسات لنفس الأفراد</td><td>تباين القياسات المتكررة<br><span class="en">Repeated-measures ANOVA</span></td><td>فريدمان<br><span class="np en">Friedman</span></td></tr>
+      <tr><td class="goal">عاملان مستقلان معاً</td><td>تحليل التباين الثنائي<br><span class="en">Two-way ANOVA</span></td><td class="muted small">لا بديل مباشر شائع؛ استشر مختصاً</td></tr>
+      <tr><td class="goal">مجموعة وقياس متكرر</td><td>التباين المختلط / التغاير<br><span class="en">Mixed ANOVA · ANCOVA</span></td><td class="muted small">ويلكوكسون لكل مجموعة + مان ويتني للفروق</td></tr>
+      <tr><td colspan="3" style="background:var(--pink3);font-weight:800;color:var(--rose);padding:4px 10px">أربط</td></tr>
+      <tr><td class="goal">متغيران كميان</td><td>ارتباط بيرسون<br><span class="en">Pearson r</span></td><td>ارتباط سبيرمان<br><span class="np en">Spearman ρ</span></td></tr>
+      <tr><td class="goal">متغيران اسميان</td><td colspan="2">مربع كاي للاستقلال <span class="en">Chi-square</span> &nbsp;·&nbsp; تكرارات متوقعة صغيرة؟ <span class="np en">Fisher's exact</span></td></tr>
+      <tr><td colspan="3" style="background:var(--pink3);font-weight:800;color:var(--rose);padding:4px 10px">أتنبأ</td></tr>
+      <tr><td class="goal">التابع كمي</td><td colspan="2">الانحدار الخطي البسيط أو المتعدد <span class="en">Linear regression</span></td></tr>
+      <tr><td class="goal">التابع ثنائي (نعم/لا)</td><td colspan="2">الانحدار اللوجستي الثنائي <span class="en">Binary logistic regression</span></td></tr>
+      <tr><td colspan="3" style="background:var(--pink3);font-weight:800;color:var(--rose);padding:4px 10px">أصف أو أتحقق من الأداة</td></tr>
+      <tr><td class="goal">مستوى الظاهرة</td><td colspan="2">المتوسط والانحراف المعياري، أو التكرارات والنسب</td></tr>
+      <tr><td class="goal">ثبات الاستبيان</td><td colspan="2">ألفا كرونباخ <span class="en">Cronbach's α</span> · الاتساق الداخلي بارتباط البند بمحوره</td></tr>
+    </table>
+  </div>
+  <div class="foot"><div class="brand">@mrym_data</div><div class="pg">WHICH TEST? · 8</div></div>
+</section>
+
+<!-- ============ 9. TWO GROUPS ============ -->
+<section class="page">
+  <div class="frame"></div><div class="spark">✦</div><div class="spark s2">✦</div>
+  <div class="inner" style="gap:11px">
+    <div class="tag"><i></i>COMPARE · TWO GROUPS</div>
+    <h1 style="font-size:52px">المقارنة بين <span class="hl">مجموعتين</span></h1>
+    <div class="test">
+      <div class="hd"><h3>اختبار ت لعينتين مستقلتين</h3><span class="en">Independent-samples t-test</span></div>
+      <div class="rows"><b>متى؟</b><span>مجموعتان مختلفتان، وتابع كمي (ذكور/إناث في درجة القلق)</span><b>الشروط</b><span>طبيعية كل مجموعة، تجانس التباين (<span class="en">Levene</span>)، استقلال المشاهدات</span><b>حجم الأثر</b><span><span class="en">Cohen's d</span>: 0.2 صغير · 0.5 متوسط · 0.8 كبير</span><b>البديل</b><span class="alt">مان ويتني <span class="en">Mann-Whitney U</span> ويُبلغ بالوسيط</span></div>
+      <div class="apa">Females (<i>M</i> = 41.3, <i>SD</i> = 6.2) scored higher than males (<i>M</i> = 37.4, <i>SD</i> = 6.3), <b><i>t</i>(58) = 2.41, <i>p</i> = .019, <i>d</i> = 0.62</b>.</div>
+    </div>
+    <div class="test">
+      <div class="hd"><h3>اختبار ت لعينتين مترابطتين</h3><span class="en">Paired-samples t-test</span></div>
+      <div class="rows"><b>متى؟</b><span>نفس الأشخاص قيسوا مرتين (قبل البرنامج وبعده)</span><b>الشروط</b><span>طبيعية <b>الفروق</b> بين القياسين، لا طبيعية كل قياس لوحده</span><b>حجم الأثر</b><span><span class="en">Cohen's d<sub>z</sub></span> = متوسط الفروق ÷ انحرافها المعياري</span><b>البديل</b><span class="alt">ويلكوكسون <span class="en">Wilcoxon signed-rank</span></span></div>
+      <div class="apa">Scores increased from pre-test (<i>M</i> = 22.1) to post-test (<i>M</i> = 26.4), <b><i>t</i>(24) = 3.18, <i>p</i> = .004, <i>d<sub>z</sub></i> = 0.64</b>.</div>
+    </div>
+    <div class="grid2">
+      <div class="test" style="border-right-color:var(--pink)">
+        <div class="hd"><h3>مان ويتني</h3><span class="en">Mann-Whitney U</span></div>
+        <p class="small">بديل ت المستقل. يقارن الرتب لا المتوسطات. حجم الأثر <span class="en">r = z / √N</span>.</p>
+        <div class="apa" style="font-size:12.5px"><b><i>U</i> = 307, <i>z</i> = 2.11, <i>p</i> = .035, <i>r</i> = .27</b></div>
+      </div>
+      <div class="test" style="border-right-color:var(--pink)">
+        <div class="hd"><h3>ويلكوكسون</h3><span class="en">Wilcoxon</span></div>
+        <p class="small">بديل ت المترابط. يقارن رتب الفروق. حجم الأثر <span class="en">r = z / √N</span>.</p>
+        <div class="apa" style="font-size:12.5px"><b><i>z</i> = 2.65, <i>p</i> = .008, <i>r</i> = .53</b> (<i>N</i> = 25)</div>
+      </div>
+    </div>
+    <div class="card dark small"><b style="color:var(--yellow)">قراءة سطر Levene في SPSS:</b> إذا كانت <span class="en">Sig.</span> لاختبار <span class="en">Levene</span> أكبر من .05 اقرأ السطر الأول <span class="en">(Equal variances assumed)</span>، وإلا اقرأ السطر الثاني <span class="en">(not assumed)</span> وهو تصحيح <span class="en">Welch</span>.</div>
+  </div>
+  <div class="foot"><div class="brand">@mrym_data</div><div class="pg">WHICH TEST? · 9</div></div>
+</section>
+
+<!-- ============ 10. 3+ GROUPS ============ -->
+<section class="page">
+  <div class="frame"></div><div class="spark">✦</div><div class="spark s2">✦</div>
+  <div class="inner" style="gap:11px">
+    <div class="tag"><i></i>COMPARE · THREE GROUPS OR MORE</div>
+    <h1 style="font-size:52px">ثلاث مجموعات <span class="hl">أو أكثر</span></h1>
+    <div class="sub">لا تعمل ثلاثة اختبارات ت، ولهذا سبب ✦</div>
+    <div class="test">
+      <div class="hd"><h3>تحليل التباين الأحادي</h3><span class="en">One-way ANOVA</span></div>
+      <div class="rows"><b>متى؟</b><span>متغير مستقل واحد له 3 فئات أو أكثر، وتابع كمي (الرضا حسب المؤهل)</span><b>الشروط</b><span>طبيعية كل مجموعة، تجانس التباين، الاستقلال</span><b>حجم الأثر</b><span><span class="en">η²</span>: .01 صغير · .06 متوسط · .14 كبير</span><b>بعده</b><span>دال؟ اعمل مقارنات بعدية: <span class="en">Tukey</span> أو <span class="en">Bonferroni</span>، أو <span class="en">Games-Howell</span> إذا لم يتجانس التباين</span><b>البديل</b><span class="alt">كروسكال واليس <span class="en">Kruskal-Wallis</span> ثم <span class="en">Dunn</span> بتصحيح بونفيروني</span></div>
+      <div class="apa">There was a significant effect of qualification on satisfaction, <b><i>F</i>(2, 87) = 5.12, <i>p</i> = .008, η² = .11</b>. Tukey post hoc tests showed that ...</div>
+    </div>
+    <div class="card">
+      <h3>شكل جدول النتائج كما يطلبه المحكّم</h3>
+      <table class="apa-t" style="margin-top:6px">
+        <caption>Table 1<em>One-Way ANOVA for Job Satisfaction by Qualification</em></caption>
+        <tr><th>Source</th><th><i>SS</i></th><th><i>df</i></th><th><i>MS</i></th><th><i>F</i></th><th><i>p</i></th><th>η²</th></tr>
+        <tr><td>Between groups</td><td>184.32</td><td>2</td><td>92.16</td><td>5.12</td><td>.008</td><td>.11</td></tr>
+        <tr><td>Within groups</td><td>1566.00</td><td>87</td><td>18.00</td><td></td><td></td><td></td></tr>
+        <tr><td>Total</td><td>1750.32</td><td>89</td><td></td><td></td><td></td><td></td></tr>
+      </table>
+      <p class="tiny muted" style="margin-top:4px">مثال توضيحي: <span class="en">F = 92.16 / 18.00 = 5.12</span> و <span class="en">η² = 184.32 / 1750.32 = .11</span></p>
+    </div>
+    <div class="card stripe">
+      <h3>لماذا لا أعمل ثلاثة اختبارات ت؟</h3>
+      <p class="small">كل اختبار عند مستوى .05 يحمل احتمال خطأ. ثلاث مقارنات منفصلة ترفع احتمال إعلان فرق غير موجود إلى قرابة <b>14%</b> بدلاً من 5% <span class="en">(1 − .95³ ≈ .14)</span>. تحليل التباين يفحص الكل مرة واحدة، ثم تحدد المقارنات البعدية مكان الفرق.</p>
+    </div>
+    <div class="test" style="border-right-color:var(--pink)">
+      <div class="hd"><h3>كروسكال واليس</h3><span class="en">Kruskal-Wallis H</span></div>
+      <p class="small">بديل التباين الأحادي عند تابع ترتيبي أو مجموعات صغيرة غير طبيعية. حجم الأثر <span class="en">ε² = (H − k + 1)/(N − k)</span>.</p>
+      <div class="apa" style="font-size:12.5px"><b><i>H</i>(2) = 8.60, <i>p</i> = .014, ε² = .08</b> (<i>N</i> = 90)</div>
+    </div>
+  </div>
+  <div class="foot"><div class="brand">@mrym_data</div><div class="pg">WHICH TEST? · 10</div></div>
+</section>
+
+<!-- ============ 11. REPEATED / TWO-WAY ============ -->
+<section class="page">
+  <div class="frame"></div><div class="spark">✦</div><div class="spark s2">✦</div>
+  <div class="inner" style="gap:11px">
+    <div class="tag"><i></i>COMPARE · ADVANCED DESIGNS</div>
+    <h1 style="font-size:52px">تصاميم <span class="hl">متقدمة</span></h1>
+    <div class="sub">قياس متكرر، عاملان، أو مجموعة وزمن معاً ♡</div>
+    <div class="test">
+      <div class="hd"><h3>تباين القياسات المتكررة</h3><span class="en">Repeated-measures ANOVA</span></div>
+      <div class="rows"><b>متى؟</b><span>نفس الأفراد قيسوا 3 مرات أو أكثر (قبلي، بعدي، تتبعي)</span><b>الشرط الخاص</b><span>الكروية <span class="en">(Mauchly)</span>. إذا كانت دالة استخدم تصحيح <span class="en">Greenhouse-Geisser</span></span><b>حجم الأثر</b><span><span class="en">Partial η²</span></span><b>البديل</b><span class="alt">فريدمان <span class="en">Friedman</span> ثم ويلكوكسون بتصحيح بونفيروني</span></div>
+      <div class="apa">Friedman example: <b>χ²<sub>F</sub>(2) = 7.44, <i>p</i> = .024</b></div>
+    </div>
+    <div class="test">
+      <div class="hd"><h3>تحليل التباين الثنائي</h3><span class="en">Two-way ANOVA</span></div>
+      <div class="rows"><b>متى؟</b><span>متغيران مستقلان معاً (الجنس × المؤهل) على تابع كمي</span><b>ماذا يعطيك؟</b><span>أثر كل عامل لوحده + <b>التفاعل</b> بينهما. التفاعل الدال يعني أن أثر الأول يختلف حسب الثاني</span><b>انتبه</b><span>إذا كان التفاعل دالاً، فسّره أولاً قبل الآثار الرئيسية، وارسمه</span></div>
+    </div>
+    <div class="test">
+      <div class="hd"><h3>التباين المختلط والتغاير</h3><span class="en">Mixed ANOVA · ANCOVA</span></div>
+      <div class="rows"><b>متى؟</b><span>تجريبية/ضابطة + قبلي/بعدي (أشهر تصميم في الرسائل التربوية)</span><b>المختلط</b><span>يختبر تفاعل المجموعة × الزمن: هل تحسنت التجريبية أكثر من الضابطة؟</span><b>التغاير</b><span>يقارن البعدي بعد ضبط القبلي. شرطه الإضافي تجانس ميل الانحدار</span></div>
+    </div>
+    <div class="card">
+      <h3>ارسم التفاعل دائماً</h3>
+      <svg viewBox="0 0 640 150" width="100%">
+        <line x1="70" y1="125" x2="600" y2="125" stroke="#2b2430" stroke-width="1.5"/><line x1="70" y1="12" x2="70" y2="125" stroke="#2b2430" stroke-width="1.5"/>
+        <polyline points="150,100 520,30" fill="none" stroke="#22328A" stroke-width="4"/><circle cx="150" cy="100" r="7" fill="#22328A"/><circle cx="520" cy="30" r="7" fill="#22328A"/>
+        <polyline points="150,95 520,85" fill="none" stroke="#D99A8A" stroke-width="4"/><circle cx="150" cy="95" r="7" fill="#D99A8A"/><circle cx="520" cy="85" r="7" fill="#D99A8A"/>
+        <text x="150" y="145" font-family="Inter" font-size="14" text-anchor="middle">Pre</text><text x="520" y="145" font-family="Inter" font-size="14" text-anchor="middle">Post</text>
+        <text x="535" y="34" font-family="Inter" font-size="13" font-weight="700" fill="#22328A">Experimental</text><text x="535" y="89" font-family="Inter" font-size="13" font-weight="700" fill="#A8645A">Control</text>
+        <text x="30" y="70" font-family="Inter" font-size="13" transform="rotate(-90 30 70)" text-anchor="middle">Mean score</text>
+      </svg>
+      <p class="tiny muted">مثال توضيحي: خطان غير متوازيين = تفاعل. التجريبية تحسنت، والضابطة تقريباً ثابتة.</p>
+    </div>
+  </div>
+  <div class="foot"><div class="brand">@mrym_data</div><div class="pg">WHICH TEST? · 11</div></div>
+</section>
+
+<!-- ============ 12. RELATIONSHIPS ============ -->
+<section class="page">
+  <div class="frame"></div><div class="spark">✦</div><div class="spark s2">✦</div>
+  <div class="inner" style="gap:11px">
+    <div class="tag"><i></i>RELATE · CORRELATION &amp; CHI-SQUARE</div>
+    <h1 style="font-size:52px">العلاقات <span class="hl">والارتباط</span></h1>
+    <div class="test">
+      <div class="hd"><h3>ارتباط بيرسون</h3><span class="en">Pearson correlation</span></div>
+      <div class="rows"><b>متى؟</b><span>متغيران كميان (ساعات المذاكرة والمعدل)</span><b>الشروط</b><span>علاقة خطية (ارسم <span class="en">Scatterplot</span>)، طبيعية، لا قيم متطرفة مؤثرة</span><b>القوة</b><span><span class="en">.10</span> ضعيف · <span class="en">.30</span> متوسط · <span class="en">.50</span> قوي (معيار كوهين)</span><b>البديل</b><span class="alt">سبيرمان <span class="en">Spearman ρ</span> للترتيبي أو غير الطبيعي</span></div>
+      <div class="apa">Study hours were positively correlated with GPA, <b><i>r</i>(78) = .46, <i>p</i> &lt; .001</b>.</div>
+    </div>
+    <div class="card" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;text-align:center">
+      <div><svg viewBox="0 0 120 80" width="100%"><g fill="#22328A"><circle cx="15" cy="68" r="4"/><circle cx="28" cy="60" r="4"/><circle cx="40" cy="58" r="4"/><circle cx="52" cy="47" r="4"/><circle cx="64" cy="42" r="4"/><circle cx="76" cy="33" r="4"/><circle cx="88" cy="27" r="4"/><circle cx="102" cy="15" r="4"/></g></svg><div class="small">موجب قوي</div></div>
+      <div><svg viewBox="0 0 120 80" width="100%"><g fill="#D99A8A"><circle cx="15" cy="30" r="4"/><circle cx="28" cy="62" r="4"/><circle cx="40" cy="18" r="4"/><circle cx="52" cy="50" r="4"/><circle cx="64" cy="25" r="4"/><circle cx="76" cy="66" r="4"/><circle cx="88" cy="40" r="4"/><circle cx="102" cy="55" r="4"/></g></svg><div class="small">لا علاقة</div></div>
+      <div><svg viewBox="0 0 120 80" width="100%"><g fill="#A8645A"><circle cx="15" cy="12" r="4"/><circle cx="28" cy="22" r="4"/><circle cx="40" cy="25" r="4"/><circle cx="52" cy="36" r="4"/><circle cx="64" cy="42" r="4"/><circle cx="76" cy="50" r="4"/><circle cx="88" cy="58" r="4"/><circle cx="102" cy="67" r="4"/></g></svg><div class="small">سالب قوي</div></div>
+    </div>
+    <div class="test">
+      <div class="hd"><h3>مربع كاي للاستقلال</h3><span class="en">Chi-square test of independence</span></div>
+      <div class="rows"><b>متى؟</b><span>متغيران اسميان (الجنس × التخصص، نعم/لا × المنطقة)</span><b>الشرط</b><span>التكرار <b>المتوقع</b> ≥ 5 في 80% من الخلايا على الأقل، ولا خلية متوقعة أقل من 1</span><b>حجم الأثر</b><span><span class="en">Cramér's V</span> (أو <span class="en">φ</span> لجدول 2×2)</span><b>البديل</b><span class="alt">اختبار فيشر الدقيق <span class="en">Fisher's exact</span> للجداول الصغيرة</span></div>
+      <div class="apa">Major was associated with region, <b>χ²(2, <i>N</i> = 150) = 7.84, <i>p</i> = .020, <i>V</i> = .23</b>.</div>
+    </div>
+    <div class="card dark small"><b style="color:var(--yellow)">تذكير ذهبي:</b> الارتباط لا يعني السببية. «يرتبط» ليست «يؤثر». اكتبها بدقة في مناقشتك ولن يمسكها عليك أحد.</div>
+  </div>
+  <div class="foot"><div class="brand">@mrym_data</div><div class="pg">WHICH TEST? · 12</div></div>
+</section>
+
+<!-- ============ 13. REGRESSION ============ -->
+<section class="page">
+  <div class="frame"></div><div class="spark">✦</div><div class="spark s2">✦</div>
+  <div class="inner" style="gap:11px">
+    <div class="tag"><i></i>PREDICT · REGRESSION</div>
+    <h1 style="font-size:52px">التنبؤ <span class="hl">والانحدار</span></h1>
+    <div class="sub">عندما يكون السؤال «ما الذي يفسّر…؟» ✦</div>
+    <div class="test">
+      <div class="hd"><h3>الانحدار الخطي المتعدد</h3><span class="en">Multiple linear regression</span></div>
+      <div class="rows"><b>متى؟</b><span>تابع كمي ومتنبئات كمية أو ثنائية (الدعم، التحفيز، الخبرة ← الرضا)</span><b>الشروط</b><span>خطية، طبيعية <b>البواقي</b>، تجانس البواقي، استقلالها (<span class="en">Durbin-Watson</span> قرب 2)، عدم وجود تعدد خطي (<span class="en">VIF</span> أقل من 10، والأفضل أقل من 5)</span><b>اقرأ</b><span><span class="en">R²</span> كنسبة التباين المفسّر، و<span class="en">β</span> المعيارية لمقارنة قوة المتنبئات</span><b>العينة</b><span>قاعدة تقريبية: 50 + 8 × عدد المتنبئات على الأقل</span></div>
+      <div class="apa">The model was significant, <b><i>F</i>(3, 96) = 14.20, <i>p</i> &lt; .001, <i>R</i>² = .31</b>. Support (β = .38, <i>p</i> &lt; .001) was the strongest predictor.</div>
+    </div>
+    <div class="card">
+      <table class="apa-t">
+        <caption>Table 2<em>Regression Predicting Job Satisfaction (illustrative)</em></caption>
+        <tr><th>Predictor</th><th><i>B</i></th><th><i>SE</i></th><th>β</th><th><i>t</i></th><th><i>p</i></th><th>VIF</th></tr>
+        <tr><td>Support</td><td>0.42</td><td>0.10</td><td>.38</td><td>4.20</td><td>&lt; .001</td><td>1.42</td></tr>
+        <tr><td>Motivation</td><td>0.25</td><td>0.10</td><td>.22</td><td>2.50</td><td>.014</td><td>1.35</td></tr>
+        <tr><td>Experience</td><td>0.06</td><td>0.05</td><td>.10</td><td>1.20</td><td>.233</td><td>1.12</td></tr>
+      </table>
+    </div>
+    <div class="test">
+      <div class="hd"><h3>الانحدار اللوجستي الثنائي</h3><span class="en">Binary logistic regression</span></div>
+      <div class="rows"><b>متى؟</b><span>التابع له قيمتان فقط (نجح/رسب، مصاب/غير مصاب، استمر/ترك)</span><b>اقرأ</b><span><span class="en">Odds Ratio = Exp(B)</span>: أكبر من 1 يرفع الاحتمال، أقل من 1 يخفضه</span><b>جودة النموذج</b><span><span class="en">Omnibus χ²</span>، <span class="en">Hosmer-Lemeshow</span> (غير دال = جيد)، <span class="en">Nagelkerke R²</span>، ونسبة التصنيف الصحيح</span><b>العينة</b><span>10 حالات على الأقل من الفئة الأقل لكل متنبئ</span></div>
+    </div>
+    <div class="card stripe small"><b style="color:var(--navy)">الانحدار أم الارتباط؟</b> الارتباط يقول «هل يتحركان معاً؟». الانحدار يقول «كم يتغير التابع عندما يتغير المتنبئ، مع ضبط بقية المتنبئات؟». إذا في سؤالك كلمة «يتنبأ» أو «يسهم» فأنت تحتاج الانحدار.</div>
+  </div>
+  <div class="foot"><div class="brand">@mrym_data</div><div class="pg">WHICH TEST? · 13</div></div>
+</section>
+
+<!-- ============ 14. RELIABILITY & ONE SAMPLE ============ -->
+<section class="page">
+  <div class="frame"></div><div class="spark">✦</div><div class="spark s2">✦</div>
+  <div class="inner" style="gap:11px">
+    <div class="tag"><i></i>DESCRIBE · RELIABILITY · ONE SAMPLE</div>
+    <h1 style="font-size:52px">الأداة <span class="hl">والوصف</span></h1>
+    <div class="sub">أول جدول في فصل النتائج، وأول سؤال في المناقشة ♡</div>
+    <div class="test">
+      <div class="hd"><h3>ثبات ألفا كرونباخ</h3><span class="en">Cronbach's alpha</span></div>
+      <div class="rows"><b>متى؟</b><span>لكل محور من محاور الاستبيان، وللأداة كاملة</span><b>التفسير</b><span>.70 فأعلى مقبول · .80 جيد · .90 ممتاز. أعلى من .95 قد يعني بنوداً مكررة</span><b>انتبه</b><span>اعكس البنود السلبية <b>قبل</b> الحساب، وإلا سينخفض الثبات بشكل مضلل</span></div>
+    </div>
+    <div class="test">
+      <div class="hd"><h3>الاتساق الداخلي (صدق البناء)</h3><span class="en">Item-total correlation</span></div>
+      <div class="rows"><b>كيف؟</b><span>ارتباط بيرسون بين كل بند ودرجة محوره</span><b>المعيار</b><span>دال إحصائياً ويفضّل .30 فأعلى؛ البند الأقل يُراجع أو يُحذف</span></div>
+    </div>
+    <div class="test">
+      <div class="hd"><h3>المستوى بمعيار ليكرت</h3><span class="en">Mean levels for Likert scales</span></div>
+      <div class="rows"><b>كيف؟</b><span>طول الفئة = (أعلى درجة − أقل درجة) ÷ عدد المستويات</span><b>مثال</b><span>خماسي بثلاثة مستويات: (5 − 1) ÷ 3 = 1.33 ← منخفض 1.00–2.33 · متوسط 2.34–3.67 · مرتفع 3.68–5.00</span></div>
+    </div>
+    <div class="test">
+      <div class="hd"><h3>اختبار ت لعينة واحدة</h3><span class="en">One-sample t-test</span></div>
+      <div class="rows"><b>متى؟</b><span>مقارنة متوسط العينة بقيمة ثابتة (المتوسط الفرضي 3 في ليكرت الخماسي، أو معيار وطني)</span><b>البديل</b><span class="alt">ويلكوكسون لعينة واحدة · ولنسب الفئات: مربع كاي لجودة المطابقة <span class="en">Goodness of fit</span></span></div>
+    </div>
+    <div class="card dark">
+      <h3>ترتيب فصل النتائج الذي يحبه المشرف</h3>
+      <p style="font-size:21px">1. خصائص العينة (تكرارات ونسب) &nbsp;←&nbsp; 2. الثبات والصدق &nbsp;←&nbsp; 3. فحص الشروط &nbsp;←&nbsp; 4. الإحصاء الوصفي للمحاور &nbsp;←&nbsp; 5. نتيجة كل سؤال/فرضية بالترتيب، مع حجم الأثر</p>
+    </div>
+  </div>
+  <div class="foot"><div class="brand">@mrym_data</div><div class="pg">WHICH TEST? · 14</div></div>
+</section>
+
+<!-- ============ 15. MISTAKES ============ -->
+<section class="page">
+  <div class="frame"></div><div class="spark">✦</div><div class="spark s2">✦</div>
+  <div class="inner" style="gap:10px">
+    <div class="tag"><i></i>AVOID THESE</div>
+    <h1 style="font-size:54px">10 <span class="hl">أخطاء</span> شائعة</h1>
+    <div class="sub">كل واحد منها رأيته في رسالة حقيقية قبل المناقشة ✦</div>
+    <div class="grid2" style="gap:10px">
+      <div class="card stripe small"><span class="num">01</span> فحص الطبيعية على العينة كاملة بدلاً من كل مجموعة لوحدها.</div>
+      <div class="card stripe small"><span class="num">02</span> عمل عدة اختبارات ت بدلاً من تحليل التباين لثلاث مجموعات.</div>
+      <div class="card stripe small"><span class="num">03</span> استخدام ت المستقل على بيانات قبلي/بعدي لنفس الأشخاص.</div>
+      <div class="card stripe small"><span class="num">04</span> تحليل كل بند ليكرت لوحده بدل المحور، ثم تفسير عشرات النتائج المتناقضة.</div>
+      <div class="card stripe small"><span class="num">05</span> كتابة <span class="en">p = .000</span>. الصحيح <span class="en">p &lt; .001</span>.</div>
+      <div class="card stripe small"><span class="num">06</span> الاكتفاء بقيمة <span class="en">p</span> بدون حجم الأثر. الدلالة لا تعني الأهمية.</div>
+      <div class="card stripe small"><span class="num">07</span> تفسير الارتباط على أنه سببية: «الدعم يسبب الرضا».</div>
+      <div class="card stripe small"><span class="num">08</span> نسيان عكس البنود السلبية قبل حساب الثبات والمتوسطات.</div>
+      <div class="card stripe small"><span class="num">09</span> قراءة السطر الخطأ في جدول ت بدون النظر إلى <span class="en">Levene</span>.</div>
+      <div class="card stripe small"><span class="num">10</span> إعلان «لا يوجد فرق» عند عدم الدلالة. الصحيح: «لم تظهر فروق دالة».</div>
+    </div>
+    <div class="card dark">
+      <h3>قبل ما ترسل الفصل للمشرف</h3>
+      <ul class="checks" style="font-size:21px">
+        <li style="color:#fff">كل فرضية لها اختبار، وكل اختبار له مبرر مكتوب</li>
+        <li style="color:#fff">الشروط مفحوصة ومذكورة نتيجتها</li>
+        <li style="color:#fff">كل نتيجة دالة معها حجم أثر</li>
+        <li style="color:#fff">الجداول بأسلوب <span class="en">APA</span> وبدون نسخ مخرجات البرنامج كما هي</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><div class="brand">@mrym_data</div><div class="pg">WHICH TEST? · 15</div></div>
+</section>
+
+<!-- ============ 16. BONUS 1 CHEAT SHEET ============ -->
+<section class="page">
+  <div class="frame"></div><div class="spark">✦</div><div class="spark s2">✦</div>
+  <div class="inner" style="gap:10px">
+    <div class="tag"><i></i>BONUS 1 · PRINT ME</div>
+    <h1 style="font-size:52px">ورقة <span class="hl">الغش</span></h1>
+    <div class="sub">اطبعها وعلّقها جنب شاشتك ♡</div>
+    <div class="flow">
+      <div class="q"><span class="num">1</span> ماذا تريد؟</div>
+      <div class="opts" style="grid-template-columns:repeat(4,1fr)">
+        <div class="opt"><b>أقارن</b> ← السؤال 2</div><div class="opt"><b>أربط</b> ← كمي: بيرسون/سبيرمان · اسمي: كاي</div><div class="opt"><b>أتنبأ</b> ← تابع كمي: خطي · ثنائي: لوجستي</div><div class="opt"><b>أصف</b> ← متوسط، انحراف، نسب</div>
+      </div>
+      <div class="arrow">▼</div>
+      <div class="q"><span class="num">2</span> كم مجموعة؟ مستقلة أم مترابطة؟</div>
+      <div class="opts" style="grid-template-columns:1fr 1fr">
+        <div class="opt"><b>2 مستقلة</b> ← ت مستقل · <span style="color:var(--rose)">مان ويتني</span></div>
+        <div class="opt"><b>2 مترابطة</b> ← ت مترابط · <span style="color:var(--rose)">ويلكوكسون</span></div>
+        <div class="opt"><b>3+ مستقلة</b> ← <span class="en">ANOVA</span> + <span class="en">Tukey</span> · <span style="color:var(--rose)">كروسكال واليس</span></div>
+        <div class="opt"><b>3+ مترابطة</b> ← قياسات متكررة · <span style="color:var(--rose)">فريدمان</span></div>
+        <div class="opt"><b>عاملان</b> ← تباين ثنائي (افحص التفاعل)</div>
+        <div class="opt"><b>مجموعة × زمن</b> ← مختلط أو تغاير</div>
+      </div>
+      <div class="arrow">▼</div>
+      <div class="q"><span class="num">3</span> هل الشروط متحققة؟</div>
+      <div class="opts" style="grid-template-columns:1fr 1fr 1fr">
+        <div class="opt"><b>طبيعية</b> <span class="en">Shapiro-Wilk p &gt; .05</span></div>
+        <div class="opt"><b>تجانس</b> <span class="en">Levene p &gt; .05</span></div>
+        <div class="opt"><b>لا؟</b> البديل <span style="color:var(--rose)">الوردي</span> أو <span class="en">Welch</span></div>
+      </div>
+      <div class="arrow">▼</div>
+      <div class="q"><span class="num">4</span> اكتب النتيجة كاملة</div>
+      <div class="opts" style="grid-template-columns:1fr">
+        <div class="opt">الإحصائي + درجات الحرية + <span class="en">p</span> + حجم الأثر + جملة تفسير بلغة البحث</div>
+      </div>
+    </div>
+    <div class="card" style="padding:10px 18px">
+      <table style="width:100%;font-size:19px;border-collapse:collapse">
+        <tr><td style="font-weight:700;color:var(--navy)">أحجام الأثر</td><td class="en" style="font-size:12.5px">d: .2 / .5 / .8 &nbsp;·&nbsp; η²: .01 / .06 / .14 &nbsp;·&nbsp; r: .1 / .3 / .5 &nbsp;·&nbsp; V (df=1): .1 / .3 / .5</td></tr>
+        <tr><td style="font-weight:700;color:var(--navy)">الثبات</td><td><span class="en" style="font-size:12.5px">α ≥ .70</span> مقبول · <span class="en" style="font-size:12.5px">.80</span> جيد · <span class="en" style="font-size:12.5px">.90</span> ممتاز</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="foot"><div class="brand">@mrym_data</div><div class="pg">WHICH TEST? · 16</div></div>
+</section>
+
+<!-- ============ 17. BONUS 2 APA TEMPLATES ============ -->
+<section class="page">
+  <div class="frame"></div><div class="spark">✦</div><div class="spark s2">✦</div>
+  <div class="inner" style="gap:9px">
+    <div class="tag"><i></i>BONUS 2 · WRITE IT RIGHT</div>
+    <h1 style="font-size:50px">قوالب <span class="hl">كتابة النتائج</span></h1>
+    <div class="sub">املأ الفراغات وانسخ ✦</div>
+    <div class="card" style="padding:12px 18px">
+      <h3>ت مستقل</h3>
+      <p class="small">أظهرت النتائج وجود فروق ذات دلالة إحصائية في [التابع] تُعزى إلى [المستقل]، <span class="en">t([df]) = [t], p = [p], d = [d]</span>، لصالح [المجموعة] (<span class="en">M = [ ], SD = [ ]</span>)، وهو حجم أثر [صغير/متوسط/كبير].</p>
+    </div>
+    <div class="card" style="padding:12px 18px">
+      <h3>تحليل التباين الأحادي</h3>
+      <p class="small">كشف تحليل التباين الأحادي عن فروق دالة في [التابع] تُعزى إلى [المستقل]، <span class="en">F([df1], [df2]) = [F], p = [p], η² = [ ]</span>. وأظهرت مقارنات [Tukey] أن الفرق كان بين [أ] و[ب] لصالح [أ].</p>
+    </div>
+    <div class="card" style="padding:12px 18px">
+      <h3>الارتباط</h3>
+      <p class="small">توجد علاقة ارتباطية [موجبة/سالبة] [ضعيفة/متوسطة/قوية] دالة إحصائياً بين [أ] و[ب]، <span class="en">r([df]) = [r], p = [p]</span>.</p>
+    </div>
+    <div class="card" style="padding:12px 18px">
+      <h3>مربع كاي</h3>
+      <p class="small">أظهر اختبار مربع كاي وجود علاقة دالة بين [أ] و[ب]، <span class="en">χ²([df], N = [N]) = [ ], p = [p], V = [ ]</span>.</p>
+    </div>
+    <div class="card" style="padding:12px 18px">
+      <h3>الانحدار</h3>
+      <p class="small">فسّر النموذج [ ]% من التباين في [التابع]، <span class="en">F([df1], [df2]) = [F], p = [p], R² = [ ]</span>، وكان [المتنبئ] الأقوى إسهاماً (<span class="en">β = [ ], p = [ ]</span>).</p>
+    </div>
+    <div class="card" style="padding:12px 18px;background:#fffbea;border-color:#f1dc8f">
+      <h3>عندما تكون النتيجة غير دالة</h3>
+      <p class="small">لم تظهر فروق ذات دلالة إحصائية في [التابع] تُعزى إلى [المستقل]، <span class="en">t([df]) = [t], p = [p], d = [d]</span>. <span class="muted">(لا تكتب «تساوت المجموعتان»)</span></p>
+    </div>
+    <div class="card dark small"><b style="color:var(--yellow)">قواعد APA السريعة:</b> رموز الإحصاء مائلة <span class="en">(<i>t, F, p, M, SD</i>)</span> · منزلتان عشريتان · <span class="en">p</span> بثلاث منازل وبدون صفر قبل الفاصلة · لا صفر قبل الفاصلة لما لا يتجاوز 1 <span class="en">(r, p, β)</span>.</div>
+  </div>
+  <div class="foot"><div class="brand">@mrym_data</div><div class="pg">WHICH TEST? · 17</div></div>
+</section>
+
+<!-- ============ 18. BONUS 3 SPSS & R ============ -->
+<section class="page">
+  <div class="frame"></div><div class="spark">✦</div><div class="spark s2">✦</div>
+  <div class="inner" style="gap:10px">
+    <div class="tag"><i></i>BONUS 3 · SPSS &amp; R</div>
+    <h1 style="font-size:50px">من الدليل إلى <span class="hl">البرنامج</span></h1>
+    <div class="sub">المسار في SPSS والأمر في R لكل اختبار ♡</div>
+    <table class="map" style="font-size:17px">
+      <tr><th style="width:24%">الاختبار</th><th>SPSS: Analyze ›</th><th style="width:30%">R</th></tr>
+      <tr><td class="goal">الطبيعية</td><td class="en" style="font-size:11.5px;text-align:left">Descriptive Statistics › Explore › Plots › Normality plots with tests</td><td class="en" style="font-size:11.5px;text-align:left">shapiro.test(x)</td></tr>
+      <tr><td class="goal">التجانس</td><td class="en" style="font-size:11.5px;text-align:left">(inside t-test / One-Way ANOVA › Options › Homogeneity)</td><td class="en" style="font-size:11.5px;text-align:left">car::leveneTest(y ~ g)</td></tr>
+      <tr><td class="goal">ت مستقل</td><td class="en" style="font-size:11.5px;text-align:left">Compare Means › Independent-Samples T Test</td><td class="en" style="font-size:11.5px;text-align:left">t.test(y ~ g, var.equal = TRUE)</td></tr>
+      <tr><td class="goal">ت مترابط</td><td class="en" style="font-size:11.5px;text-align:left">Compare Means › Paired-Samples T Test</td><td class="en" style="font-size:11.5px;text-align:left">t.test(post, pre, paired = TRUE)</td></tr>
+      <tr><td class="goal">تباين أحادي</td><td class="en" style="font-size:11.5px;text-align:left">Compare Means › One-Way ANOVA › Post Hoc › Tukey</td><td class="en" style="font-size:11.5px;text-align:left">TukeyHSD(aov(y ~ g))</td></tr>
+      <tr><td class="goal">قياسات متكررة</td><td class="en" style="font-size:11.5px;text-align:left">General Linear Model › Repeated Measures</td><td class="en" style="font-size:11.5px;text-align:left">rstatix::anova_test()</td></tr>
+      <tr><td class="goal">تباين ثنائي / تغاير</td><td class="en" style="font-size:11.5px;text-align:left">General Linear Model › Univariate</td><td class="en" style="font-size:11.5px;text-align:left">aov(y ~ a * b)</td></tr>
+      <tr><td class="goal">مان ويتني</td><td class="en" style="font-size:11.5px;text-align:left">Nonparametric Tests › Legacy Dialogs › 2 Independent Samples</td><td class="en" style="font-size:11.5px;text-align:left">wilcox.test(y ~ g)</td></tr>
+      <tr><td class="goal">ويلكوكسون</td><td class="en" style="font-size:11.5px;text-align:left">Nonparametric Tests › Legacy Dialogs › 2 Related Samples</td><td class="en" style="font-size:11.5px;text-align:left">wilcox.test(post, pre, paired = TRUE)</td></tr>
+      <tr><td class="goal">كروسكال واليس</td><td class="en" style="font-size:11.5px;text-align:left">Nonparametric Tests › Legacy Dialogs › K Independent Samples</td><td class="en" style="font-size:11.5px;text-align:left">kruskal.test(y ~ g)</td></tr>
+      <tr><td class="goal">فريدمان</td><td class="en" style="font-size:11.5px;text-align:left">Nonparametric Tests › Legacy Dialogs › K Related Samples</td><td class="en" style="font-size:11.5px;text-align:left">friedman.test(m)</td></tr>
+      <tr><td class="goal">بيرسون / سبيرمان</td><td class="en" style="font-size:11.5px;text-align:left">Correlate › Bivariate</td><td class="en" style="font-size:11.5px;text-align:left">cor.test(x, y, method = "pearson")</td></tr>
+      <tr><td class="goal">مربع كاي</td><td class="en" style="font-size:11.5px;text-align:left">Descriptive Statistics › Crosstabs › Statistics › Chi-square</td><td class="en" style="font-size:11.5px;text-align:left">chisq.test(table(a, b))</td></tr>
+      <tr><td class="goal">انحدار خطي</td><td class="en" style="font-size:11.5px;text-align:left">Regression › Linear › Statistics › Collinearity</td><td class="en" style="font-size:11.5px;text-align:left">summary(lm(y ~ x1 + x2))</td></tr>
+      <tr><td class="goal">انحدار لوجستي</td><td class="en" style="font-size:11.5px;text-align:left">Regression › Binary Logistic</td><td class="en" style="font-size:11.5px;text-align:left">glm(y ~ x, family = binomial)</td></tr>
+      <tr><td class="goal">ألفا كرونباخ</td><td class="en" style="font-size:11.5px;text-align:left">Scale › Reliability Analysis › Model: Alpha</td><td class="en" style="font-size:11.5px;text-align:left">psych::alpha(items)</td></tr>
+    </table>
+    <div class="card soft tiny">الأوامر بين <span class="en">::</span> تحتاج تثبيت الحزمة مرة واحدة، مثلاً: <span class="en">install.packages("car")</span></div>
+  </div>
+  <div class="foot"><div class="brand">@mrym_data</div><div class="pg">WHICH TEST? · 18</div></div>
+</section>
+
+<!-- ============ 19. NEXT STEP ============ -->
+<section class="page">
+  <div class="frame"></div><div class="spark">✦</div><div class="spark s2">✦</div>
+  <div class="inner">
+    <div class="tag"><i></i>YOUR NEXT STEP</div>
+    <h1>عرفت اختبارك؟ <span class="hl">ممتاز</span></h1>
+    <div class="sub">والحين خلينا نحوّله لفصل نتائج يفرح المشرف ♡</div>
+    <div class="card">
+      <h2>بطاقة اختبارك</h2>
+      <p class="small muted">املأها لكل سؤال من أسئلة بحثك</p>
+      <div style="display:flex;flex-direction:column;gap:2px;margin-top:6px">
+        <div style="border-bottom:1.4px solid var(--pink);padding:8px 0 4px" class="small">سؤال البحث / الفرضية:</div>
+        <div style="border-bottom:1.4px solid var(--pink);padding:8px 0 4px" class="small">أقارن · أربط · أتنبأ · أصف:</div>
+        <div style="border-bottom:1.4px solid var(--pink);padding:8px 0 4px" class="small">المستقل ونوعه:</div>
+        <div style="border-bottom:1.4px solid var(--pink);padding:8px 0 4px" class="small">التابع ونوعه:</div>
+        <div style="border-bottom:1.4px solid var(--pink);padding:8px 0 4px" class="small">عدد المجموعات ونوعها:</div>
+        <div style="border-bottom:1.4px solid var(--pink);padding:8px 0 4px" class="small">نتيجة فحص الشروط:</div>
+        <div style="border-bottom:1.4px solid var(--pink);padding:8px 0 4px" class="small">الاختبار المختار وبديله:</div>
+      </div>
+    </div>
+    <div class="card dark" style="text-align:center;padding:22px">
+      <h2 style="font-size:34px">بدك حد يحلل بياناتك معك؟</h2>
+      <p style="font-size:23px;margin:6px 0 12px">تحليل كامل، جداول <span class="en">APA</span>، وشرح للنتائج تفهمه وتدافع عنه في المناقشة.</p>
+      <div style="display:inline-block;background:linear-gradient(90deg,#e9b3a5,var(--pink),var(--rose));color:#fff;font-weight:800;font-size:28px;border-radius:40px;padding:6px 36px">الخاص مفتوح 📩 <span class="en" style="font-size:20px">@mrym_data</span></div>
+      <p class="en" style="font-size:12px;letter-spacing:.2em;margin-top:10px;color:var(--pink2)">SPSS · R · PYTHON</p>
+    </div>
+    <div class="card soft tiny muted">© 2026 @mrym_data. هذا الدليل للاستخدام الشخصي. يمنع إعادة بيعه أو نشره. الأمثلة توضيحية لأغراض تعليمية، والقرار النهائي في التحليل يعود لطبيعة بياناتك وتصميم دراستك.</div>
+  </div>
+  <div class="foot"><div class="brand">@mrym_data</div><div class="pg">WHICH TEST? · 19</div></div>
+</section>
+
+</body>
+</html>
