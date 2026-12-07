@@ -23,5 +23,5 @@ def link_par(label,url):
     nr.append(pr); tx=OxmlElement('w:t'); tx.text=url; nr.append(tx); h.append(nr); p._p.append(h)
 cell.paragraphs[-1].paragraph_format.space_after=Pt(6)
 link_par('رابط الكورس','https://spss-maryam.pages.dev/#faq')
-link_par('GitHub','https://github.com/mrymyosef')
+link_par('GitHub','https://github.com/mrymyosef?tab=repositories')
 d.save(sys.argv[2])
