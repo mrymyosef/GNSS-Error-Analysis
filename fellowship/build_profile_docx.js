@@ -62,8 +62,6 @@ function table(widths, header, rows) {
   });
 }
 
-const photo = fs.readFileSync(path.join(__dirname, 'me.jpg'));
-const img = size => new Paragraph({ alignment: AlignmentType.CENTER, children: [new ImageRun({ type: 'jpg', data: photo, transformation: { width: size, height: size } })] });
 
 const bags = [
   ['الحقيبة 1 · أساليب جودة البيانات', 'نظّف: بيانات تعتمد عليها', 'تعرف المشكلة قبل أن تغيّر النتيجة',
@@ -83,9 +81,6 @@ const body = [
   new Paragraph({ heading: HeadingLevel.TITLE, bidirectional: true, children: runs('زمالة تحليل البيانات مع Claude', { size: 60, bold: true, color: NAVY }) }),
   P('Data Analysis Fellowship · SPSS & Claude', { size: 24, color: MUT, after: 200 }),
   P('نظّف · استكشف · صوّر · قرّر', { size: 32, bold: true, color: NAVY, after: 600 }),
-  img(200),
-  P('مريم البرعي', { size: 28, bold: true, before: 300, after: 40 }),
-  P('Senior Data Analyst', { size: 22, color: MUT }),
   BR(),
 
   H1('التعريف بالزمالة'),
@@ -164,20 +159,14 @@ const body = [
   ]),
   BR(),
 
-  H1('المدربة'),
-  img(160),
-  P('مريم البرعي', { size: 30, bold: true, color: NAVY, before: 200, after: 40 }),
-  P('Maryam Alburai · Senior Data Analyst', { size: 22, color: MUT, after: 200 }),
-  P('محللة بيانات أولى، تعمل مع طلاب الدراسات العليا على تحليل بيانات رسائلهم.'),
-  P('قدّمت ورشة «Analyse Your Data with Confidence Using SPSS & Claude» مع كرسي الإيسيسكو لأخلاقيات الذكاء الاصطناعي في جامعة التقنية والعلوم التطبيقية (10 نوفمبر 2026).'),
-  H2('للتواصل'),
+  H1('للتواصل'),
   table([3000, 6638], ['', ''].map((_, i) => i ? 'الرابط' : 'القناة'), [['الكورس', 'spss-maryam.pages.dev'], ['المشاريع', 'github.com/mrymyosef'], ['حساباتي', '@mrym_data']]),
 ];
 
 const numLevel = fmt => [{ level: 0, format: fmt, text: fmt === LevelFormat.BULLET ? '■' : '%1.', alignment: AlignmentType.START,
   style: { paragraph: { indent: { left: 0, right: 500, hanging: 360 } }, run: { color: NAVY, font: FONT } } }];
 const doc = new Document({
-  creator: 'مريم البرعي', title: 'زمالة تحليل البيانات مع Claude',
+  creator: 'زمالة تحليل البيانات', title: 'زمالة تحليل البيانات مع Claude',
   styles: {
     default: { document: { run: { font: FONT, size: 24 } } },
     paragraphStyles: [
