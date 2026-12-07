@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<style>
+@font-face{font-family:Lateef;src:url(fonts/Lateef-400.ttf);font-weight:400}
+@font-face{font-family:Lateef;src:url(fonts/Lateef-700.ttf);font-weight:700}
+@font-face{font-family:Lateef;src:url(fonts/Lateef-800.ttf);font-weight:800}
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1280px;height:720px;overflow:hidden;font-family:Lateef,Inter,sans-serif}
+.en{font-family:Inter,sans-serif;direction:ltr;unicode-bidi:isolate}
+.wrap{position:relative;width:1280px;height:720px;overflow:hidden;
+  background:radial-gradient(900px 600px at 20% 55%,#fbe1d9 0%,rgba(251,225,217,0) 70%),
+             linear-gradient(135deg,#fff8f5 0%,#FAEDE9 45%,#F3D9D2 100%)}
+/* navy panel on the left behind the mockup */
+.panel{position:absolute;left:-60px;top:-40px;width:640px;height:800px;background:linear-gradient(160deg,#2a3c9e,#22328A 55%,#1a276e);
+  border-radius:0 0 340px 0;transform:skewX(-6deg);transform-origin:top left}
+.dots{position:absolute;left:40px;top:40px;width:200px;height:120px;
+  background-image:radial-gradient(rgba(255,255,255,.28) 2px,transparent 2.5px);background-size:18px 18px}
+.ring{position:absolute;left:390px;top:470px;width:260px;height:260px;border-radius:50%;border:2px solid rgba(217,154,138,.55)}
+
+/* mockup */
+.mock{position:absolute;left:70px;top:70px;width:520px;height:600px}
+.pg{position:absolute;width:330px;border-radius:10px;overflow:hidden;
+  box-shadow:0 30px 60px rgba(15,20,60,.45),0 6px 14px rgba(15,20,60,.25)}
+.pg img{display:block;width:100%}
+.pg.a{left:10px;top:70px;transform:rotate(-9deg);opacity:.95}
+.pg.b{left:175px;top:40px;transform:rotate(7deg)}
+.pg.c{left:80px;top:20px;width:360px;transform:rotate(-1.5deg);z-index:3;
+  box-shadow:0 40px 80px rgba(10,15,50,.55),0 8px 18px rgba(10,15,50,.3)}
+.pg.c::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(255,255,255,.0) 55%,rgba(255,255,255,.22) 70%,rgba(255,255,255,0) 85%)}
+.seal{position:absolute;left:380px;top:470px;z-index:5;width:150px;height:150px;border-radius:50%;
+  background:#FBE7A1;color:#22328A;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  box-shadow:0 14px 30px rgba(15,20,60,.35);border:4px solid #fff;transform:rotate(-10deg)}
+.seal .n{font-family:Inter;font-weight:800;font-size:44px;line-height:1}
+.seal .t{font-weight:800;font-size:25px;line-height:1.05;margin-top:2px}
+
+/* copy */
+.copy{position:absolute;right:70px;top:58px;width:590px;display:flex;flex-direction:column;align-items:flex-start}
+.tag{display:inline-flex;align-items:center;gap:8px;border:1.8px solid #22328A;border-radius:40px;padding:5px 18px;
+  font-family:Inter;font-weight:800;font-size:13px;letter-spacing:.24em;color:#22328A;background:rgba(255,255,255,.6);direction:ltr}
+.tag i{width:8px;height:8px;border-radius:50%;background:#D99A8A;display:inline-block}
+h1{font-weight:800;color:#22328A;font-size:118px;line-height:.98;margin-top:14px}
+.hl{background:linear-gradient(transparent 55%,#FBE7A1 55%,#FBE7A1 90%,transparent 90%);padding:0 6px}
+.sub{color:#A8645A;font-weight:700;font-size:38px;line-height:1.2;margin-top:10px}
+.feats{display:flex;flex-direction:column;gap:8px;margin-top:22px;width:100%}
+.f{display:flex;align-items:center;gap:14px;background:#fff;border-radius:16px;padding:7px 18px;
+  box-shadow:0 6px 18px rgba(168,100,90,.14);font-size:27px;color:#2b2430;border-right:5px solid #D99A8A}
+.f b{color:#22328A}
+.f .ic{width:34px;height:34px;border-radius:50%;background:#22328A;color:#FBE7A1;display:flex;align-items:center;justify-content:center;
+  font-family:Inter;font-weight:800;font-size:15px;flex:none}
+.bottom{position:absolute;right:70px;bottom:44px;left:660px;display:flex;justify-content:space-between;align-items:center;direction:rtl}
+.brand{font-family:Inter;font-weight:800;color:#22328A;font-size:24px;direction:ltr}
+.brand small{display:block;font-weight:600;font-size:11px;letter-spacing:.24em;color:#A8645A;margin-top:2px}
+.tools{font-family:Inter;font-weight:700;font-size:13px;letter-spacing:.18em;color:#22328A;direction:ltr;opacity:.7}
+.card{position:absolute;left:95px;top:95px;width:430px;background:#fff;border-radius:18px;padding:26px 28px;z-index:3;
+  transform:rotate(-2deg);box-shadow:0 40px 80px rgba(10,15,50,.55),0 8px 18px rgba(10,15,50,.3);direction:rtl}
+.card.back{top:75px;left:120px;transform:rotate(5deg);z-index:2;opacity:.9;height:520px;background:#FAEDE9}
+.card h3{font-weight:800;color:#22328A;font-size:36px;line-height:1}
+.card .meta{font-family:Inter;font-size:11px;letter-spacing:.2em;color:#A8645A;font-weight:700;margin-top:6px;direction:ltr;text-align:right}
+.row{margin-top:14px;border-radius:12px;background:#FAEDE9;padding:10px 14px;border-right:5px solid #D99A8A}
+.row .q{font-size:22px;color:#2b2430;line-height:1.15}
+.row .a{display:flex;align-items:center;gap:8px;margin-top:4px;font-size:24px;font-weight:800;color:#22328A}
+.row .a .ok{width:24px;height:24px;border-radius:50%;background:#22328A;color:#FBE7A1;font-family:Inter;font-size:13px;display:flex;align-items:center;justify-content:center}
+.row .d{font-family:Inter;font-size:12px;color:#A8645A;direction:ltr;text-align:right;margin-top:2px}
+.sign{margin-top:14px;font-family:Inter;font-weight:800;color:#22328A;font-size:15px;direction:ltr;text-align:left}
+.seal .n{font-size:52px}
+.seal{left:-20px;top:430px}
+h1{font-size:96px}
+.sub{font-size:34px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="panel"></div><div class="dots"></div><div class="ring"></div>
+  <div class="mock">
+    <div class="card back"></div>
+    <div class="card">
+      <h3>تقرير مراجعة التحليل</h3>
+      <div class="meta">PERSONAL REVIEW · REPORT</div>
+      <div class="row"><div class="q">ف1: هل يوجد فرق في الدافعية بين الذكور والإناث؟</div>
+        <div class="a"><span class="ok">✓</span>اختبار ت لعينتين مستقلتين</div><div class="d">Levene · Welch if needed · Cohen's d</div></div>
+      <div class="row"><div class="q">ف2: هل يختلف التحصيل قبل البرنامج وبعده؟</div>
+        <div class="a"><span class="ok">✓</span>اختبار ت لعينتين مترابطتين</div><div class="d">Alt: Wilcoxon · effect size r</div></div>
+      <div class="row"><div class="q">ف3: هل يتنبأ القلق بالأداء؟</div>
+        <div class="a"><span class="ok">✓</span>انحدار خطي بسيط</div><div class="d">Residuals · R² · β</div></div>
+      <div class="sign">— @mrym_data</div>
+    </div>
+    <div class="seal"><div class="n">48</div><div class="t">ساعة<br>تسليم</div></div>
+  </div>
+  <div class="copy">
+    <div class="tag"><i></i>1:1 REVIEW · EXPERT CHECK</div>
+    <h1>مراجعة <span class="hl">اختيار</span> التحليل</h1>
+    <div class="sub">تأكيد مكتوب لكل فرضية قبل ما ترسل الفصل للمشرف</div>
+    <div class="feats">
+      <div class="f"><span class="ic">1</span><span><b>الاختبار المناسب</b> لكل سؤال أو فرضية، ولماذا</span></div>
+      <div class="f"><span class="ic">✓</span><span>الشروط اللي لازم تفحصها، والبديل إذا ما تحققت</span></div>
+      <div class="f"><span class="ic">✦</span><span>حجم الأثر + ملاحظات على اختياراتك الحالية</span></div>
+    </div>
+  </div>
+  <div class="bottom">
+    <div class="brand">@mrym_data<small>DATA ANALYSIS · STATISTICS</small></div>
+    <div class="tools">WRITTEN REPORT · 48H</div>
+  </div>
+</div>
+</body>
+</html>
