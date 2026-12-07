@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<style>
+@font-face{font-family:Lateef;src:url(../src/fonts/Lateef-400.ttf);font-weight:400}
+@font-face{font-family:Lateef;src:url(../src/fonts/Lateef-700.ttf);font-weight:700}
+@font-face{font-family:Lateef;src:url(../src/fonts/Lateef-800.ttf);font-weight:800}
+*{margin:0;padding:0;box-sizing:border-box}
+html{width:1080px;height:1920px;overflow:hidden}
+body{width:1080px;height:1920px;overflow:hidden;position:relative;font-family:Lateef,Inter,sans-serif;background:#3a2422}
+.en{font-family:Inter,sans-serif;direction:ltr;unicode-bidi:isolate}
+#bg{position:absolute;inset:0;background:url(assets/bg.jpg) center/cover;transform-origin:center}
+#shade{position:absolute;inset:0;background:
+  radial-gradient(700px 600px at 50% 40%,rgba(217,154,138,.38),rgba(217,154,138,0) 70%),
+  linear-gradient(180deg,rgba(58,36,34,.78),rgba(58,36,34,.62) 45%,rgba(58,36,34,.85))}
+.top{position:absolute;top:70px;left:60px;right:60px;display:flex;justify-content:space-between;direction:ltr;z-index:9}
+.top .h{font-family:Inter;font-weight:800;color:#fff;font-size:34px}
+.top .c{font-family:Inter;font-weight:700;color:#F3D9D2;font-size:22px;letter-spacing:.2em;align-self:center}
+.scene{position:absolute;inset:0;opacity:0}
+.title{position:absolute;top:190px;left:0;right:0;text-align:center}
+.pill{display:inline-block;background:#fff;color:#22328A;font-weight:800;font-size:76px;line-height:1.15;padding:6px 40px 16px;border-radius:30px;box-shadow:0 18px 40px rgba(0,0,0,.3)}
+.hl{background:linear-gradient(transparent 52%,#FBE7A1 52%,#FBE7A1 92%,transparent 92%);padding:0 6px}
+.card{position:absolute;left:70px;right:70px;background:#fff;border-radius:34px;box-shadow:0 30px 70px rgba(0,0,0,.4);padding:40px}
+.chips{display:flex;flex-direction:column;gap:30px;align-items:center}
+.chip{background:#FAEDE9;border:3px solid #D99A8A;color:#22328A;font-weight:800;font-size:86px;padding:4px 50px 18px;border-radius:30px}
+.note{border-right:14px solid #A8645A;text-align:right}
+.note .lbl{font-family:Inter;font-weight:800;font-size:26px;letter-spacing:.18em;color:#A8645A;direction:ltr;text-align:right}
+.note .q{font-weight:800;font-size:84px;color:#22328A;line-height:1.2;margin-top:10px}
+.page{position:absolute;left:50%;width:640px;border-radius:22px;overflow:hidden;box-shadow:0 40px 90px rgba(0,0,0,.5)}
+.page img{display:block;width:100%}
+.cap{position:absolute;bottom:250px;left:50px;right:50px;text-align:center;z-index:8}
+.cap span.b{display:inline-block;background:#fff;color:#2b2430;font-weight:800;font-size:62px;line-height:1.25;padding:4px 30px 14px;border-radius:24px;box-shadow:0 14px 30px rgba(0,0,0,.3)}
+.cap .k{color:#22328A}
+.badge{position:absolute;z-index:6;width:250px;height:250px;border-radius:50%;background:#FBE7A1;color:#22328A;display:flex;flex-direction:column;align-items:center;justify-content:center;border:7px solid #fff;box-shadow:0 20px 40px rgba(0,0,0,.35)}
+.badge .n{font-family:Inter;font-weight:800;font-size:92px;line-height:1}
+.badge .t{font-weight:800;font-size:40px;line-height:1}
+.price{position:absolute;left:40px;right:40px;top:470px;background:#fff;border-radius:26px;padding:22px 18px;box-shadow:0 30px 70px rgba(0,0,0,.4);overflow:hidden}
+.price img{display:block;width:100%}
+.price .lab{font-family:Inter;font-weight:800;font-size:22px;letter-spacing:.2em;color:#A8645A;direction:ltr;text-align:left;margin:0 0 10px 6px}
+.big50{position:absolute;top:960px;left:0;right:0;text-align:center}
+.big50 .n{font-family:Inter;font-weight:800;font-size:230px;color:#FBE7A1;line-height:1;text-shadow:0 12px 30px rgba(0,0,0,.4)}
+.big50 .t{font-weight:800;font-size:90px;color:#fff;margin-top:-10px}
+.old{font-family:Inter;font-weight:700;font-size:70px;color:#F3D9D2;text-decoration:line-through;text-decoration-thickness:6px;text-decoration-color:#D99A8A}
+.new{font-family:Inter;font-weight:800;font-size:110px;color:#fff}
+.end .cv{position:absolute;left:90px;right:90px;top:300px;border-radius:24px;overflow:hidden;box-shadow:0 40px 90px rgba(0,0,0,.5);transform:rotate(-3deg)}
+.end .cv img{display:block;width:100%}
+.end .box{position:absolute;left:70px;right:70px;top:860px;text-align:center}
+.cta{display:inline-block;background:linear-gradient(90deg,#e9b3a5,#D99A8A,#A8645A);color:#fff;font-weight:800;font-size:84px;border-radius:60px;padding:6px 60px 22px;box-shadow:0 20px 40px rgba(0,0,0,.3)}
+.code{margin-top:36px;display:inline-block;border:4px dashed #FBE7A1;color:#FBE7A1;font-weight:800;font-size:58px;border-radius:24px;padding:4px 36px 14px}
+.code .en{font-size:.8em;letter-spacing:.08em}
+.handle{margin-top:50px;font-family:Inter;font-weight:800;color:#fff;font-size:64px}
+.dm{color:#F3D9D2;font-weight:700;font-size:50px;margin-top:4px}
+.svc{color:#F3D9D2;font-weight:400;font-size:40px;margin-top:8px;opacity:.9}
+#prog{position:absolute;bottom:0;right:0;height:14px;background:#D99A8A;z-index:10}
+.demo{position:absolute;bottom:60px;left:0;right:0;text-align:center;color:#F3D9D2;font-size:34px;font-weight:700;z-index:9;opacity:.85}
+</style>
+</head>
+<body>
+<div id="bg"></div><div id="shade"></div>
+<div class="top"><div class="h">@mrym_data</div><div class="c">DATA ANALYSIS · CLAUDE AI</div></div>
+
+<!-- S0 hook -->
+<div class="scene" id="s0">
+  <div class="title"><span class="pill">جمعتي بياناتك… <span class="hl">وبعدين؟</span></span></div>
+  <div class="card" style="top:560px;background:transparent;box-shadow:none">
+    <div class="chips">
+      <div class="chip c1">اختبار ت؟</div>
+      <div class="chip c2">تحليل التباين؟</div>
+      <div class="chip c3">كاي تربيع؟</div>
+    </div>
+  </div>
+</div>
+
+<!-- S1 supervisor note -->
+<div class="scene" id="s1">
+  <div class="title"><span class="pill">وإذا اخترتي <span class="hl">غلط</span>؟</span></div>
+  <div class="card note" style="top:640px">
+    <div class="lbl">SUPERVISOR'S COMMENT</div>
+    <div class="q">«الاختبار المستخدم<br>غير مناسب»</div>
+  </div>
+</div>
+
+<!-- S2 cover -->
+<div class="scene" id="s2">
+  <div class="title"><span class="pill">الحل: <span class="hl">4 أسئلة</span> بس</span></div>
+  <div class="page" id="p1" style="top:390px;margin-left:-320px"><img src="assets/hp1.png"></div>
+</div>
+
+<!-- S3 map -->
+<div class="scene" id="s3">
+  <div class="title"><span class="pill">خريطة قرار + <span class="hl">20 اختبار</span></span></div>
+  <div class="page" id="p8" style="top:390px;margin-left:-320px"><img src="assets/hp8.png"></div>
+  <div class="badge" id="b20" style="left:60px;top:1100px"><div class="n">20</div><div class="t">اختباراً</div></div>
+</div>
+
+<!-- S4 claude -->
+<div class="scene" id="s4">
+  <div class="title"><span class="pill">جديد: حلّلي مع <span class="hl en" style="font-size:.82em">Claude</span></span></div>
+  <div class="page" id="p19" style="top:390px;margin-left:-320px"><img src="assets/hp19.png"></div>
+  <div class="badge" id="b5" style="left:60px;top:1100px"><div class="n">5</div><div class="t">أوامر جاهزة</div></div>
+</div>
+
+<!-- S5 price -->
+<div class="scene" id="s5">
+  <div class="title"><span class="pill">والسعر؟ <span class="hl">خصم <span class="en" style="font-size:.8em">50%</span></span></span></div>
+  <div class="price" id="pr" style="left:150px;right:150px;text-align:center"><div class="lab" style="text-align:center;margin-left:0">LIVE ON GUMROAD</div><img src="assets/price_tag.png" style="width:auto;margin:0 auto"></div>
+  <div class="big50" id="b50">
+    <div class="en" style="direction:ltr"><span class="old">$15</span> &nbsp; <span class="new">$7.50</span></div>
+    <div class="t">لفترة محدودة</div>
+  </div>
+</div>
+
+<!-- S6 end -->
+<div class="scene end" id="s6">
+  <div class="cv"><img src="assets/cover.jpg"></div>
+  <div class="box">
+    <div class="cta">الرابط بالبايو 👆</div><br>
+    <div class="code">كود <span class="en">HALF50</span></div>
+    <div class="handle en">@mrym_data</div>
+    <div class="dm">الخاص مفتوح 📩</div>
+    <div class="svc">وإذا بدك حد يحلل بياناتك معك، أنا هون</div>
+  </div>
+</div>
+
+<div class="cap" id="cap"></div>
+<div class="demo" id="demo"></div>
+<div id="prog"></div>
+
+<script>
+const T = 23;
+// scene windows [start,end]
+const S = [[0,3],[3,6],[6,9.5],[9.5,13],[13,17],[17,20],[20,23]];
+// captions [start,end,html]
+const C = [
+ [0.4,3,'<span class="b">جمعتي البيانات وفتحتي <span class="k en" style="font-size:.8em">SPSS</span></span>'],
+ [3.2,6,'<span class="b">والملاحظة <span class="k">جاهزة</span> 😅</span>'],
+ [6.2,9.5,'<span class="b">دليل «<span class="k">أي اختبار أستخدم؟</span>»</span>'],
+ [9.7,13,'<span class="b">الشروط والبديل و<span class="k">كتابة النتيجة</span></span>'],
+ [13.2,17,'<span class="b">افحصي الشروط واقرئي <span class="k">المخرجات</span></span>'],
+ [17.2,20,'<span class="b">20 صفحة · <span class="k">4 هدايا</span> · ملف <span class="en" style="font-size:.8em">PDF</span></span>'],
+];
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+const ease=x=>1-Math.pow(1-clamp(x,0,1),3);
+const back=x=>{x=clamp(x,0,1);const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+function sceneAlpha(t,[a,b]){ if(t<a||t>b) return 0; const fi=a===0?1:clamp((t-a)/.3,0,1), fo=b===T?1:clamp((b-t)/.3,0,1); return Math.min(fi,fo); }
+let lastCap='';
+window.render = t => {
+  document.getElementById('bg').style.transform=`scale(${1.12+t*0.006})`;
+  S.forEach((w,i)=>{
+    const el=document.getElementById('s'+i), a=sceneAlpha(t,w), lt=t-w[0];
+    el.style.opacity=a;
+    const ttl=el.querySelector('.title');
+    if(ttl) ttl.style.transform=`translateY(${(1-ease(lt/.45))*-40}px) scale(${0.9+0.1*back(lt/.45)})`;
+    if(i===0){['c1','c2','c3'].forEach((c,k)=>{const e=el.querySelector('.'+c);const p=back((lt-.35-k*.45)/.35);e.style.opacity=clamp((lt-.35-k*.45)/.2,0,1);e.style.transform=`scale(${p}) rotate(${(k-1)*3}deg)`;});}
+    if(i===1){const c=el.querySelector('.card');c.style.transform=`translateX(${(1-ease(lt/.5))*600}px) rotate(${(1-ease(lt/.5))*6}deg)`;}
+    if(i>=2&&i<=4){const p=el.querySelector('.page');p.style.transform=`translateY(${(1-ease(lt/.6))*900}px) rotate(${(1-ease(lt/.6))*8 - 1.5}deg) scale(${1+lt*0.012})`;
+      const bd=el.querySelector('.badge'); if(bd){const q=back((lt-.7)/.4);bd.style.transform=`scale(${q}) rotate(-10deg)`;bd.style.opacity=clamp((lt-.7)/.15,0,1);}}
+    if(i===5){el.querySelector('#pr').style.transform=`translateY(${(1-ease(lt/.5))*-300}px)`;el.querySelector('#pr').style.opacity=clamp(lt/.3,0,1);
+      const b=el.querySelector('#b50');b.style.transform=`scale(${back((lt-.6)/.45)})`;b.style.opacity=clamp((lt-.6)/.2,0,1);}
+    if(i===6){el.querySelector('.cv').style.transform=`rotate(-3deg) scale(${0.85+0.15*back(lt/.5)})`;
+      el.querySelector('.box').style.transform=`translateY(${(1-ease((lt-.3)/.5))*200}px)`;el.querySelector('.box').style.opacity=clamp((lt-.3)/.3,0,1);}
+  });
+  const c=C.find(x=>t>=x[0]&&t<x[1]); const cap=document.getElementById('cap');
+  const html=c?c[2]:''; if(html!==lastCap){cap.innerHTML=html;lastCap=html;}
+  if(c){const lt=t-c[0];cap.style.opacity=clamp(lt/.15,0,1)*clamp((c[1]-t)/.15,0,1);cap.style.transform=`scale(${0.92+0.08*back(lt/.25)})`;} else cap.style.opacity=0;
+  document.getElementById('demo').textContent = (t>=9.5&&t<17)?'صفحات حقيقية من الدليل':'';
+  document.getElementById('prog').style.width=(t/T*100)+'%';
+};
+render(0);
+</script>
+</body>
+</html>
