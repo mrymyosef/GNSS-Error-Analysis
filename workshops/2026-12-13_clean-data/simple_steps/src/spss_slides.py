@@ -247,3 +247,97 @@ def fills(d):
                   ("Imputations: 5", "The default. SPSS fills each gap five times."),
                   ("Create a new dataset", "Name it, then OK. Tests on it are pooled. Needs the Missing Values module.")])
     return s
+
+# ---------------------------------------------------------------- Step 4: Select Cases › If
+COND = "Glucose > 0 & BloodPressure > 0 & SkinThickness > 0 & Insulin > 0 & BMI > 0"
+
+def select_if(d):
+    s = base(d, 4, "Decide · in SPSS", "Where to click: Select Cases › If")
+    end = menu_path(s, X0, Y0, ["Data", "Select Cases…"])
+    # Select Cases dialog
+    dx, dy = X0, Y0 + 52
+    win(s, dx, dy, 410, 412, "Select Cases")
+    listbox(s, dx + 16, dy + 44, 136, 196, ["CaseID", "Pregnancies", "Glucose", "BloodPressure", "SkinThickness", "Insulin", "BMI", "Age"])
+    lab(s, dx + 168, dy + 40, 100, "Select")
+    radio(s, dx + 168, dy + 66, "All cases", w=220)
+    radio(s, dx + 168, dy + 94, "If condition is satisfied", on=True, w=220)
+    btn(s, dx + 194, dy + 122, 64, "If…")
+    radio(s, dx + 168, dy + 160, "Random sample of cases", w=220)
+    radio(s, dx + 168, dy + 188, "Based on time or case range", w=220)
+    radio(s, dx + 168, dy + 216, "Use filter variable", w=220)
+    hot(s, dx + 164, dy + 90, 222, 60)
+    lab(s, dx + 16, dy + 256, 100, "Output")
+    radio(s, dx + 16, dy + 282, "Filter out unselected cases", on=True, w=330)
+    radio(s, dx + 16, dy + 308, "Copy selected cases to a new dataset", w=330)
+    radio(s, dx + 16, dy + 334, "Delete unselected cases", w=330)
+    hot(s, dx + 12, dy + 278, 224, 26)
+    okx, oky = ok_row(s, dx, dy + 372, start=20, bw=70)
+    # If sub-dialog
+    ix, iy = X0 + 430, Y0 + 52
+    win(s, ix, iy, 430, 412, "Select Cases: If")
+    listbox(s, ix + 16, iy + 44, 130, 196, ["CaseID", "Pregnancies", "Glucose", "BloodPressure", "SkinThickness", "Insulin", "BMI", "Age"])
+    s.rect(ix + 160, iy + 44, 254, 120, fill="card", border="grey", bw=1)
+    s.text(ix + 170, iy + 50, 236, 110, COND, size=14, weight=700, color="ink", lh=1.45)
+    hot(s, ix + 160, iy + 44, 254, 120, pad=3)
+    keys = [["+", "<", ">", "7", "8", "9"], ["-", "<=", ">=", "4", "5", "6"], ["*", "=", "~=", "1", "2", "3"], ["/", "&", "|", "0", ".", "Del"]]
+    for r, row in enumerate(keys):
+        for c, k in enumerate(row):
+            kx, ky = ix + 160 + c * 42, iy + 178 + r * 32
+            s.rect(kx, ky, 38, 28, fill="card", r=4, border="grey", bw=1)
+            s.text(kx, ky, 38, 28, k, size=13, weight=700 if k in ("&", ">") else 400, color="gtext", align="center", valign="middle")
+    hot(s, ix + 160 + 84, iy + 178, 38, 28, pad=2); hot(s, ix + 160 + 42, iy + 178 + 96, 38, 28, pad=2)
+    for i, t in enumerate(["Continue", "Cancel", "Help"]):
+        btn(s, ix + 110 + i * 100, iy + 372, 92, t, default=(i == 0))
+    pin(s, 1, end + 44, Y0 + 16, end + 6, Y0 + 16)
+    pin(s, 2, dx + 300, dy + 146, dx + 262, dy + 136)
+    pin(s, 3, ix + 96, iy + 272, ix + 172, iy + 170)
+    pin(s, 4, ix + 60, iy + 385, ix + 104, iy + 385)
+    pin(s, 5, dx + 300, dy + 298, dx + 244, dy + 292)
+    legend(s, 4, [("Open the menu", "Data › Select Cases."),
+                  ("If condition is satisfied", "Choose it, then click If…"),
+                  ("Type the condition", "All five above 0. & means and."),
+                  ("Continue", "You are back in Select Cases."),
+                  ("Filter out unselected cases", "Then OK. Rows are hidden, not deleted.")],
+           note="Never pick Delete unselected cases. Those rows leave the file for good.")
+    return s
+
+# ---------------------------------------------------------------- Step 4: Age before / after
+def age_change(d):
+    s = base(d, 4, "Decide · in SPSS", "Run Descriptives on Age before and after")
+    end = menu_path(s, X0, Y0, ["Analyze", "Descriptive Statistics", "Descriptives…"])
+    ox, oy = X0, Y0 + 52
+    output_panel(s, ox, oy, 860, 412)
+    hdr = ["", "N", "Minimum", "Maximum", "Mean", "Std. Deviation"]
+    wd = [150, 64, 84, 84, 74, 116]
+    tw = sum(wd)
+    tx = ox + 20
+    s.text(tx, oy + 40, tw, 22, "Before Select Cases · all rows", size=13, weight=700, color="muted", valign="middle")
+    y1 = out_table(s, tx, oy + 62, tw, "Descriptive Statistics",
+                   [hdr, ["Age", "768", "21", "81", "33.24", "11.760"], ["Valid N (listwise)", "768", "", "", "", ""]], wd, rh=26, hl=(1, 4))
+    s.text(tx, y1 + 22, tw, 22, "After Select Cases · complete rows only", size=13, weight=700, color="crimson", valign="middle")
+    y2 = out_table(s, tx, y1 + 44, tw, "Descriptive Statistics",
+                   [hdr, ["Age", "392", "21", "81", "30.86", "10.201"], ["Valid N (listwise)", "392", "", "", "", ""]], wd, rh=26, hl=(1, 4))
+    # right: the change
+    rx, rw = tx + tw + 24, 860 - (tw + 24) - 40
+    s.rect(rx, oy + 62, rw, 222, fill="win", r=8)
+    s.text(rx, oy + 76, rw, 22, "Mean age", size=14, weight=700, color="muted", align="center", valign="middle")
+    s.text(rx, oy + 102, rw, 44, "33.24", size=34, weight=700, color="ink", align="center", valign="middle")
+    s.text(rx, oy + 146, rw, 26, "↓", size=22, weight=700, color="crimson", align="center", valign="middle")
+    s.text(rx, oy + 172, rw, 44, "30.86", size=34, weight=700, color="crimson", align="center", valign="middle")
+    s.text(rx + 10, oy + 222, rw - 20, 56, "2.4 years younger, with 376 women gone", size=14, color="ink", align="center", lh=1.35)
+    # bottom: switch back
+    by = y2 + 18
+    s.rect(tx, by, 820, 404 + oy - by, fill="card", r=8, border=CR, bw=2)
+    s.text(tx + 18, by, 790, 404 + oy - by, [("Before you go on: ", {"weight": 700, "color": "crimson"}),
+           ("Data › Select Cases › All cases › OK. Otherwise every later test uses only 392 women.", {})], size=15, color="ink", valign="middle", lh=1.35)
+    pin(s, 1, end + 44, Y0 + 16, end + 6, Y0 + 16)
+    pin(s, 2, tx + 480, y1 + 30, tx + 444, oy + 150)
+    pin(s, 3, tx + 330, y1 + 33, tx + 274, y1 + 33)
+    pin(s, 4, tx + 330, y1 + 139, tx + 382, y1 + 126)
+    pin(s, 5, rx + rw - 14, by - 2, rx + rw - 40, by + 10)
+    legend(s, 4, [("Descriptives on Age first", "Before Select Cases. Move Age into Variable(s), then OK."),
+                  ("Read Mean: 33.24", "All 768 women."),
+                  ("Select Cases, then run it again", "Same Descriptives. SPSS now uses the selected rows only."),
+                  ("Read Mean: 30.86", "392 women, and the SD drops from 11.76 to 10.20."),
+                  ("Back to All cases", "Data › Select Cases › All cases, then OK.")])
+    return s

@@ -296,6 +296,9 @@ table(s, MX, TOP, [("Column", 250), ("Missing", 170), ("% of 768", 190), ("Linke
 callout(s, MX, TOP + 354, CW, 110, [("Deleting rows for the three small columns costs 44 women (768 → 724). ", {"weight": 700, "color": "navy"}),
         ("Do it for all five columns and only 392 are left. BloodPressure sits close to 5%, so check it with your supervisor.", {"color": "body"})], size=18)
 
+SP.select_if(d)
+SP.age_change(d)
+
 # 14 why not delete for insulin: before / after table
 s = d.new(); header(s, "Step 4 of 5", "Decide · why not delete?", "Deleting the gaps changes who is left")
 photo(s, MX, TOP, 400, 464, "eraser_0", 0.45, 0.5)
