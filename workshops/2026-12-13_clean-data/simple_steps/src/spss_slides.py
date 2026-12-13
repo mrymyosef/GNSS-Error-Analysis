@@ -248,6 +248,85 @@ def fills(d):
                   ("Create a new dataset", "Name it, then OK. Tests on it are pooled. Needs the Missing Values module.")])
     return s
 
+# ---------------------------------------------------------------- Step 4a: mean fill in SPSS
+def mean_fill(d):
+    s = base(d, 4, "Decide · mean fill in SPSS", "Where to click: mean fill")
+    s.text(X0, Y0, 418, 28, "Transform › Replace Missing Values…", size=15, weight=700, color="crimson", valign="middle")
+    dx, dy = X0, Y0 + 40
+    win(s, dx, dy, 418, 424, "Replace Missing Values")
+    lab(s, dx + 16, dy + 42, 300, "New Variable(s):")
+    listbox(s, dx + 16, dy + 64, 386, 84, ["Insulin_1=SMEAN(Insulin)"], sel=(0,))
+    s.rect(dx + 16, dy + 170, 386, 150, fill="none", r=6, border="grey", bw=1)
+    s.rect(dx + 26, dy + 162, 134, 16, fill="win"); lab(s, dx + 32, dy + 160, 140, "Name and Method")
+    lab(s, dx + 32, dy + 196, 70, "Name:"); field(s, dx + 110, dy + 192, 200, "Insulin_1")
+    lab(s, dx + 32, dy + 238, 70, "Method:"); field(s, dx + 110, dy + 234, 200, "Series mean  ▾", bold=True)
+    hot(s, dx + 110, dy + 234, 200, 26, pad=3)
+    ok_row(s, dx, dy + 372, start=20, bw=70)
+    # right: Data View after OK
+    rx = X0 + 442
+    s.text(rx, Y0, 418, 28, "Data View, after OK", size=15, weight=700, color="ink", valign="middle")
+    wx, wy = rx, Y0 + 40
+    win(s, wx, wy, 418, 250, "diabetes_data.sav · Data View")
+    cols = [("", 46), ("Glucose", 110), ("Insulin", 110), ("Insulin_1", 128)]
+    gx, gy, rh = wx + 12, wy + 42, 30
+    xx = gx
+    for tt, w in cols:
+        s.rect(xx, gy, w, rh, fill="winbar", border="grey", bw=0.8)
+        s.text(xx + 6, gy, w - 12, rh, tt, size=F, weight=600, color="gtext", valign="middle", align="left" if tt == "" else "right"); xx += w
+    rows = [("1", "148", "0", "155.5"), ("2", "85", "0", "155.5"), ("3", "183", "0", "155.5"), ("4", "89", "94", "94.0"), ("5", "137", "168", "168.0")]
+    for r, vals in enumerate(rows):
+        y = gy + rh * (r + 1); xx = gx
+        for c, ((tt, w), v) in enumerate(zip(cols, vals)):
+            s.rect(xx, y, w, rh, fill="winbar" if c == 0 else "card", border="line", bw=0.8)
+            s.text(xx + 6, y, w - 12, rh, v, size=F, color="ink", weight=700 if (c == 3 and v == "155.5") else 400, valign="middle", align="right")
+            xx += w
+    icx = gx + 46 + 110 + 110
+    hot(s, icx, gy, 128, rh * 6, pad=2)
+    callout(s, rx, Y0 + 306, 418, 158, [("Every gap gets the same 155.5, ", {"weight": 700, "color": "navy"}),
+            ("whatever her glucose or age. Use this column only to describe the sample, never for tests.", {"color": "body"})], size=17)
+    pin(s, 1, dx + 360, dy + 110, dx + 240, dy + 80)
+    pin(s, 2, dx + 360, dy + 247, dx + 318, dy + 247)
+    pin(s, 3, icx + 64, gy + rh * 6 + 22, icx + 64, gy + rh * 6 + 4)
+    legend(s, 4, [("Move Insulin across", "Transform › Replace Missing Values. SPSS names the new column Insulin_1."),
+                  ("Method: Series mean", "Then OK."),
+                  ("Read the new column", "Insulin_1 sits next to Insulin. The original column stays as it was.")],
+           note="Mean fill: one number for every gap, in one file.")
+    return s
+
+# ---------------------------------------------------------------- Step 4b: multiple imputation in SPSS
+def mi(d):
+    s = base(d, 4, "Decide · multiple imputation in SPSS", "Where to click: multiple imputation")
+    s.text(X0, Y0, 418, 28, "Analyze › Multiple Imputation › Impute…", size=15, weight=700, color="crimson", valign="middle")
+    ex, ey = X0, Y0 + 40
+    win(s, ex, ey, 418, 424, "Impute Missing Data Values")
+    lab(s, ex + 16, ey + 42, 300, "Variables in Model:")
+    listbox(s, ex + 16, ey + 64, 386, 140, ["Glucose", "BloodPressure", "SkinThickness", "Insulin", "BMI", "Age"], sel=(3,))
+    hot(s, ex + 16, ey + 64, 386, 140, pad=3)
+    lab(s, ex + 16, ey + 222, 110, "Imputations:"); field(s, ex + 130, ey + 218, 60, "5", bold=True)
+    lab(s, ex + 16, ey + 258, 300, "Location of Imputed Data")
+    radio(s, ex + 16, ey + 286, "Create a new dataset", on=True, w=300)
+    lab(s, ex + 42, ey + 318, 110, "Dataset name:"); field(s, ex + 156, ey + 314, 200, "ins_imputed", bold=True)
+    hot(s, ex + 12, ey + 282, 350, 62, pad=3)
+    ok_row(s, ex, ey + 372, start=20, bw=70)
+    # right: what the output looks like after a test on ins_imputed
+    rx = X0 + 442
+    s.text(rx, Y0, 418, 28, "Then run your test on ins_imputed", size=15, weight=700, color="ink", valign="middle")
+    output_panel(s, rx, Y0 + 40, 418, 300)
+    rows = [["Imputation", "Result"], ["Original data", "…"], ["1", "…"], ["2", "…"], ["3", "…"], ["4", "…"], ["5", "…"], ["Pooled", "…"]]
+    oy = out_table(s, rx + 24, Y0 + 80, 370, "One test, six results and a pooled one", rows, [250, 120], rh=26, hl=(7, 0))
+    callout(s, rx, Y0 + 356, 418, 108, [("Report the Pooled row. ", {"weight": 700, "color": "navy"}),
+            ("It combines the five filled files into one answer.", {"color": "body"})], size=17)
+    pin(s, 1, ex + 330, ey + 36, ex + 300, ey + 60)
+    pin(s, 2, ex + 270, ey + 231, ex + 198, ey + 231)
+    pin(s, 3, ex + 390, ey + 258, ex + 366, ey + 280)
+    pin(s, 4, rx + 300, oy + 20, rx + 150, oy - 14)
+    legend(s, 4, [("Variables in Model", "Insulin, plus the columns that help predict it."),
+                  ("Imputations: 5", "The default. SPSS fills each gap five times."),
+                  ("Create a new dataset", "Name it ins_imputed, then OK."),
+                  ("Read the Pooled row", "SPSS runs your test on each filled file, then pools them.")],
+           note="Needs the SPSS Missing Values module. Check your licence before the workshop.")
+    return s
+
 # ---------------------------------------------------------------- Step 4: Select Cases › If
 COND = "Glucose > 0 & BloodPressure > 0 & SkinThickness > 0 & Insulin > 0 & BMI > 0"
 

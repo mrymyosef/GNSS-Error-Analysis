@@ -282,7 +282,38 @@ for i, (t, band, _, rows_) in enumerate(cols_):
         label(s, x + 24, y, CWd - 48, k, color=band if band != "navy" else "navy")
         s.text(x + 24, y + 26, CWd - 48, 64, v, size=17, weight=600 if j == 0 else 400, color="ink" if j == 0 else "body", lh=1.4)
 
-SP.fills(d)
+# 12b mean fill vs multiple imputation: one guess or five
+s = d.new(); header(s, "Step 4 of 5", "Decide · two different fills", "Mean fill guesses once. Multiple imputation guesses five times.", tsize=38)
+RB = {"bold": True, "color": "rust"}; NB = {"bold": True, "color": "navy"}
+LW = 400
+card(s, MX, TOP, LW, 340)
+s.rect(MX, TOP, LW, 62, fill="rust", r=18); s.rect(MX, TOP + 44, LW, 18, fill="rust")
+s.text(MX + 24, TOP, LW - 48, 62, "Mean fill", size=22, weight=700, color="card", valign="middle")
+table(s, MX + 24, TOP + 82, [("Woman", 120), ("Glucose", 112), ("Insulin", 120)],
+      [["Row 526", "87", ("155.5", RB)], ["Row 8", "115", ("155.5", RB)], ["Row 623", "183", ("155.5", RB)]], rh=40, size=16, head_fill="rust")
+s.text(MX + 24, TOP + 264, LW - 48, 64, "The same number for every woman. Her glucose and age are ignored. One file.", size=16, color="body", lh=1.4)
+RX = MX + LW + 24; RW = CW - LW - 24
+card(s, RX, TOP, RW, 340)
+s.rect(RX, TOP, RW, 62, fill="navy", r=18); s.rect(RX, TOP + 44, RW, 18, fill="navy")
+s.text(RX + 24, TOP, RW - 48, 62, "Multiple imputation", size=22, weight=700, color="card", valign="middle")
+table(s, RX + 24, TOP + 82, [("Woman", 118), ("Glucose", 104), ("Age", 72), ("1", 100), ("2", 100), ("3", 100), ("4", 100), ("5", 98)],
+      [["Row 526", "87", "21", ("88", NB), ("60", NB), ("115", NB), ("66", NB), ("55", NB)],
+       ["Row 8", "115", "29", ("120", NB), ("96", NB), ("120", NB), ("63", NB), ("92", NB)],
+       ["Row 623", "183", "45", ("304", NB), ("200", NB), ("200", NB), ("185", NB), ("277", NB)]], rh=40, size=16)
+s.text(RX + 24, TOP + 264, RW - 48, 64, "Five filled files. Each value comes from her glucose, BMI and age, with some random spread. Higher glucose, higher insulin.", size=16, color="body", lh=1.4)
+# bottom strip: when to use each
+BH = 108; BY = TOP + 356
+s.rect(MX, BY, LW, BH, fill="cream", r=18)
+s.text(MX + 24, BY, LW - 48, BH, [("Use it ", {"weight": 700, "color": "rust"}), ("for a few random gaps, and only to describe the sample.", {"color": "ink"})], size=17, lh=1.4, valign="middle")
+s.rect(RX, BY, RW, BH, fill="navy", r=18)
+s.text(RX + 24, BY + 8, RW - 48, 62, [("Use it ", {"weight": 700, "color": "yellow"}), ("when many values are missing or the gap is linked to another column, and you test with it. SPSS then pools the five results into one.", {"color": "card"})], size=17, lh=1.4, valign="middle")
+s.text(RX + 24, BY + 72, RW - 48, 28, "Illustration: five draws computed in Python on this file. SPSS will give other values, because the draws are random.", size=12, color="soft", valign="middle")
+s.notes = ("Mean fill puts one value, the column average 155.5, in every gap. Multiple imputation makes five filled copies of the file; "
+           "each gap gets a different plausible value predicted from the woman's other columns. The test runs on each copy and SPSS pools them. "
+           "Values shown: predictive mean matching in Python, seed 1, predictors Glucose, BMI and Age. Illustration only.")
+
+SP.mean_fill(d)
+SP.mi(d)
 
 # 13 apply it to our file
 s = d.new(); header(s, "Step 4 of 5", "Decide · our file", "Apply the two questions to each column")
