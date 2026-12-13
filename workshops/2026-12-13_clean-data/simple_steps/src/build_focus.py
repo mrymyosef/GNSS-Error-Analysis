@@ -373,5 +373,44 @@ s.text(MX + 876, TOP + 300, 356, 44, "Outliers", size=32, weight=700, color="car
 s.text(MX + 876, TOP + 350, 356, 100, [("Insulin goes up to 846, and 24 women sit above 361. ", {"weight": 700}),
        ("Delete them or keep them? You will decide with a Boxplot in Explore.", {})], size=15, color="card", lh=1.45)
 
+# 28 contact: work with me
+CT = '/tmp/claude-0/work/pro/contact/'
+s = d.new(); header(s, "Contact", "Work with me", "Need help with your data analysis?")
+s.rect(MX, TOP, 400, 464, fill="navy", r=18)
+s.circle(MX + 84, TOP + 30, 232, fill="yellow")
+s.img(MX + 90, TOP + 36, 220, 220, "file://" + CT + "me_round.png", fit="cover"); s.items[-1]["localsrc"] = CT + "me_round.png"
+s.text(MX + 24, TOP + 290, 352, 40, "Maryam Alburai", size=28, weight=700, color="card", align="center", valign="middle")
+s.text(MX + 24, TOP + 332, 352, 28, "Senior Data Analyst", size=17, color="yellow", align="center", valign="middle")
+s.rect(MX + 150, TOP + 380, 100, 1, fill="soft")
+s.text(MX + 24, TOP + 396, 352, 44, "Statistics for Master's and PhD research", size=15, color="card", align="center", valign="middle", lh=1.4)
+
+card(s, MX + 424, TOP, 520, 464)
+label(s, MX + 456, TOP + 28, 460, "I can help you with")
+SV = [("Statistical analysis in SPSS", "For your thesis or research paper"),
+      ("Data cleaning before the analysis", "Missing values, outliers, coding"),
+      ("Results tables and interpretation", "Ready for your Results chapter")]
+for i, (a, b) in enumerate(SV):
+    y = TOP + 64 + i * 66
+    badge(s, MX + 456, y + 4, i + 1, d=30, size=14)
+    s.text(MX + 500, y, 420, 28, a, size=19, weight=700, valign="middle")
+    s.text(MX + 500, y + 28, 420, 26, b, size=15, color="body", valign="middle")
+s.rect(MX + 456, TOP + 276, 456, 1, fill="line")
+CR = [("WhatsApp", "+968 7698 4791"), ("X", "@mrym_data"), ("LinkedIn", "linkedin.com/in/maryamalburai")]
+for i, (a, b) in enumerate(CR):
+    y = TOP + 296 + i * 52
+    s.rect(MX + 456, y, 456, 42, fill="bg", r=10)
+    s.text(MX + 474, y, 110, 42, a, size=14, weight=700, color="muted", valign="middle", upper=True, spacing=1)
+    s.text(MX + 588, y, 316, 42, b, size=18, weight=700, color="navy", valign="middle", ltr=True)
+
+card(s, MX + 968, TOP, 296, 464)
+label(s, MX + 996, TOP + 28, 250, "Message me on WhatsApp")
+s.rect(MX + 1000, TOP + 66, 232, 232, fill="card", r=12, border="navy", bw=3)
+s.img(MX + 1008, TOP + 74, 216, 216, "file://" + CT + "wa_qr.png", fit="contain"); s.items[-1]["localsrc"] = CT + "wa_qr.png"
+s.text(MX + 996, TOP + 318, 240, 26, "Scan with your phone camera", size=15, color="body", align="center", valign="middle")
+s.text(MX + 996, TOP + 350, 240, 34, "+968 7698 4791", size=22, weight=700, color="navy", align="center", valign="middle", ltr=True)
+s.rect(MX + 1012, TOP + 400, 208, 40, fill="yellow", r=20)
+s.text(MX + 1012, TOP + 400, 208, 40, "Send me your question", size=15, weight=700, color="ink", align="center", valign="middle")
+s.notes = "Contact slide: WhatsApp +968 7698 4791 (QR opens wa.me/96876984791), X @mrym_data, LinkedIn linkedin.com/in/maryamalburai."
+
 for sl in d.S[1:]: credit_line(sl)
 d.build("Missing_Values_Focused", "Part 02 · Missing Values · Focused")
