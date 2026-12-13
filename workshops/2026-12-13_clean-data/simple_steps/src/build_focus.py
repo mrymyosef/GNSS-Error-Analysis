@@ -76,6 +76,33 @@ def change(num, kicker, title, before, after, cap_b, cap_a, note, key=None, fx=0
     callout(s, MX, TOP + 300, CW, 164, note, size=21)
     return s
 
+
+def vbars(s, x, y, w, h, data, hot=(), labels=None, unit="", stack=None, title=None, note=None, maxv=None):
+    """native vertical bars: data=[(label, value)]; hot = indices drawn in rust; stack={i: (base, top)} splits a bar"""
+    if title: label(s, x, y, w, title); y += 40; h -= 40
+    foot = 54 if note else 0
+    ph = h - 34 - foot - 30            # plot height (value labels above, axis labels below)
+    base = y + 30 + ph
+    maxv = maxv or max(v for _, v in data)
+    n = len(data); slot = w / n; bw = min(64, slot * 0.62)
+    s.rect(x, base, w, 2, fill="line")
+    for i, (lab, v) in enumerate(data):
+        cx = x + i * slot + slot / 2; bx = int(cx - bw / 2)
+        if stack and i in stack:
+            b, t = stack[i]
+            hb = int(ph * b / maxv); ht = int(ph * t / maxv)
+            s.rect(bx, base - hb, int(bw), hb, fill="navy", r=4)
+            s.rect(bx, base - hb - ht - 2, int(bw), ht, fill="rust", r=4)
+            top = base - hb - ht - 2
+        else:
+            hh = max(4, int(ph * v / maxv)); top = base - hh
+            s.rect(bx, top, int(bw), hh, fill="rust" if i in hot else "navy", r=4)
+        show = labels is None or i in labels
+        if show:
+            s.text(int(cx - slot / 2), top - 30, int(slot), 26, f"{v:g}{unit}", size=16, weight=700, color="ink", align="center", valign="middle")
+        s.text(int(cx - slot / 2), base + 8, int(slot), 24, lab, size=14, color="body", align="center", valign="middle")
+    if note: s.text(x, base + 40, w, foot, note, size=14, color="muted", lh=1.4)
+
 # 1 cover
 def cover_photo(s, x, y, w, h):
     photo(s, x, y, w, h, "lab_2", 0.55, 0.45, r=22)
@@ -84,16 +111,18 @@ cover(d, "Step by step · Data Cleaning", "Missing\nValues", "Find the gaps in S
 c = d.S[-1]; c.text(812, 552, 540, 20, c.credit, size=11, color="muted", align="right", valign="middle"); c.credit = None
 c.notes = "Focused edition: one storyline from start to end, the insulin zeros. Same file: Pima Indians Diabetes Database, 768 women. Try every SPSS path once on your own SPSS before the session."
 
-# 2 the problem
+# 2 the problem: what it looks like in the file
 s = d.new(); header(s, "Start here", "The problem", "374 women have an insulin value of 0")
-photo(s, MX, TOP, 560, 464, "tubes_2", 0.5, 0.55)
-card(s, MX + 584, TOP, 680, 222)
-label(s, MX + 616, TOP + 30, 600, "In our file · diabetes_data.sav")
-s.text(MX + 616, TOP + 64, 620, 100, [("374", {"color": "rust"}), (" of 768", {"color": "navy"})], size=88, weight=700, lh=1, valign="middle")
-s.text(MX + 616, TOP + 170, 620, 32, "women show 0 in the Insulin column.", size=20, color="body", valign="middle")
-s.rect(MX + 584, TOP + 242, 680, 222, fill="navy", r=18)
-s.text(MX + 616, TOP + 270, 620, 170, [("Nobody has an insulin level of 0.\n", {"weight": 700, "color": "card"}),
-       ("Here, 0 means “not measured”. But SPSS does not know that: it uses every 0 as a real number.", {"color": "soft"})], size=22, lh=1.55, valign="middle")
+photo(s, MX, TOP, 400, 464, "tubes_2", 0.5, 0.55)
+X = MX + 424
+card(s, X, TOP, 840, 274)
+label(s, X + 28, TOP + 24, 700, "The first five rows of diabetes_data.sav")
+rows = [["1", "148", "72", "35", "0", "33.6"], ["2", "85", "66", "29", "0", "26.6"], ["3", "183", "64", "0", "0", "23.3"], ["4", "89", "66", "23", "94", "28.1"], ["5", "137", "40", "35", "168", "43.1"]]
+table(s, X + 28, TOP + 56, [("Case", 100), ("Glucose", 140), ("BP", 110), ("Skinfold", 140), ("Insulin", 140), ("BMI", 154)],
+      [[(v, {"color": "rust", "bold": True}) if (v == "0") else v for v in r] for r in rows], rh=30, size=15)
+s.rect(X, TOP + 294, 840, 170, fill="navy", r=18)
+s.text(X + 32, TOP + 312, 776, 134, [("374 of 768", {"weight": 700, "color": "yellow"}), (" women show 0 in Insulin. Nobody has an insulin level of 0: ", {"color": "card"}),
+       ("here, 0 means “not measured”. SPSS does not know that, and uses every 0 as a real number.", {"color": "soft"})], size=21, lh=1.55, valign="middle")
 
 # 3 step 1 clicks
 clicks(1, "Find", "Tell SPSS that 0 means missing", [
@@ -104,9 +133,19 @@ clicks(1, "Find", "Tell SPSS that 0 means missing", [
     ("Check", "All five rows show 0 in the Missing column.")],
     "lab_7", ("Why it matters", None, "Before: SPSS counts every 0 as a real value.\nAfter: SPSS skips them.\nAlready shows 0? This step is done."), 0.5, 0.45)
 
-# 4 result
-change("Step 1 of 5", "Find · the result", "One setting changes the result", "79.8", "155.5", "Mean insulin, zeros counted as real values", "Mean insulin, zeros set as missing (n = 394)",
-       [("Same file, same 768 women. ", {"weight": 700, "color": "navy"}), ("The only change is telling SPSS what 0 means. Check: Analyze › Descriptive Statistics › Descriptives › Insulin.", {"color": "body"})], "tubes_0", 0.35, 0.45)
+# 4 result: chart of the values, then the two means
+s = d.new(); header(s, "Step 1 of 5", "Find · the result", "One setting changes the result")
+card(s, MX, TOP, 740, 464)
+vbars(s, MX + 32, TOP + 28, 676, 420, [("0", 374), ("1–49", 37), ("50–99", 107), ("100–149", 95), ("150–199", 66), ("200–249", 32), ("250–299", 19), ("300+", 38)],
+      hot=(0,), title="Insulin values of 768 women · number of women", note="374 women sit at exactly 0. Those zeros pull the average down.")
+X = MX + 764; Wd = CW - 764
+card(s, X, TOP, Wd, 270)
+label(s, X + 28, TOP + 26, Wd - 56, "Mean insulin")
+s.text(X + 28, TOP + 60, Wd - 56, 64, [("79.8", {"color": "muted"})], size=56, weight=700, valign="middle")
+s.text(X + 28, TOP + 122, Wd - 56, 24, "zeros counted as real values", size=15, color="body")
+s.text(X + 28, TOP + 158, Wd - 56, 64, "155.5", size=56, weight=700, color="navy", valign="middle")
+s.text(X + 28, TOP + 220, Wd - 56, 24, "zeros set as missing (n = 394)", size=15, color="navy", weight=600)
+callout(s, X, TOP + 294, Wd, 170, [("Same file, same 768 women. ", {"weight": 700, "color": "navy"}), ("Check: Analyze › Descriptive Statistics › Descriptives › Insulin.", {"color": "body"})], size=18)
 
 # 5 step 2 count
 clicks(2, "Count", "How many insulin values are missing?", [
@@ -123,6 +162,22 @@ clicks(2, "Count", "How many women have every value?", [
     ("Click OK", "One table appears in the Output window."),
     ("Read the last row", "Valid N (listwise) = women with no gap in any of the five.")],
     "lab_0", ("Complete rows", "392", "of 768 women have all five values."), 0.55, 0.45)
+
+# 6b count result: where the gaps are
+s = d.new(); header(s, "Step 2 of 5", "Count · the result", "Where are the gaps?")
+card(s, MX, TOP, 760, 464)
+label(s, MX + 32, TOP + 28, 700, "Missing values per column · number of women")
+hbars(s, MX + 32, TOP + 80, 700, [("Insulin", 374), ("SkinThickness", 227), ("BloodPressure", 35), ("BMI", 11), ("Glucose", 5)], 374, label_w=190, gap=70, hot=lambda v: v == 374, fmt=lambda v: f"{v}")
+s.text(MX + 32, TOP + 424, 700, 24, "Insulin and skinfold hold most of the gaps.", size=15, color="muted")
+X = MX + 784; Wd = CW - 784
+card(s, X, TOP, Wd, 464)
+label(s, X + 28, TOP + 28, Wd - 56, "Rows with every value")
+bw_ = Wd - 56; c1 = int(bw_ * 392 / 768)
+s.rect(X + 28, TOP + 76, c1, 56, fill="navy", r=4); s.rect(X + 28 + c1 + 2, TOP + 76, bw_ - c1 - 2, 56, fill="rust", r=4)
+s.text(X + 28, TOP + 144, c1, 56, [("392\n", {"weight": 700, "color": "navy"}), ("complete", {"color": "body"})], size=18, lh=1.3)
+s.text(X + 30 + c1, TOP + 144, bw_ - c1 - 2, 56, [("376\n", {"weight": 700, "color": "rust"}), ("at least one gap", {"color": "body"})], size=18, lh=1.3, align="right")
+s.rect(X + 28, TOP + 236, Wd - 56, 1, fill="line")
+s.text(X + 28, TOP + 256, Wd - 56, 180, [("Almost half the women have a gap somewhere. ", {"weight": 700, "color": "navy"}), ("Any test that uses all five columns can only use 392 of them.", {"color": "body"})], size=19, lh=1.55)
 
 # 7 random or not
 s = d.new(); header(s, "Step 3 of 5", "Who", "Is the gap random, or is there a reason?")
@@ -152,24 +207,52 @@ clicks(3, "Who", "Compare the age of the two groups", [
     ("Click OK and read Group Statistics", "Look at the Mean column: average age in each group.")],
     "laptop_3", ("What to look for", None, "Ages close together: the gap may be by chance.\n\nAges far apart: the gap follows a pattern."), 0.5, 0.5)
 
-# 10 result older
-change("Step 3 of 5", "Who · the result", "Women with no insulin value are older", "35.8", "30.8", "mean age · insulin missing (374 women)", "mean age · insulin recorded (394 women)",
-       [("A five-year difference, p < .001. ", {"weight": 700, "color": "navy"}), ("The gaps are not by chance. If we ignore them, our results describe a younger group than the real one.", {"color": "body"})], "pressure_3", 0.5, 0.5, sep="vs")
+# 10 result older: who is missing, by age group
+s = d.new(); header(s, "Step 3 of 5", "Who · the result", "Women with no insulin value are older")
+card(s, MX, TOP, 740, 464)
+vbars(s, MX + 32, TOP + 28, 676, 420, [("21–25", 37.5), ("26–30", 44.7), ("31–40", 52.9), ("41–50", 62.8), ("51+", 65.4)], unit="%", maxv=70,
+      title="Insulin missing, by age group · % of women", note="The older the group, the more often insulin is missing.")
+X = MX + 764; Wd = CW - 764
+card(s, X, TOP, Wd, 270)
+label(s, X + 28, TOP + 26, Wd - 56, "Mean age")
+s.text(X + 28, TOP + 60, Wd - 56, 64, "35.8", size=56, weight=700, color="rust", valign="middle")
+s.text(X + 28, TOP + 122, Wd - 56, 24, "insulin missing (374 women)", size=15, color="body")
+s.text(X + 28, TOP + 158, Wd - 56, 64, "30.8", size=56, weight=700, color="navy", valign="middle")
+s.text(X + 28, TOP + 220, Wd - 56, 24, "insulin recorded (394 women)", size=15, color="navy", weight=600)
+callout(s, X, TOP + 294, Wd, 170, [("p < .001. ", {"weight": 700, "color": "navy"}), ("The gaps are not by chance. Ignore them, and results describe a younger group.", {"color": "body"})], size=18)
 
-# 11 delete
-change("Step 4 of 5", "Decide · option 1", "Option 1: delete every row with a gap", "768", "392", "women in the file · mean age 33.2", "women left · mean age 30.9",
-       [("SPSS does this on its own. ", {"weight": 700, "color": "navy"}), ("Most procedures quietly drop any woman with a gap in the columns you use. Always check the n in your output.", {"color": "body"})], "eraser_0", 0.45, 0.5)
+# 11 delete: before / after table
+s = d.new(); header(s, "Step 4 of 5", "Decide · option 1", "Option 1: delete every row with a gap")
+photo(s, MX, TOP, 400, 464, "eraser_0", 0.45, 0.5)
+X = MX + 424
+card(s, X, TOP, 840, 274)
+label(s, X + 28, TOP + 24, 700, "The file before and after deleting")
+table(s, X + 28, TOP + 58, [("", 300), ("Before", 240), ("After deleting", 244)],
+      [["Women", "768", ("392", {"bold": True, "color": "rust"})], ["Mean age", "33.2", ("30.9", {"bold": True, "color": "rust"})], ["Have diabetes", "34.9%", ("33.2%", {"bold": True, "color": "rust"})]], rh=44, size=17)
+callout(s, X, TOP + 294, 840, 170, [("SPSS does this on its own. ", {"weight": 700, "color": "navy"}), ("Most procedures quietly drop any woman with a gap in the columns you use. Half the file goes, and the group left is younger. Always check the n in your output.", {"color": "body"})], size=19)
 
-# 12 mean fill
+# 12 mean fill: the spike
 s = d.new(); header(s, "Step 4 of 5", "Decide · option 2", "Why not fill every gap with the average?")
-photo(s, MX, TOP, 560, 464, "eggs_5", 0.5, 0.5)
-card(s, MX + 584, TOP, 680, 222)
-label(s, MX + 616, TOP + 30, 600, "Spread of insulin (SD)")
-s.text(MX + 616, TOP + 64, 620, 100, [("118.8", {"color": "muted"}), ("  →  ", {"color": "navy"}), ("85.0", {"color": "navy"})], size=72, weight=700, lh=1, valign="middle")
-s.text(MX + 616, TOP + 170, 620, 32, "after filling 374 gaps with the same value, 155.5", size=19, color="body", valign="middle")
-s.rect(MX + 584, TOP + 242, 680, 222, fill="navy", r=18)
-s.text(MX + 616, TOP + 262, 620, 186, [("374 identical values, like eggs in a box.\n", {"weight": 700, "color": "card"}),
-       ("The data looks calmer than it is, and the link with glucose drops from 0.58 to 0.42. Avoid it. With many gaps linked to age, like ours: report them, and ask about multiple imputation.", {"color": "soft"})], size=19, lh=1.5, valign="middle")
+card(s, MX, TOP, 740, 464)
+vbars(s, MX + 32, TOP + 28, 676, 420, [("1–49", 37), ("50–99", 107), ("100–149", 95), ("150–199", 440), ("200–249", 32), ("250–299", 19), ("300+", 38)],
+      stack={3: (66, 374)}, labels=(3,), title="Insulin after filling 374 gaps with 155.5 · number of women", note="Rust: 374 women given the same value, 155.5. One bar towers over the rest.")
+X = MX + 764; Wd = CW - 764
+card(s, X, TOP, Wd, 190)
+photo(s, X, TOP, 150, 190, "eggs_5", 0.5, 0.5)
+label(s, X + 174, TOP + 26, Wd - 200, "Spread of insulin (SD)")
+s.text(X + 174, TOP + 60, Wd - 200, 60, [("118.8", {"color": "muted"}), (" → ", {"color": "navy"}), ("85.0", {"color": "navy"})], size=40, weight=700, valign="middle")
+s.text(X + 174, TOP + 124, Wd - 200, 50, "374 identical values, like eggs in a box", size=15, color="body", lh=1.35)
+s.rect(X, TOP + 214, Wd, 250, fill="navy", r=18)
+s.text(X + 28, TOP + 236, Wd - 56, 206, [("It looks tidy, but it is a trap.\n", {"weight": 700, "color": "card"}),
+       ("The data looks calmer than it is, and the link with glucose drops from 0.58 to 0.42. Avoid it for your analysis.", {"color": "soft"})], size=19, lh=1.5, valign="middle")
+
+# 12b decision table
+s = d.new(); header(s, "Step 4 of 5", "Decide", "Which option should I choose?")
+table(s, MX, TOP, [("If…", 430), ("Then…", 470), ("And always", 364)],
+      [["Very few gaps, and they look random", "Deleting rows is usually fine", "Write the final n"],
+       ["Many gaps, linked to another column (like ours)", "Ask about multiple imputation, a method that uses all the data", "Mention what the gaps are linked to"],
+       ["You are tempted to fill with the average", ("Don’t. It distorts your results", {"color": "rust", "bold": True}), "Keep the gaps as missing"]], rh=74, size=18)
+callout(s, MX, TOP + 330, CW, 134, [("Not sure? Report it honestly. ", {"weight": 700, "color": "navy"}), ("How much was missing, what it was linked to, and how many women you analysed. A reviewer can work with that.", {"color": "body"})], size=20)
 
 # 13 report
 s = d.new(); header(s, "Step 5 of 5", "Report", "Write it in four sentences")
