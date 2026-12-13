@@ -2,6 +2,7 @@
 import json, os
 from PIL import Image
 from kit import *
+import spss_slides as SP
 
 PH = '/tmp/claude-0/work/pro/photos/'
 CAND = json.load(open(PH + 'cand.json'))
@@ -132,6 +133,7 @@ clicks(1, "Find", "Tell SPSS that 0 means missing", [
     ("Do the same for four more columns", "Right-click the cell › Copy. Select the Missing cells of Glucose, BloodPressure, SkinThickness and BMI › right-click › Paste."),
     ("Check", "All five rows show 0 in the Missing column.")],
     "lab_7", ("Why it matters", None, "Before: SPSS counts every 0 as a real value.\nAfter: SPSS skips them.\nAlready shows 0? This step is done."), 0.5, 0.45)
+SP.find(d)
 
 # 4 result: chart of the values, then the two means
 s = d.new(); header(s, "Step 1 of 5", "Find · the result", "One setting changes the result")
@@ -154,6 +156,7 @@ clicks(2, "Count", "How many insulin values are missing?", [
     ("Untick Display frequency tables", "We only want the summary, not a long list of values."),
     ("Click OK and read the first table", "In the Statistics table, look at the row N › Missing.")],
     "tubes_4", ("Insulin · missing", "374", "of 768 women.\nAlmost half the file."), 0.45, 0.6)
+SP.freq(d)
 
 # 6 complete rows
 clicks(2, "Count", "How many women have every value?", [
@@ -162,6 +165,7 @@ clicks(2, "Count", "How many women have every value?", [
     ("Click OK", "One table appears in the Output window."),
     ("Read the last row", "Valid N (listwise) = women with no gap in any of the five.")],
     "lab_0", ("Complete rows", "392", "of 768 women have all five values."), 0.55, 0.45)
+SP.desc(d)
 
 # 6b count result: where the gaps are
 s = d.new(); header(s, "Step 2 of 5", "Count · the result", "Where are the gaps?")
@@ -198,6 +202,7 @@ clicks(3, "Who", "Make a column that marks the gaps", [
     ("Write the formula", "In Numeric Expression, type MISSING(Insulin)."),
     ("Click OK", "A new column appears at the end of Data View.")],
     "laptop_5", ("What you get", None, "ins_miss = 1 → insulin is missing\nins_miss = 0 → insulin is there\n\nNow we can compare the two groups."), 0.5, 0.55)
+SP.compute(d)
 
 # 9 t test
 clicks(3, "Who", "Compare the age of the two groups", [
@@ -206,6 +211,7 @@ clicks(3, "Who", "Compare the age of the two groups", [
     ("Define Groups", "Group 1 = 1, Group 2 = 0, then Continue."),
     ("Click OK and read Sig. (2-tailed)", "Group Statistics shows the mean age of each group. Sig. tells you if the gap is random.")],
     "laptop_3", ("How to read Sig.", None, "p ≥ .05 → no link with age.\nThe gap looks random.\n\np < .05 → the gap is linked to age.\nIt is not random."), 0.5, 0.5)
+SP.ttest(d)
 
 # 10 result older: who is missing, by age group
 s = d.new(); header(s, "Step 3 of 5", "Who · the result", "Women with no insulin value are older")
@@ -275,6 +281,8 @@ for i, (t, band, _, rows_) in enumerate(cols_):
         y = TOP + 80 + j * 96
         label(s, x + 24, y, CWd - 48, k, color=band if band != "navy" else "navy")
         s.text(x + 24, y + 26, CWd - 48, 64, v, size=17, weight=600 if j == 0 else 400, color="ink" if j == 0 else "body", lh=1.4)
+
+SP.fills(d)
 
 # 13 apply it to our file
 s = d.new(); header(s, "Step 4 of 5", "Decide · our file", "Apply the two questions to each column")
