@@ -364,10 +364,14 @@ for i, (a, b, c_) in enumerate(T):
     s.text(MX + 84, y, 700, 34, [(a, {"weight": 700, "color": "navy"}), (b, {"weight": 600})], size=18, valign="middle")
     s.text(MX + 84, y + 34, 700, 30, c_, size=15, color="body")
 s.rect(MX + 844, TOP, 420, 464, fill="navy", r=18)
-photo(s, MX + 844, TOP, 420, 200, "lab_2", 0.6, 0.45)
-label(s, MX + 876, TOP + 222, 360, "You are done when you have", color="yellow")
-s.text(MX + 876, TOP + 254, 356, 110, "One small table of the gaps, and one paragraph for your Methods.", size=19, color="card", lh=1.5)
-s.text(MX + 876, TOP + 384, 356, 60, [("Next · ", {"weight": 700, "color": "yellow"}), ("Outliers", {"weight": 700, "color": "card"})], size=20, valign="middle")
+photo(s, MX + 844, TOP, 420, 140, "lab_2", 0.6, 0.45)
+label(s, MX + 876, TOP + 160, 360, "You are done when you have", color="yellow")
+s.text(MX + 876, TOP + 186, 356, 60, "One small table of the gaps, and one paragraph for your Methods.", size=16, color="card", lh=1.45)
+s.rect(MX + 876, TOP + 262, 356, 1, fill="card")
+label(s, MX + 876, TOP + 278, 360, "Next lesson", color="yellow")
+s.text(MX + 876, TOP + 300, 356, 44, "Outliers", size=32, weight=700, color="card", valign="middle")
+s.text(MX + 876, TOP + 350, 356, 100, [("Insulin goes up to 846, and 24 women sit above 361. ", {"weight": 700}),
+       ("Delete them or keep them? You will decide with a Boxplot in Explore.", {})], size=15, color="card", lh=1.45)
 
 for sl in d.S[1:]: credit_line(sl)
 d.build("Missing_Values_Focused", "Part 02 · Missing Values · Focused")
