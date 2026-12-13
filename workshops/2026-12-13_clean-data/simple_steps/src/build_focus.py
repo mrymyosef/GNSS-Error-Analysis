@@ -204,8 +204,8 @@ clicks(3, "Who", "Compare the age of the two groups", [
     ("Open the T test", "Analyze › Compare Means › Independent-Samples T Test."),
     ("Choose the columns", "Age › Test Variable(s). ins_miss › Grouping Variable."),
     ("Define Groups", "Group 1 = 1, Group 2 = 0, then Continue."),
-    ("Click OK and read Group Statistics", "Look at the Mean column: average age in each group.")],
-    "laptop_3", ("What to look for", None, "Ages close together: the gap may be by chance.\n\nAges far apart: the gap follows a pattern."), 0.5, 0.5)
+    ("Click OK and read Sig. (2-tailed)", "Group Statistics shows the mean age of each group. Sig. tells you if the gap is random.")],
+    "laptop_3", ("How to read Sig.", None, "p ≥ .05 → no link with age.\nThe gap looks random.\n\np < .05 → the gap is linked to age.\nIt is not random."), 0.5, 0.5)
 
 # 10 result older: who is missing, by age group
 s = d.new(); header(s, "Step 3 of 5", "Who · the result", "Women with no insulin value are older")
@@ -219,20 +219,87 @@ s.text(X + 28, TOP + 60, Wd - 56, 64, "35.8", size=56, weight=700, color="rust",
 s.text(X + 28, TOP + 122, Wd - 56, 24, "insulin missing (374 women)", size=15, color="body")
 s.text(X + 28, TOP + 158, Wd - 56, 64, "30.8", size=56, weight=700, color="navy", valign="middle")
 s.text(X + 28, TOP + 220, Wd - 56, 24, "insulin recorded (394 women)", size=15, color="navy", weight=600)
-callout(s, X, TOP + 294, Wd, 170, [("p < .001. ", {"weight": 700, "color": "navy"}), ("The gaps are not by chance. Ignore them, and results describe a younger group.", {"color": "body"})], size=18)
+callout(s, X, TOP + 294, Wd, 170, [("p < .001: linked to age. ", {"weight": 700, "color": "navy"}), ("So the insulin gaps are not random. Keep this answer for Step 4.", {"color": "body"})], size=18)
 
-# 11 delete: before / after table
-s = d.new(); header(s, "Step 4 of 5", "Decide · option 1", "Option 1: delete every row with a gap")
+# 11 the decision: two questions -> three choices
+s = d.new(); header(s, "Step 4 of 5", "Decide · the rule", "Two questions tell you what to do")
+BW, GAP, RH = 340, 122, 214
+xs = [MX, MX + BW + GAP, MX + 2 * (BW + GAP)]
+for i, (q, how) in enumerate([("Is less than 5% of the column missing?", "Missing ÷ 768 × 100.\nInsulin: 374 ÷ 768 = 48.7%."),
+                              ("Is the gap random, with no link?", "Use the T test from Step 3.\np ≥ .05 means no link with age.")]):
+    card(s, xs[i], TOP, BW, RH)
+    label(s, xs[i] + 26, TOP + 24, BW - 52, f"Question {i + 1}")
+    s.text(xs[i] + 26, TOP + 54, BW - 52, 74, q, size=21, weight=700, color="ink", lh=1.3)
+    s.text(xs[i] + 26, TOP + 134, BW - 52, 70, how, size=16, color="body", lh=1.45)
+    # yes arrow to the right
+    s.rect(xs[i] + BW + 14, TOP + RH // 2 - 1, GAP - 28, 3, fill="navy")
+    s.text(xs[i] + BW + 4, TOP + RH // 2 - 22, GAP - 8, 40, "›", size=40, color="navy", align="right", valign="middle")
+    s.text(xs[i] + BW, TOP + RH // 2 - 40, GAP, 26, "Yes", size=16, weight=700, color="navy", align="center", valign="middle")
+    # no arrow down
+    s.rect(xs[i] + BW // 2 - 1, TOP + RH + 8, 3, 34, fill="navy")
+    s.text(xs[i] + BW // 2 + 14, TOP + RH + 8, 120, 34, "No", size=16, weight=700, color="navy", valign="middle")
+# outcome: delete rows / mean fill
+x3 = xs[2]
+s.rect(x3, TOP, BW, RH, fill="cream", r=18)
+s.text(x3 + 26, TOP + 22, BW - 52, 36, "Delete rows", size=24, weight=700, color="navy", valign="middle")
+s.text(x3 + 26, TOP + 60, BW - 52, 50, "For tests and models. SPSS does it by default.", size=16, color="ink", lh=1.4)
+s.rect(x3 + 26, TOP + 116, BW - 52, 1.5, fill="line")
+s.text(x3 + 26, TOP + 126, BW - 52, 32, "Mean fill", size=20, weight=700, color="rust", valign="middle")
+s.text(x3 + 26, TOP + 158, BW - 52, 50, "Only to describe the sample. Never for tests.", size=16, color="ink", lh=1.4)
+# outcome: multiple imputation
+y2 = TOP + RH + 50; h2 = 464 - RH - 50
+s.rect(MX, y2, CW - BW - GAP, h2, fill="navy", r=18)
+s.text(MX + 32, y2 + 24, 700, 40, "Multiple imputation", size=28, weight=700, color="yellow", valign="middle")
+s.text(MX + 32, y2 + 72, CW - BW - GAP - 64, 120, "SPSS fills each gap several times, using the other columns, then combines the results. Use it when you need this column in your analysis. If you don't need it, leave the column out.", size=18, color="card", lh=1.5)
+card(s, x3, y2, BW, h2)
+s.text(x3 + 26, y2, BW - 52, h2, [("5% ", {"weight": 700, "color": "navy"}), ("is a common rule of thumb, not a law. Your supervisor or journal may use another cut-off.", {"color": "body"})], size=16, lh=1.5, valign="middle")
+
+# 12 three choices side by side
+s = d.new(); header(s, "Step 4 of 5", "Decide · the three choices", "What each choice does, and what it costs")
+CWd = (CW - 48) // 3
+cols_ = [("Delete rows", "navy", "card",
+          [("Use it when", "Under 5% missing, and no link"), ("What it does", "Leaves out every woman with a gap in the columns you test"),
+           ("In SPSS", "Nothing to click. Most procedures do it on their own"), ("The cost", "Smaller n. If the gap is linked, the group left is different")]),
+         ("Mean fill", "rust", "card",
+          [("Use it when", "Under 5%, no link, and only to describe the sample"), ("What it does", "Puts the column average in every gap"),
+           ("In SPSS", "Transform › Replace Missing Values › Series mean"), ("The cost", "Shrinks the SD and weakens correlations")]),
+         ("Multiple imputation", "navy", "card",
+          [("Use it when", "5% or more, or the gap is linked to another column"), ("What it does", "Estimates each gap several times from the other columns, then pools"),
+           ("In SPSS", "Analyze › Multiple Imputation › Impute Missing Data Values"), ("The cost", "More steps. Needs the Missing Values module")])]
+for i, (t, band, _, rows_) in enumerate(cols_):
+    x = MX + i * (CWd + 24)
+    card(s, x, TOP, CWd, 464)
+    s.rect(x, TOP, CWd, 62, fill=band, r=18); s.rect(x, TOP + 44, CWd, 18, fill=band)
+    s.text(x + 24, TOP, CWd - 48, 62, t, size=22, weight=700, color="card", valign="middle")
+    for j, (k, v) in enumerate(rows_):
+        y = TOP + 80 + j * 96
+        label(s, x + 24, y, CWd - 48, k, color=band if band != "navy" else "navy")
+        s.text(x + 24, y + 26, CWd - 48, 64, v, size=17, weight=600 if j == 0 else 400, color="ink" if j == 0 else "body", lh=1.4)
+
+# 13 apply it to our file
+s = d.new(); header(s, "Step 4 of 5", "Decide · our file", "Apply the two questions to each column")
+NV = {"bold": True, "color": "navy"}
+table(s, MX, TOP, [("Column", 250), ("Missing", 170), ("% of 768", 190), ("Linked to age?", 330), ("Decision", 324)],
+      [["Glucose", "5", "0.7%", "No  (p = .38)", "Delete rows"],
+       ["BMI", "11", "1.4%", "No  (p = .43)", "Delete rows"],
+       ["BloodPressure", "35", "4.6%", "No  (p = .19)", "Delete rows"],
+       ["SkinThickness", "227", ("29.6%", NV), ("Yes, older  (p < .001)", NV), ("Multiple imputation", NV)],
+       ["Insulin", "374", ("48.7%", NV), ("Yes, older  (p < .001)", NV), ("Multiple imputation", NV)]], rh=50, size=17)
+callout(s, MX, TOP + 354, CW, 110, [("Deleting rows for the three small columns costs 44 women (768 → 724). ", {"weight": 700, "color": "navy"}),
+        ("Do it for all five columns and only 392 are left. BloodPressure sits close to 5%, so check it with your supervisor.", {"color": "body"})], size=18)
+
+# 14 why not delete for insulin: before / after table
+s = d.new(); header(s, "Step 4 of 5", "Decide · why not delete?", "Deleting the gaps changes who is left")
 photo(s, MX, TOP, 400, 464, "eraser_0", 0.45, 0.5)
 X = MX + 424
 card(s, X, TOP, 840, 274)
-label(s, X + 28, TOP + 24, 700, "The file before and after deleting")
+label(s, X + 28, TOP + 24, 700, "The file before and after deleting every row with a gap")
 table(s, X + 28, TOP + 58, [("", 300), ("Before", 240), ("After deleting", 244)],
       [["Women", "768", ("392", {"bold": True, "color": "rust"})], ["Mean age", "33.2", ("30.9", {"bold": True, "color": "rust"})], ["Have diabetes", "34.9%", ("33.2%", {"bold": True, "color": "rust"})]], rh=44, size=17)
-callout(s, X, TOP + 294, 840, 170, [("SPSS does this on its own. ", {"weight": 700, "color": "navy"}), ("Most procedures quietly drop any woman with a gap in the columns you use. Half the file goes, and the group left is younger. Always check the n in your output.", {"color": "body"})], size=19)
+callout(s, X, TOP + 294, 840, 170, [("The gap is linked to age, so deleting is not neutral. ", {"weight": 700, "color": "navy"}), ("Half the file goes, and the group left is younger. SPSS does this quietly, so always check the n in your output.", {"color": "body"})], size=19)
 
-# 12 mean fill: the spike
-s = d.new(); header(s, "Step 4 of 5", "Decide · option 2", "Why not fill every gap with the average?")
+# 15 why not mean fill for insulin: the spike
+s = d.new(); header(s, "Step 4 of 5", "Decide · why not mean fill insulin?", "The average makes a fake peak")
 card(s, MX, TOP, 740, 464)
 vbars(s, MX + 32, TOP + 28, 676, 420, [("1–49", 37), ("50–99", 107), ("100–149", 95), ("150–199", 440), ("200–249", 32), ("250–299", 19), ("300+", 38)],
       stack={3: (66, 374)}, labels=(3,), title="Insulin after filling 374 gaps with 155.5 · number of women", note="Rust: 374 women given the same value, 155.5. One bar towers over the rest.")
@@ -243,16 +310,8 @@ label(s, X + 174, TOP + 26, Wd - 200, "Spread of insulin (SD)")
 s.text(X + 174, TOP + 60, Wd - 200, 60, [("118.8", {"color": "muted"}), (" → ", {"color": "navy"}), ("85.0", {"color": "navy"})], size=40, weight=700, valign="middle")
 s.text(X + 174, TOP + 124, Wd - 200, 50, "374 identical values, like eggs in a box", size=15, color="body", lh=1.35)
 s.rect(X, TOP + 214, Wd, 250, fill="navy", r=18)
-s.text(X + 28, TOP + 236, Wd - 56, 206, [("It looks tidy, but it is a trap.\n", {"weight": 700, "color": "card"}),
-       ("The data looks calmer than it is, and the link with glucose drops from 0.58 to 0.42. Avoid it for your analysis.", {"color": "soft"})], size=19, lh=1.5, valign="middle")
-
-# 12b decision table
-s = d.new(); header(s, "Step 4 of 5", "Decide", "Which option should I choose?")
-table(s, MX, TOP, [("If…", 430), ("Then…", 470), ("And always", 364)],
-      [["Very few gaps, and they look random", "Deleting rows is usually fine", "Write the final n"],
-       ["Many gaps, linked to another column (like ours)", "Ask about multiple imputation, a method that uses all the data", "Mention what the gaps are linked to"],
-       ["You are tempted to fill with the average", ("Don’t. It distorts your results", {"color": "rust", "bold": True}), "Keep the gaps as missing"]], rh=74, size=18)
-callout(s, MX, TOP + 330, CW, 134, [("Not sure? Report it honestly. ", {"weight": 700, "color": "navy"}), ("How much was missing, what it was linked to, and how many women you analysed. A reviewer can work with that.", {"color": "body"})], size=20)
+s.text(X + 28, TOP + 236, Wd - 56, 206, [("A small harm for 5 gaps. A big one for 374.\n", {"weight": 700, "color": "card"}),
+       ("The SD shrinks and the link with glucose drops from 0.58 to 0.42. That is why insulin needs multiple imputation.", {"color": "soft"})], size=19, lh=1.5, valign="middle")
 
 # 13 report
 s = d.new(); header(s, "Step 5 of 5", "Report", "Write it in four sentences")
@@ -286,7 +345,7 @@ card(s, MX, TOP, 820, 464)
 T = [("Find · ", "Define 0 as missing", "Variable View › Missing"),
      ("Count · ", "Write down the missing values and the complete rows", "Frequencies · Descriptives"),
      ("Who · ", "Make ins_miss and compare the age of the two groups", "Compute Variable · T Test"),
-     ("Decide · ", "Write the n before and after deleting incomplete rows", "768 → ?"),
+     ("Decide · ", "Fill the decision table for the five columns", "% missing · linked to age?"),
      ("Report · ", "Write the four-sentence paragraph", "Use the example as a model")]
 for i, (a, b, c_) in enumerate(T):
     y = TOP + 28 + i * 86
